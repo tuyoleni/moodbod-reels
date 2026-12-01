@@ -152,6 +152,7 @@ def scene_html(sc,dur):
                 acts+=C.actor(ob["x"],ob["y"],ob.get("s",1),ent+";transform-box:fill-box",body_in,ob.get("flip",False))
             elif k=="float": acts+=f"<g class='chk'><text x='{ob['x']}' y='{ob['y']}' font-size='{ob.get('size',44)}' fill='{ob.get('color','#e5322d')}' style='animation:floaty 1.8s ease-out {ob.get('d',0)}s infinite;transform-box:fill-box;transform-origin:center'>{ob['text']}</text></g>"
             elif k=="prop": acts+=C.prop(ob)
+            elif k=="svg": acts+=f"<g class='chk' style='{ob.get('style','')}'>{ob['svg']}</g>"
             elif k=="counter": acts+=C.counter(ob["x"],ob["y"],ob["w"],ob.get("h",100))
             elif k=="awning": acts+=C.awning(ob["x"],ob["y"],ob["w"])
             elif k=="sign": acts+=C.sign(ob["x"],ob["y"],ob["text"],ob.get("color","#1FA855"),f"animation:pop .5s ease {d}s both;transform-box:fill-box;transform-origin:center top")

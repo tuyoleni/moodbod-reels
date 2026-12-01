@@ -147,3 +147,7 @@ Reference: instagram.com/oddfellowstv (refs: assets/refs/oddfellows_covers.jpg).
 
 ## 2p. USER VERDICT 2026-12-01
 The user rejected the 3D wireframe "viral template" reel (wait-on-purpose-3d): "ugly and the UI is just shit, I prefer my original content". Do NOT post it. Don't build new reels in the 3D wireframe or midcentury-toon styles unless the user asks. Default back to the account's original content style.
+
+## 2q. ORIGINAL STYLE IS THE DEFAULT (user, 2026-12-01: "I prefer my original content")
+Reference videos: assets/refs/orig_cafeteria.mp4, orig_jam.mp4, orig_crosswalk.mp4 (the account's top 3, 1.5-1.9K views).
+The look: plain offwhite or peach background, Inter headline top-left (2 short lines, one lime-highlighted phrase), small flat chars.py people on a thin ground line, a few simple props, data as dot grids or thin progress bars, a phone/app screen for the bridge, and a question at the end. Built with make_reel.py `stage` scenes; raw SVG props via `{"k":"svg","svg":...}`. Reference: tools/gen_carwash.py -> specs/2026-12-02-car-wash-head-start.json. Voice am_michael. About 40s.

@@ -1,0 +1,274 @@
+{
+ "slug": "2026-12-02-car-wash-head-start",
+ "format": "character-scene",
+ "bg": "offwhite",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "cine": false,
+ "scenes": [
+  {
+   "type": "stage",
+   "lines": [
+    "A car wash gave customers two free stamps, and almost twice as many came back to finish the card."
+   ],
+   "headline": "Two free stamps.|[[Almost 2x]] the comebacks.",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<line x1='0' y1='470' x2='584' y2='470' stroke='#c9c5bb' stroke-width='3'/>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(250,358)'><path d='M10 70 Q10 50 30 48 L60 46 L88 18 Q94 12 104 12 L170 12 Q180 12 186 20 L208 46 L236 50 Q250 54 250 70 L250 84 Q250 92 242 92 L18 92 Q10 92 10 84Z' fill='#bcd8f5' stroke='#1c2033' stroke-width='3.5' stroke-linejoin='round'/><path d='M96 24 L130 24 L130 46 L74 46Z M140 24 L176 24 L196 46 L140 46Z' fill='#fff' stroke='#1c2033' stroke-width='3'/><circle cx='64' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='64' cy='92' r='7' fill='#ddd'/><circle cx='198' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='198' cy='92' r='7' fill='#ddd'/><rect x='236' y='60' width='12' height='8' rx='3' fill='#ffe08a' stroke='#1c2033' stroke-width='2'/></g>",
+     "style": "animation:inL .9s cubic-bezier(.2,.8,.2,1) 0.0s both"
+    },
+    {
+     "k": "svg",
+     "svg": "<circle cx='300' cy='320' r='9' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 0.4s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='330' cy='310' r='6' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 0.75s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='360' cy='324' r='11' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 1.1s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='390' cy='314' r='7' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 1.4499999999999997s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='420' cy='322' r='8' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 1.7999999999999998s infinite;transform-box:fill-box;transform-origin:center'/>"
+    },
+    {
+     "k": "person",
+     "x": 70,
+     "y": 310.1,
+     "s": 0.78,
+     "expr": "smile",
+     "shirt": "lime",
+     "skin": "b"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(40,40)' opacity='1'><rect width='300' height='142.8' rx='16' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><text x='20' y='36' font-family='Inter' font-weight='700' font-size='22' fill='#1c2033'>WASH CARD</text><g style='animation:pop .5s cubic-bezier(.2,.8,.2,1) 0.5s both;transform-box:fill-box;transform-origin:center'><circle cx='30.0' cy='74.0' r='14' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/><path d='M23.7 74.0 l4.8999999999999995 4.8999999999999995 l9.1 -9.799999999999999' fill='none' stroke='#1c2033' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></g><g style='animation:pop .5s cubic-bezier(.2,.8,.2,1) 0.85s both;transform-box:fill-box;transform-origin:center'><circle cx='90.0' cy='74.0' r='14' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/><path d='M83.7 74.0 l4.8999999999999995 4.8999999999999995 l9.1 -9.799999999999999' fill='none' stroke='#1c2033' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></g><circle cx='150.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='210.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='270.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='30.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='90.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='150.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='210.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='270.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/></g>",
+     "style": "animation:sc .6s cubic-bezier(.2,.8,.2,1) 0.2s both"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "Researchers handed out loyalty cards at a car wash.",
+    "Buy enough washes, get one free."
+   ],
+   "headline": "A car wash.|Two [[loyalty cards.]]",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<line x1='0' y1='470' x2='584' y2='470' stroke='#c9c5bb' stroke-width='3'/>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(300,358)'><path d='M10 70 Q10 50 30 48 L60 46 L88 18 Q94 12 104 12 L170 12 Q180 12 186 20 L208 46 L236 50 Q250 54 250 70 L250 84 Q250 92 242 92 L18 92 Q10 92 10 84Z' fill='#f6c6cf' stroke='#1c2033' stroke-width='3.5' stroke-linejoin='round'/><path d='M96 24 L130 24 L130 46 L74 46Z M140 24 L176 24 L196 46 L140 46Z' fill='#fff' stroke='#1c2033' stroke-width='3'/><circle cx='64' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='64' cy='92' r='7' fill='#ddd'/><circle cx='198' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='198' cy='92' r='7' fill='#ddd'/><rect x='236' y='60' width='12' height='8' rx='3' fill='#ffe08a' stroke='#1c2033' stroke-width='2'/></g>",
+     "style": "animation:inL .9s cubic-bezier(.2,.8,.2,1) 0.1s both"
+    },
+    {
+     "k": "person",
+     "x": 40,
+     "y": 310.1,
+     "s": 0.78,
+     "expr": "smile",
+     "shirt": "white",
+     "skin": "d",
+     "pose": "hold",
+     "enter": "L",
+     "d": 0.3
+    },
+    {
+     "k": "person",
+     "x": 170,
+     "y": 310.1,
+     "s": 0.78,
+     "expr": "smile",
+     "shirt": "blue",
+     "skin": "a",
+     "pose": "point",
+     "enter": "L",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "One card needed eight stamps."
+   ],
+   "headline": "Card one:|[[8 stamps]] to go.",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(60,120)' opacity='1'><rect width='440' height='165.33333333333331' rx='16' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><text x='20' y='36' font-family='Inter' font-weight='700' font-size='22' fill='#1c2033'>CARD ONE</text><circle cx='34.33333333333333' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='127.16666666666667' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='220.0' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='312.8333333333333' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='405.6666666666667' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='34.33333333333333' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='127.16666666666667' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='220.0' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/></g>",
+     "style": "animation:sc .6s cubic-bezier(.2,.8,.2,1) 0.15s both"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "The other needed ten, but two were already stamped."
+   ],
+   "headline": "Card two: 10.|[[2 already done.]]",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(60,120)' opacity='1'><rect width='440' height='165.33333333333331' rx='16' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><text x='20' y='36' font-family='Inter' font-weight='700' font-size='22' fill='#1c2033'>CARD TWO</text><g style='animation:pop .5s cubic-bezier(.2,.8,.2,1) 1.6s both;transform-box:fill-box;transform-origin:center'><circle cx='34.33333333333333' cy='78.33333333333333' r='18.333333333333332' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/><path d='M26.08333333333333 78.33333333333333 l6.416666666666666 6.416666666666666 l11.916666666666666 -12.833333333333332' fill='none' stroke='#1c2033' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></g><g style='animation:pop .5s cubic-bezier(.2,.8,.2,1) 1.9500000000000002s both;transform-box:fill-box;transform-origin:center'><circle cx='127.16666666666667' cy='78.33333333333333' r='18.333333333333332' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/><path d='M118.91666666666667 78.33333333333333 l6.416666666666666 6.416666666666666 l11.916666666666666 -12.833333333333332' fill='none' stroke='#1c2033' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></g><circle cx='220.0' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='312.8333333333333' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='405.6666666666667' cy='78.33333333333333' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='34.33333333333333' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='127.16666666666667' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='220.0' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='312.8333333333333' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='405.6666666666667' cy='126.0' r='18.333333333333332' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/></g>",
+     "style": "animation:sc .6s cubic-bezier(.2,.8,.2,1) 0.15s both"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "Same eight washes to go."
+   ],
+   "headline": "Same [[8 washes]]|to go.",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(20,90)' opacity='1'><rect width='260' height='142.8' rx='16' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><text x='20' y='36' font-family='Inter' font-weight='700' font-size='22' fill='#1c2033'>ONE</text><circle cx='30.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='80.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='130.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='180.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='230.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='30.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='80.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='130.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/></g>",
+     "style": "animation:sc .6s cubic-bezier(.2,.8,.2,1) 0.1s both"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(300,90)' opacity='1'><rect width='260' height='142.8' rx='16' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><text x='20' y='36' font-family='Inter' font-weight='700' font-size='22' fill='#1c2033'>TWO</text><g><circle cx='30.0' cy='74.0' r='14' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/><path d='M23.7 74.0 l4.8999999999999995 4.8999999999999995 l9.1 -9.799999999999999' fill='none' stroke='#1c2033' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></g><g><circle cx='80.0' cy='74.0' r='14' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/><path d='M73.7 74.0 l4.8999999999999995 4.8999999999999995 l9.1 -9.799999999999999' fill='none' stroke='#1c2033' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></g><circle cx='130.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='180.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='230.0' cy='74.0' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='30.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='80.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='130.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='180.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/><circle cx='230.0' cy='110.4' r='14' fill='#f3f8d4' stroke='#1c2033' stroke-width='3' stroke-dasharray='0'/></g>",
+     "style": "animation:sc .6s cubic-bezier(.2,.8,.2,1) 0.3s both"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "Nineteen percent finished card one.",
+    "Thirty four percent finished card two."
+   ],
+   "headline": "19% vs [[34%]]",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(30,140)'><text x='0' y='-14' font-family='Inter' font-weight='600' font-size='24' fill='#1c2033'>Card one finished</text><rect width='420' height='34' rx='17' fill='#fff' stroke='#1c2033' stroke-width='3'/><rect x='3' y='3' width='78.66' height='28' rx='14' fill='#e6e3da' style='animation:grow 1.2s cubic-bezier(.2,.8,.2,1) 0.3s both;transform-origin:left;transform-box:fill-box'/><text x='434' y='26' font-family='Inter' font-weight='700' font-size='30' fill='#1c2033' style='animation:show .3s ease 1.2s both;opacity:0'>19%</text></g>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(30,290)'><text x='0' y='-14' font-family='Inter' font-weight='600' font-size='24' fill='#1c2033'>Card two finished</text><rect width='420' height='34' rx='17' fill='#fff' stroke='#1c2033' stroke-width='3'/><rect x='3' y='3' width='140.76' height='28' rx='14' fill='#D6F25A' style='animation:grow 1.2s cubic-bezier(.2,.8,.2,1) 2.6s both;transform-origin:left;transform-box:fill-box'/><text x='434' y='26' font-family='Inter' font-weight='700' font-size='30' fill='#1c2033' style='animation:show .3s ease 3.5s both;opacity:0'>34%</text></g>"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "And they came back faster."
+   ],
+   "headline": "And [[faster.]]",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<line x1='0' y1='470' x2='584' y2='470' stroke='#c9c5bb' stroke-width='3'/>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(280,358)'><path d='M10 70 Q10 50 30 48 L60 46 L88 18 Q94 12 104 12 L170 12 Q180 12 186 20 L208 46 L236 50 Q250 54 250 70 L250 84 Q250 92 242 92 L18 92 Q10 92 10 84Z' fill='#e3ee9a' stroke='#1c2033' stroke-width='3.5' stroke-linejoin='round'/><path d='M96 24 L130 24 L130 46 L74 46Z M140 24 L176 24 L196 46 L140 46Z' fill='#fff' stroke='#1c2033' stroke-width='3'/><circle cx='64' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='64' cy='92' r='7' fill='#ddd'/><circle cx='198' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='198' cy='92' r='7' fill='#ddd'/><rect x='236' y='60' width='12' height='8' rx='3' fill='#ffe08a' stroke='#1c2033' stroke-width='2'/></g>",
+     "style": "animation:inR .9s cubic-bezier(.2,.8,.2,1) 0.0s both"
+    },
+    {
+     "k": "svg",
+     "svg": "<circle cx='330' cy='320' r='9' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 0.6s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='360' cy='310' r='6' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 0.95s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='390' cy='324' r='11' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 1.2999999999999998s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='420' cy='314' r='7' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 1.65s infinite;transform-box:fill-box;transform-origin:center'/><circle cx='450' cy='322' r='8' fill='#fff' stroke='#1c2033' stroke-width='2.5' style='animation:floaty 2.2s ease-out 2.0s infinite;transform-box:fill-box;transform-origin:center'/>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(120,140)'><circle r='34' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><line x1='0' y1='0' x2='0' y2='-22' stroke='#1c2033' stroke-width='4' stroke-linecap='round' style='animation:spin 1.4s linear 0.4s infinite;transform-origin:0 0'/><line x1='0' y1='0' x2='14' y2='0' stroke='#1c2033' stroke-width='4' stroke-linecap='round'/></g>",
+     "style": "animation:pop .5s cubic-bezier(.2,.8,.2,1) 0.4s both;transform-box:fill-box;transform-origin:center"
+    },
+    {
+     "k": "person",
+     "x": 60,
+     "y": 310.1,
+     "s": 0.78,
+     "expr": "grin",
+     "shirt": "lav",
+     "skin": "c",
+     "anim": "wave"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "A head start makes the finish line feel closer."
+   ],
+   "headline": "A head start feels|[[closer.]]",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<line x1='0' y1='470' x2='584' y2='470' stroke='#c9c5bb' stroke-width='3'/>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g><line x1='470' y1='470' x2='470' y2='300' stroke='#1c2033' stroke-width='4'/><path d='M470 300 h70 l-14 22 l14 22 h-70z' fill='#D6F25A' stroke='#1c2033' stroke-width='3'/></g>",
+     "style": "animation:pop .5s cubic-bezier(.2,.8,.2,1) 0.8s both;transform-box:fill-box;transform-origin:center"
+    },
+    {
+     "k": "svg",
+     "svg": "<rect x='130' y='456' width='22' height='10' rx='5' fill='#D6F25A' stroke='#1c2033' stroke-width='2.5'/><rect x='162' y='456' width='22' height='10' rx='5' fill='#D6F25A' stroke='#1c2033' stroke-width='2.5'/><rect x='194' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='226' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='258' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='290' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='322' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='354' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='386' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/><rect x='418' y='456' width='22' height='10' rx='5' fill='#fff' stroke='#1c2033' stroke-width='2.5'/>",
+     "style": "animation:sc .5s ease .3s both"
+    },
+    {
+     "k": "person",
+     "x": 30,
+     "y": 310.1,
+     "s": 0.78,
+     "expr": "smile",
+     "shirt": "blue",
+     "skin": "b",
+     "enter": "L",
+     "d": 0.1,
+     "pace": true
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "Good apps do it too. Your profile starts at twenty percent."
+   ],
+   "headline": "Apps do it too.",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(190,50)'><rect width='200' height='400' rx='30' fill='#fff' stroke='#1c2033' stroke-width='5'/><rect x='70' y='14' width='60' height='10' rx='5' fill='#1c2033'/><circle cx='100' cy='96' r='38' fill='#eee' stroke='#1c2033' stroke-width='3'/><circle cx='100' cy='86' r='13' fill='#c9c5bb'/><path d='M76 120 Q100 96 124 120' fill='#c9c5bb'/><text x='100' y='170' text-anchor='middle' font-family='Inter' font-weight='700' font-size='19' fill='#1c2033'>Your profile</text><rect x='24' y='190' width='152' height='16' rx='8' fill='#eee' stroke='#1c2033' stroke-width='2'/><rect x='26' y='192' width='30' height='12' rx='6' fill='#D6F25A' style='animation:grow .8s ease 0.8s both;transform-origin:left;transform-box:fill-box'/><text x='100' y='232' text-anchor='middle' font-family='Inter' font-weight='600' font-size='17' fill='#555'>20% complete</text><rect x='24' y='256' width='152' height='12' rx='6' fill='#e6e3da'/><rect x='24' y='286' width='130' height='12' rx='6' fill='#e6e3da'/><rect x='24' y='316' width='108' height='12' rx='6' fill='#e6e3da'/><rect x='40' y='346' width='120' height='34' rx='17' fill='#D6F25A' stroke='#1c2033' stroke-width='2.5'/><text x='100' y='369' text-anchor='middle' font-family='Inter' font-weight='700' font-size='16' fill='#1c2033'>Continue</text></g>",
+     "style": "animation:pop .5s cubic-bezier(.2,.8,.2,1) 0.2s both;transform-box:fill-box;transform-origin:center"
+    }
+   ]
+  },
+  {
+   "type": "stage",
+   "lines": [
+    "How many stamps do your customers start with?",
+    "Follow Moodbod for more."
+   ],
+   "headline": "How many stamps|do they [[start with?]]",
+   "objects": [
+    {
+     "k": "svg",
+     "svg": "<line x1='0' y1='470' x2='584' y2='470' stroke='#c9c5bb' stroke-width='3'/>"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(300,358)'><path d='M10 70 Q10 50 30 48 L60 46 L88 18 Q94 12 104 12 L170 12 Q180 12 186 20 L208 46 L236 50 Q250 54 250 70 L250 84 Q250 92 242 92 L18 92 Q10 92 10 84Z' fill='#bcd8f5' stroke='#1c2033' stroke-width='3.5' stroke-linejoin='round'/><path d='M96 24 L130 24 L130 46 L74 46Z M140 24 L176 24 L196 46 L140 46Z' fill='#fff' stroke='#1c2033' stroke-width='3'/><circle cx='64' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='64' cy='92' r='7' fill='#ddd'/><circle cx='198' cy='92' r='20' fill='#3a3f55' stroke='#1c2033' stroke-width='3.5'/><circle cx='198' cy='92' r='7' fill='#ddd'/><rect x='236' y='60' width='12' height='8' rx='3' fill='#ffe08a' stroke='#1c2033' stroke-width='2'/></g>",
+     "style": "animation:inL .9s cubic-bezier(.2,.8,.2,1) 0.1s both"
+    },
+    {
+     "k": "svg",
+     "svg": "<g transform='translate(40,60)' opacity='1'><rect width='300' height='142.8' rx='16' fill='#fff' stroke='#1c2033' stroke-width='3.5'/><text x='20' y='36' font-family='Inter' font-weight='700' font-size='22' fill='#1c2033'>YOUR CARD</text><circle cx='30.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='90.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='150.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='210.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='270.0' cy='74.0' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='30.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='90.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='150.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='210.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/><circle cx='270.0' cy='110.4' r='14' fill='#fff' stroke='#1c2033' stroke-width='3' stroke-dasharray='5 5'/></g>",
+     "style": "animation:sc .6s cubic-bezier(.2,.8,.2,1) 0.3s both"
+    },
+    {
+     "k": "float",
+     "x": 330,
+     "y": 120,
+     "text": "?",
+     "color": "#1c2033",
+     "size": 60,
+     "d": 0.8
+    }
+   ]
+  }
+ ],
+ "caption": "A car wash gave away two free stamps, and almost twice as many customers finished the card.\n\nResearchers Joseph Nunes and Xavier Dr\u00e8ze handed out car wash loyalty cards. One card needed 8 stamps. The other needed 10, but came with 2 already stamped. Same 8 washes to go. 19% finished the first card. 34% finished the one with the head start, and they came back sooner between washes.\n\nA head start makes the finish line feel closer. Good apps do the same: a profile that starts at 20%, a checklist with step one already ticked.\n\nHow many stamps do your customers start with? DM us the word STAMP and we'll help you give them a head start.\n\nSource: Nunes & Dr\u00e8ze, \"The Endowed Progress Effect\", Journal of Consumer Research (2006)."
+}
