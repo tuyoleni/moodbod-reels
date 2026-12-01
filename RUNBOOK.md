@@ -180,3 +180,12 @@ Apply to every 3D reel (films/towel-3d has the first implementation, helper `sp(
 6. Motion blur is not available in the live-render engine; fake speed with stretched trails only when the story needs speed.
 7. Hook shot must already be moving at frame 1.
 Source video: a 3D wireframe motion-design reel whose CTA is "Comment SKILL and I'll send you the link" (comment-keyword CTA; we keep DM keyword in the caption and never reply to comments).
+
+## 2v. VISUAL + WRITING LANGUAGE OF THE REFERENCE REEL (user, 2026-12-02: "you didn't learn from the video, the animation and design, even the writing structure; we keep reusing the same visuals")
+Reference: the motion-designer reel the user shared (frames studied). What it does, and the rules we now follow:
+1. Every shot is a NEW bespoke hero object that ACTS OUT the sentence (long prompt = a long scroll over a typewriter; robotic = a robot on a turntable; "don't know how to describe" = chess pawns with question bubbles; anticipation = a slingshot pulled back; offset = a city of bars rippling in a wave; attention = an easel with a spotlight; easing = a curve with a glowing blob and trails; the product = a cipher cylinder spelling the keyword; CTA = a typed keyword pill). NEVER reuse a hero object across scenes or across reels (shop counter, plan cards, towers, cube grids and cups are now used up). Invent the metaphor from the story: doors with towels on knobs, a card whose sentence swaps, pawns that copy a leader, two restaurants with a queue.
+2. Pure black void, no grid floor; soft concentric rings under the hero; ONE glowing white/lime focal dot with a bloom halo that moves with the action; thick outer silhouette, thin interior detail, lime only on the key idea.
+3. Motion demonstrates the concept (see 2u): anticipation, overshoot, stagger, camera follows the narration.
+4. Subtitles small at the bottom; keep them short.
+5. Script structure (about 39s): CONTRARIAN CLAIM hook (what people assume is wrong) -> "The secret is..." -> 3 to 6 concrete specifics, each tied to a new object -> the human truth in one line -> bridge to the viewer's business -> what Moodbod builds -> keyword CTA typed into a pill ("DM TOWEL") plus the send-to-a-friend line. Short sentences, concrete nouns, no filler.
+6. Reference build of this language: films/towel-3d (helpers pawn(), halo(), sp()).

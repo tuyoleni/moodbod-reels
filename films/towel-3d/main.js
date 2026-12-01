@@ -30,7 +30,7 @@ const scene = new THREE.Scene(); scene.fog = new THREE.Fog(BG, 6, 16);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
 const ov = document.getElementById('ov'), g = ov.getContext('2d');
 
-const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); scene.add(grid);
+const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); grid.visible = false; // pure black void like the reference; soft rings under the hero instead
 
 const mat = (w = 2.6, o = 1) => { const m = new LineMaterial({ color: INKC, linewidth: w, transparent: true, opacity: o, fog: true }); m.resolution.set(W, H); return m; };
 const fillMat = () => new THREE.MeshBasicMaterial({ color: BG, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -144,50 +144,76 @@ function srcNote(t, a) {
 }
 
 
-// ------------------------------------------------------------------ objects
-const rnd = mulberry(9);
+// ------------------------------------------------------------------ helpers: rings, glow dot, pawn
 const sp = x => x <= 0 ? 0 : x >= 1 ? 1 : back(x, 1.6) - (x < .18 ? .06 * Math.sin(x / .18 * Math.PI) : 0);
-function hangCard() { // door-hanger card, pivot at its top; ruled text lines
+function ringSegs(r, n = 72, y = 0) { const p = []; for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, b = (k + 1) / n * Math.PI * 2; p.push(Math.cos(a) * r, y, Math.sin(a) * r, Math.cos(b) * r, y, Math.sin(b) * r); } return p; }
+const RINGS = new THREE.Group(); scene.add(RINGS);
+[[1.5, .5], [2.2, .3], [3.0, .18]].forEach(([r, o]) => { const l = segs(ringSegs(r), 1.4, o); l.userData.base = o; RINGS.add(l); });
+const DOT = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })); scene.add(DOT);
+function halo(x, y, r, a = 1, lime = false) {
+  if (a <= 0) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a;
+  const gr = g.createRadialGradient(x, y, 0, x, y, r); const c = lime ? '214,242,90' : '255,255,255';
+  gr.addColorStop(0, `rgba(${c},.85)`); gr.addColorStop(.25, `rgba(${c},.25)`); gr.addColorStop(1, `rgba(${c},0)`);
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
+}
+function pawn(s = 1) {
+  const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
+  const prof = [[0, 0], [.15, 0], [.15, .035], [.09, .07], [.065, .2], [.1, .235], [.05, .265]].map(([x, y]) => new THREE.Vector2(x, y));
+  I.add(obj(new THREE.LatheGeometry(prof, 12), 2.2, 15));
+  const hd = obj(new THREE.SphereGeometry(.085, 10, 8).translate(0, .33, 0), 2.2, 20); I.add(hd);
+  G.scale.setScalar(s); G.userData.I = I; return G;
+}
+// ------------------------------------------------------------------ S0/S1 the hotel card
+function hangCard() {
   const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
   I.add(obj(new THREE.BoxGeometry(.85, 1.25, .04).translate(0, -.625, 0), 2.6));
   const ring = []; for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, b = (k + 1) / 24 * Math.PI * 2; ring.push(Math.cos(a) * .09, -.16 + Math.sin(a) * .09, .025, Math.cos(b) * .09, -.16 + Math.sin(b) * .09, .025); }
   I.add(segs(ring, 1.6, .8));
-  const ln = []; for (let k = 0; k < 7; k++) ln.push(-.28, -.42 - k * .1, .025, k % 3 === 2 ? .1 : .28, -.42 - k * .1, .025);
-  const L = segs(ln, 1.8, .9); L.userData.base = .9; I.add(L);
-  return G;
+  const title = segs([-.28, -.34, .025, .28, -.34, .025, -.28, -.42, .025, .18, -.42, .025], 2.4, .95); title.userData.base = .95; I.add(title);
+  // the sentence: two alternative versions, drawn as ruled lines
+  const A = segs([-.28, -.6, .025, .28, -.6, .025, -.28, -.7, .025, .2, -.7, .025, -.28, -.8, .025, .1, -.8, .025], 1.8, .85); A.userData.base = .85; I.add(A);
+  const Bq = segs([-.28, -.6, .025, .28, -.6, .025, -.28, -.7, .025, .28, -.7, .025, -.28, -.8, .025, .28, -.8, .025, -.28, -.9, .025, .16, -.9, .025], 2.4, 1); Bq.userData.base = 1; I.add(Bq);
+  G.userData = { I, A, B: Bq }; return G;
 }
-function towelRail() {
-  const G = new THREE.Group();
-  G.add(obj(new THREE.BoxGeometry(1.3, .05, .05).translate(0, 1.3, 0), 2.6));
-  for (const x of [-.65, .65]) G.add(obj(new THREE.BoxGeometry(.05, .12, .12).translate(x, 1.3, -.04), 2.4));
-  const T = gridBox(.95, .75, .09, .1583); T.position.set(0, .55, .06); T.userData.towel = true; G.add(T);
-  G.userData.towel = T; return G;
+const HC = hangCard(); scene.add(HC);
+const RAIL = new THREE.Group(); scene.add(RAIL);
+RAIL.add(obj(new THREE.BoxGeometry(1.3, .05, .05).translate(0, 1.3, 0), 2.6));
+for (const x of [-.65, .65]) RAIL.add(obj(new THREE.BoxGeometry(.05, .12, .12).translate(x, 1.3, -.04), 2.4));
+const TOWEL = gridBox(.95, .75, .09, .1583); TOWEL.position.set(0, .55, .06); RAIL.add(TOWEL);
+// ------------------------------------------------------------------ S2 two corridors of doors
+const ROWS = [0, 1].map(() => {
+  const G = new THREE.Group(); const doors = [];
+  for (let i = 0; i < 20; i++) {
+    const d = new THREE.Group(); d.add(obj(new THREE.BoxGeometry(.2, .34, .03).translate(0, .17, 0), 2));
+    const kn = obj(new THREE.SphereGeometry(.02, 6, 5).translate(.07, .16, .03), 1.5, 30); d.add(kn);
+    const tw = obj(new THREE.BoxGeometry(.05, .13, .012).translate(.07, .065, .045), 1.6); tw.visible = false; d.add(tw); d.userData.tw = tw;
+    d.position.set((i % 5 - 2) * .24, Math.floor(i / 5) * .43, 0); G.add(d); doors.push(d);
+  } G.userData.doors = doors; scene.add(G); return G;
+});
+// ------------------------------------------------------------------ S3 pawns that follow
+const PAWNS = Array.from({ length: 9 }, (_, i) => { const p = pawn(1.5); scene.add(p); return p; });
+// ------------------------------------------------------------------ S4/S5 two restaurants
+function shopFront() {
+  const G = new THREE.Group(); G.add(gridBox(1.2, .8, .6, .2));
+  G.add(obj(new THREE.BoxGeometry(1.35, .06, .75).translate(0, .95, .12), 2.6));
+  for (const x of [-.6, .6]) { const p = gridBox(.05, .9, .05, .3); p.position.set(x, 0, .38); G.add(p); }
+  const door = obj(new THREE.BoxGeometry(.28, .5, .03).translate(0, .25, .31), 2.2); G.add(door);
+  const stars = Array.from({ length: 5 }, (_, i) => { const st = obj(new THREE.OctahedronGeometry(.07).scale(1, 1, .3), 2, 15); st.position.set(-.34 + i * .17, 1.25, .1); st.visible = false; G.add(st); return st; });
+  G.userData.stars = stars; return G;
 }
-const HCARDS = [hangCard(), hangCard(), hangCard()]; HCARDS.forEach(c => scene.add(c));
-const RAIL = towelRail(); scene.add(RAIL);
-const TOW = [gridBox(.7, 1.05, .7, .15), gridBox(.7, 1.32, .7, .1467)]; TOW.forEach(c => scene.add(c));
-const CUBES = Array.from({ length: 9 }, (_, i) => { const c = gridBox(.2, .34, .2, .0567); scene.add(c); return c; });
-const SHOP = new THREE.Group(); scene.add(SHOP);
-SHOP.add(gridBox(2.0, .7, .6, .2));
-for (const x of [-1.0, 1.0]) { const p = gridBox(.06, 1.5, .06, .25); p.position.set(x, 0, .25); SHOP.add(p); }
-SHOP.add(obj(new THREE.BoxGeometry(2.3, .07, .9).translate(0, 1.55, .1), 2.6));
-const BOARD = new THREE.Group(); BOARD.position.set(.5, .7, .1); SHOP.add(BOARD);
-BOARD.add(obj(new THREE.BoxGeometry(1.0, .55, .05).translate(0, .275, 0), 2.6));
-const STARS = Array.from({ length: 5 }, (_, i) => { const s = obj(new THREE.OctahedronGeometry(.085).scale(1, 1, .3), 2.2, 15); s.position.set(-.38 + i * .19, .28, .04); BOARD.add(s); return s; });
-const PEOPLE = Array.from({ length: 3 }, (_, i) => { const c = gridBox(.16, .3, .16, .0533); c.position.set(-.55 + i * .3, .7, .38); SHOP.add(c); return c; });
-const POP = obj(new THREE.BoxGeometry(.5, .16, .04).translate(0, .08, 0), 2.4); POP.position.set(-.6, .7, .15); SHOP.add(POP);
+const SHOPS = [shopFront(), shopFront()]; SHOPS.forEach(s => scene.add(s));
+const CROWD = Array.from({ length: 8 }, () => { const p = pawn(1.15); scene.add(p); return p; });
+const WALKER = pawn(1.5); scene.add(WALKER);
 
 // ------------------------------------------------------------------ beats
 const B = {
-  card: at('Please reuse'), ignored: at('Most guests ignored'),
-  res: at('Researchers'), one: at('One asked'), other: at('The other said'), same: at('Same hotel'),
-  p35: at('Thirty five'), p44: at('Forty four'), people: at('We do what'),
-  biz: at('Now think'), web: at('A website with no'), shopb: at('A shop with no'), anyone: at('Is anyone'), alone: at("That's guessing"),
-  show: at('Show them'), real: at('Real reviews'), recent: at('Recent orders'), pop: at('Most popular'), we: at("That's what we build"),
-  send: at('Send this'),
+  card: at('Please reuse'), ign: at('Asking people'), secret: at('The secret'), res: at('Researchers'), one: at('One asked'), other: at('The other said'),
+  p35: at('Thirty five'), p44: at('Forty four'), copy: at('People copy'),
+  pic: at('Now picture'), empty: at('A website with no'), anyone: at('Is anyone'), walk: at('So people walk'),
+  show: at('Show them'), real: at('Real reviews'), recent: at('Recent orders'), pop: at('Most popular'), we: at("That's what we build"), send: at('Send this'),
 };
 const shot = t => { let i = 0; for (let k = 0; k < SC.length; k++) if (t >= SC[k] - .02) i = k; return i; };
-function hideAll() { [...HCARDS, RAIL, ...TOW, ...CUBES, SHOP].forEach(o => o.visible = false); }
+function hideAll() { [HC, RAIL, ...ROWS, ...PAWNS, ...SHOPS, ...CROWD, WALKER, DOT].forEach(o => o.visible = false); }
 function headline(lines, y, px, hl, t, a = 1) {
   const font = `${px}px Serif`; g.save(); g.font = font; g.textAlign = 'left'; g.globalAlpha = a;
   lines.forEach((ln, i) => {
@@ -197,90 +223,120 @@ function headline(lines, y, px, hl, t, a = 1) {
   });
   g.restore();
 }
-function setShop(t, o = {}) {
-  SHOP.visible = true; SHOP.position.set(.22, 0, 0); look(SHOP, 1, 1, 0);
-  STARS.forEach((s, i) => { const k = o.stars ? back(seg(t, o.stars + i * .22, o.stars + i * .22 + .4), 1.6) : 0; s.scale.setScalar(o.stars ? Math.max(.001, k) : 1); look(s, o.stars ? 1 : .5, o.stars ? 1.4 : 1, o.stars ? ss(k) : 0); });
-  PEOPLE.forEach((p, i) => { const r = o.people ? sp(seg(t, o.people + i * .25, o.people + .5 + i * .25)) : 0; p.visible = r > .02; p.scale.set(1, Math.max(.001, r), 1); });
-  POP.visible = !!o.pop; if (o.pop) look(POP, 1, 1.4, ss(seg(t, o.pop, o.pop + .4)));
-}
+const place = (o, x, y, z, ry = 0) => { o.visible = true; o.position.set(x, y, z); o.rotation.y = ry; };
+const CANVAS_P = new THREE.Vector3();
+function dotAt(x, y, z, a = 1, lime = false) { DOT.visible = a > 0; DOT.position.set(x, y, z); DOT.updateMatrixWorld(); const [sx, sy] = proj(x, y, z); return () => halo(sx, sy, 90, a, lime); }
 
 // ------------------------------------------------------------------ render
 function render(t) {
-  const S = shot(t), drawTags = [];
+  const S = shot(t), drawTags = [], glows = [];
   hideAll(); g.clearRect(0, 0, W, H);
+  RINGS.visible = true; RINGS.position.set(0, 0, 0); look(RINGS, 1, 1, 0);
 
-  if (S === 0) { // hook: the plain card swings beside a towel on the rail
+  if (S === 0) { // the plain card swings; nobody reuses the towel
     const u = seg(t, 0, SC[1]);
-    setCam(0, .72, 0, lerp(-14, 5, eio(u)), lerp(5, 9, u), lerp(11.4, 10.4, eio(u)), 34);
+    setCam(0, .72, 0, lerp(-14, 5, eio(u)), lerp(5, 9, u), lerp(11.4, 10.2, eio(u)), 34);
     RAIL.visible = true; RAIL.scale.setScalar(.82); RAIL.position.set(-.62, 0, 0); look(RAIL, 1, 1, 0);
-    const C = HCARDS[0]; C.visible = true; C.scale.setScalar(.82); C.position.set(.72, 1.1, 0); C.rotation.z = .35 * Math.exp(-t * .9) * Math.cos(t * 5); look(C, 1, 1, 0);
-    headline(['One sentence.', 'More reused towels.'], 400, 82, [null, 'More reused'], t);
+    HC.visible = true; HC.scale.setScalar(.82); HC.position.set(.72, 1.1, 0); HC.rotation.z = .35 * Math.exp(-t * .8) * Math.cos(t * 5); look(HC, 1, 1, 0);
+    HC.userData.A.visible = true; HC.userData.B.visible = false;
+    glows.push(dotAt(.72, 1.1 - .16 * .82, .03, 1));
+    headline(['Asking people', 'to save the planet', 'barely works.'], 380, 80, [null, null, 'barely works.'], t);
   }
 
-  if (S === 1) { // two cards, one sentence different
+  if (S === 1) { // one card on a turntable; one sentence swaps
     const u = seg(t, SC[1], SC[2]);
-    setCam(0, .6, 0, lerp(12, -8, eio(u)), lerp(7, 10, u), lerp(11.0, 10.0, eio(u)), 36);
-    const A = HCARDS[1], Bc = HCARDS[2];
-    const ra = sp(seg(t, B.one - .1, B.one + .5)), rb = sp(seg(t, B.other - .1, B.other + .5));
-    A.visible = ra > .02; A.position.set(-.62, 1.15, 0); A.rotation.set(0, .2, 0); A.scale.set(.9, .9 * Math.max(.001, ra), .9);
-    Bc.visible = rb > .02; Bc.position.set(.62, 1.15, 0); Bc.rotation.set(0, -.2, 0); Bc.scale.set(.9, .9 * Math.max(.001, rb), .9);
-    look(A, 1, 1, 0); look(Bc, 1, 1 + .3 * ss(seg(t, B.other, B.other + .4)), ss(seg(t, B.other, B.other + .4)));
-    const [ax, ay] = projObj(A, 0), [bx, by] = projObj(Bc, 0);
-    drawTags.push(() => tag(ax, ay - 16, ['help the planet'], { a: ss(seg(t, B.one + .2, B.one + .55)), px: 40, sub: 'CARD ONE' }));
-    drawTags.push(() => tag(bx, by - 16, ['most guests reuse'], { a: ss(seg(t, B.other + .2, B.other + .55)), px: 40, sub: 'CARD TWO', inv: true }));
+    setCam(0, .55, 0, lerp(10, -10, eio(u)), lerp(6, 9, u), lerp(9.4, 8.4, eio(u)), 36);
+    HC.visible = true; HC.scale.setScalar(1.15); HC.position.set(0, 1.45, 0); HC.rotation.set(0, 0, 0);
+    HC.userData.I.rotation.y = Math.sin(t * .8) * .35;
+    const sw = ss(seg(t, B.other - .05, B.other + .35));
+    HC.userData.A.visible = sw < .5; HC.userData.B.visible = sw >= .5; look(HC, 1, 1, 0);
+    HC.userData.B.material.color.copy(_cl); HC.userData.B.material.opacity = 1; HC.userData.B.material.linewidth = 3.2;
+    const [cx, cy] = projObj(HC, -.6);
+    const flash = Math.sin(clamp((t - B.other) / .8) * Math.PI);
+    halo(cx, cy + 120, 190 * flash, flash * .7, true);
+    drawTags.push(() => tag(cx, cy - 330, ['help the planet'], { a: ss(seg(t, B.one + .1, B.one + .45)) * (1 - sw), px: 44, sub: 'CARD ONE' }));
+    drawTags.push(() => tag(cx, cy - 330, ['most guests reuse'], { a: sw, px: 44, sub: 'CARD TWO', inv: true }));
     srcNote(t, ss(seg(t, SC[1] + .3, SC[1] + .8)));
   }
 
-  if (S === 2) { // 35% vs 44%
+  if (S === 2) { // two blocks of 20 doors: towels hang on the knobs of guests who reuse
     const u = seg(t, SC[2], SC[3]);
-    setCam(0, .75, 0, lerp(-12, 10, eio(u)), lerp(3, 7, u), lerp(10.0, 9.0, eio(u)), 38);
-    [[-.6, B.p35, '35%', 'CARD ONE', 1.05], [.6, B.p44, '44%', 'CARD TWO', 1.32]].forEach(([x, tb, lab, sub, h], i) => {
-      const T = TOW[i]; const r = sp(seg(t, tb - .1, tb + .8));
-      T.visible = r > .02; T.position.set(x, 0, 0); T.scale.set(1, Math.max(.001, r), 1);
-      look(T, i ? 1 : .8, 1, i ? ss(seg(t, B.p44, B.p44 + .5)) : 0);
-      const [px, py] = projObj(T, h * r + .05);
-      drawTags.push(() => tag(px, py - 14, [lab], { a: ss(seg(t, tb + .3, tb + .7)), px: 60, sub, inv: i === 1 }));
+    setCam(0, .7, 0, lerp(-10, 8, eio(u)), lerp(4, 7, u), lerp(11.8, 10.8, eio(u)), 38);
+    const on = [[0, 1, 2, 3, 4, 5, 6, 7, 8].slice(0, 7), [0, 1, 2, 3, 4, 5, 6, 7, 8]];
+    const idx = [[1, 4, 6, 9, 13, 16, 18], [0, 2, 3, 6, 8, 11, 13, 15, 19]];
+    const T0 = [B.p35 + .9, B.p44 + .9];
+    [[-.72, 'CARD ONE', '35%', B.p35], [.72, 'CARD TWO', '44%', B.p44]].forEach(([x, sub, lab, tb], r) => {
+      const R = ROWS[r]; R.visible = true; R.position.set(x, 0, 0); R.rotation.y = 0; look(R, r ? 1 : .85, 1, 0);
+      R.userData.doors.forEach((d, i) => {
+        const pop = sp(seg(t, tb - .1 + (i % 7) * .03, tb + .5 + (i % 7) * .03)); d.scale.set(1, Math.max(.001, pop), 1);
+        const k = idx[r].indexOf(i); const tw = k >= 0 ? sp(seg(t, T0[r] + k * .16, T0[r] + k * .16 + .4)) : 0;
+        d.userData.tw.visible = tw > .02; d.userData.tw.scale.setScalar(Math.max(.001, tw)); look(d.userData.tw, 1, 1.4, ss(tw));
+      });
+      const [px, py] = projObj(R, 1.9);
+      drawTags.push(() => tag(px, py - 14, [lab], { a: ss(seg(t, tb + 1.4, tb + 1.8)), px: 60, sub, inv: r === 1 }));
     });
     srcNote(t, 1);
   }
 
-  if (S === 3) { // we do what people like us do
+  if (S === 3) { // people copy people like them: pawns turn and follow a leader
     const u = seg(t, SC[3], SC[4]);
-    setCam(0, .45, 0, lerp(-10, 10, eio(u)), lerp(8, 12, u), lerp(10.2, 9.4, eio(u)), 36);
-    CUBES.forEach((c, i) => {
-      c.visible = true; c.scale.setScalar(1.45); c.position.set(-1.2 + i * .3, 0, 0); c.rotation.y = 0;
-      const on = ss(seg(t, B.people + .3 + i * .12, B.people + .6 + i * .12));
-      look(c, 1, 1 + .4 * on, i === 0 ? 1 : on);
+    setCam(0, .4, 0, lerp(-16, 10, eio(u)), lerp(14, 22, u), lerp(9.0, 8.0, eio(u)), 36);
+    PAWNS.forEach((p, i) => {
+      const gx = (i % 3 - 1) * .7 - .4, gz = (Math.floor(i / 3) - 1) * .7;
+      const turn = ss(seg(t, B.copy + .3 + (i % 3) * .12 + Math.floor(i / 3) * .18, B.copy + .8 + (i % 3) * .12 + Math.floor(i / 3) * .18));
+      const lead = i === 4 ? sp(seg(t, B.copy + .2, B.copy + 1.2)) : 0;
+      const walk = ss(seg(t, B.copy + .9 + (i % 3) * .1 + Math.floor(i / 3) * .15, B.copy + 1.8));
+      place(p, gx + (i === 4 ? lead * .9 : walk * .9), 0, gz, lerp(.4 * (i - 4), Math.PI / 2, i === 4 ? 1 : turn)); p.userData.I.position.y = Math.abs(Math.sin(t * 6 + i)) * .04 * (i === 4 ? lead : walk) * 2;
+      look(p, i === 4 ? 1 : .8, 1, i === 4 ? 1 : turn * .85);
     });
-    const [x, y] = projObj(CUBES[4], .45);
-    drawTags.push(() => tag(x, y - 30, ['people like us'], { a: ss(seg(t, B.people + .5, B.people + .9)), px: 54, inv: true }));
+    glows.push(dotAt(-.4 + sp(seg(t, B.copy + .2, B.copy + 1.2)) * .9, .72, 0, 1, true));
+    const [x, y] = projObj(PAWNS[4], .8);
+    drawTags.push(() => tag(x, y - 60, ['people like them'], { a: ss(seg(t, B.copy + .9, B.copy + 1.3)), px: 52, inv: true }));
     srcNote(t, 1 - ss(seg(t, SC[4] - .5, SC[4] - .1)));
   }
 
-  if (S === 4) { // your business: no sign anyone else is here
+  if (S === 4) { // two restaurants: the busy one wins
     const u = seg(t, SC[4], SC[5]);
-    setCam(0, .85, 0, lerp(-12, 8, eio(u)), lerp(6, 9, u), lerp(12.6, 11.8, eio(u)), 36);
-    setShop(t, {});
-    const [bx, by] = projObj(BOARD, .6);
-    drawTags.push(() => tag(bx + 40, by - 40, ['no reviews'], { a: ss(seg(t, B.web + .6, B.web + .95)), px: 44 }));
-    drawTags.push(() => tag((SAFE.x0 + SAFE.x1) / 2, 1330, ['guessing alone'], { a: ss(seg(t, B.alone, B.alone + .3)), px: 56, inv: true }));
+    setCam(0, .3, 0, lerp(-10, 8, eio(u)), lerp(7, 9, u), lerp(11.4, 10.4, eio(u)), 36);
+    place(SHOPS[0], -.76, 0, 0); place(SHOPS[1], .76, 0, 0); SHOPS.forEach(s => { s.scale.setScalar(.74); look(s, 1, 1, 0); s.userData.stars.forEach(st => st.visible = false); });
+    CROWD.forEach((c, i) => { const q = i < 5; const r = q ? sp(seg(t, B.empty + .4 + i * .18, B.empty + .8 + i * .18)) : 0; c.visible = q && r > .02; c.scale.setScalar(1.15 * Math.max(.001, r)); place(c, .95 * 1 + (i - 2) * .0, 0, .75 + i * .26, 0); c.rotation.y = Math.PI; c.position.x = .76; look(c, 1, 1, 0); c.visible = q && r > .02; });
+    const wk = ss(seg(t, B.walk, B.walk + 1.3));
+    place(WALKER, lerp(-.0, .76, wk), 0, lerp(1.6, 2.0, wk), lerp(.3, -.4, wk)); look(WALKER, 1, 1, 1);
+    glows.push(dotAt(WALKER.position.x, .75, WALKER.position.z, 1, true));
+    const [wx, wy] = projObj(WALKER, .9);
+    const qA = ss(seg(t, B.anyone, B.anyone + .3)) * (1 - ss(seg(t, B.walk, B.walk + .4)));
+    drawTags.push(() => tag(wx - 40, wy - 40, ['?'], { a: qA, px: 70 }));
+    const [sx, sy] = projObj(SHOPS[0], 1.2);
+    drawTags.push(() => tag(sx, sy - 10, ['no reviews'], { a: ss(seg(t, B.empty + .5, B.empty + .85)) * (1 - ss(seg(t, B.walk + .6, B.walk + 1))), px: 40 }));
+    drawTags.push(() => tag((SAFE.x0 + SAFE.x1) / 2, 1330, ['the busy one'], { a: ss(seg(t, B.walk + .7, B.walk + 1.1)), px: 56, inv: true }));
   }
 
-  if (S === 5) { // the fix: reviews, recent orders, most popular
+  if (S === 5) { // the fix: crowd and stars arrive at the empty shop
     const u = seg(t, SC[5], SC[6]);
-    setCam(0, .85, 0, lerp(8, -8, eio(u)), lerp(7, 10, u), lerp(12.4, 11.6, eio(u)), 36);
-    setShop(t, { stars: B.real + .2, people: B.recent + .2, pop: B.pop + .3 });
-    const [bx, by] = projObj(BOARD, .6), [px, py] = projObj(POP, .12);
-    drawTags.push(() => tag(bx + 40, by - 40, ['real reviews'], { a: ss(seg(t, B.real + .9, B.real + 1.25)), px: 42, inv: true }));
-    drawTags.push(() => tag(px - 10, py + 110, ['most popular'], { a: ss(seg(t, B.pop + .5, B.pop + .85)), px: 40 }));
+    setCam(0, .3, 0, lerp(8, -8, eio(u)), lerp(7, 10, u), lerp(11.2, 10.4, eio(u)), 36);
+    place(SHOPS[0], -.76, 0, 0); place(SHOPS[1], .76, 0, 0); SHOPS.forEach(s => { s.scale.setScalar(.74); look(s, 1, 1, 0); });
+    SHOPS[1].userData.stars.forEach(st => st.visible = false);
+    SHOPS[0].userData.stars.forEach((st, i) => { const k = sp(seg(t, B.real + .1 + i * .22, B.real + .5 + i * .22)); st.visible = k > .02; st.scale.setScalar(Math.max(.001, k)); look(st, 1, 1.5, ss(k)); });
+    CROWD.forEach((c, i) => { // left shop gets customers one by one, right shop keeps its queue
+      const left = i >= 5 ? false : false; void left;
+      const r = i < 5 ? 1 : sp(seg(t, B.recent + .2 + (i - 5) * .3, B.recent + .7 + (i - 5) * .3));
+      const x = i < 5 ? .76 : -.76, z = i < 5 ? .75 + i * .26 : .75 + (i - 5) * .26;
+      c.visible = r > .02; c.scale.setScalar(1.15 * Math.max(.001, r)); c.position.set(x, 0, z); c.rotation.y = Math.PI; look(c, i < 5 ? .6 : 1, 1, i < 5 ? 0 : ss(r));
+    });
+    WALKER.visible = false;
+    glows.push(dotAt(-.95 + (-.34 + 4 * .17) * .82, 1.25 * .82, .1 * .82, ss(seg(t, B.real + 1.0, B.real + 1.3)), true));
+    const [sx, sy] = projObj(SHOPS[0], 1.6);
+    const tx = (a, b, c) => [['real reviews', ss(seg(t, B.real + 1.1, B.real + 1.4)) * (1 - ss(seg(t, B.recent, B.recent + .25)))], ['recent orders', ss(seg(t, B.recent + .5, B.recent + .8)) * (1 - ss(seg(t, B.pop, B.pop + .25)))], ['most popular', ss(seg(t, B.pop + .3, B.pop + .6))]];
+    tx().forEach(([txt, a]) => drawTags.push(() => tag(sx, sy - 14, [txt], { a, px: 44, inv: true })));
     const wA = ss(seg(t, B.we, B.we + .35));
-    drawTags.push(() => tag((SAFE.x0 + SAFE.x1) / 2, 1330, ['built by Moodbod'], { a: wA, px: 56, inv: true }));
+    drawTags.push(() => tag((SAFE.x0 + SAFE.x1) / 2, 1290, ['built by Moodbod'], { a: wA, px: 56, inv: true }));
   }
 
-  if (S === 6) { // CTA
+  if (S === 6) { // CTA: shop is busy now; keyword typed into a pill
     const u = seg(t, SC[6], DUR);
-    setCam(0, .85, 0, lerp(-8, 6, eio(u)), lerp(7, 10, u), lerp(12.6, 11.8, eio(u)), 34);
-    setShop(t, { stars: 0 }); STARS.forEach(s => { s.scale.setScalar(1); look(s, 1, 1.4, 1); }); PEOPLE.forEach(p => { p.visible = true; p.scale.set(1, 1, 1); }); POP.visible = true; look(POP, 1, 1.4, 1);
+    setCam(0, .85, 0, lerp(-8, 6, eio(u)), lerp(7, 10, u), lerp(12.2, 11.4, eio(u)), 34);
+    place(SHOPS[0], 0, 0, 0); SHOPS[0].scale.setScalar(.95); look(SHOPS[0], 1, 1, 0); SHOPS[0].userData.stars.forEach(st => { st.visible = true; st.scale.setScalar(1); look(st, 1, 1.5, 1); });
+    CROWD.slice(0, 6).forEach((c, i) => { place(c, (i - 2.5) * .26, 0, .85 + (i % 2) * .22, Math.PI); c.scale.setScalar(1.15); look(c, 1, 1, i % 3 === 0 ? 1 : 0); });
     const head = 'Send this to the friend whose website has no reviews.';
     const font = '74px Serif', ls = wrap(head, font, 720), words = head.split(' ');
     let wi = 0; const tl = LINES.find(l => l.sc === 6);
@@ -294,18 +350,26 @@ function render(t) {
       }
     });
     g.restore();
-    const hA = ss(seg(t, tl.start + tl.dur + .1, tl.start + tl.dur + .5));
+    // keyword pill: the viewer types the word (as in the reference's SKILL bar)
+    const t0 = tl.start + tl.dur + .1, pa = ss(seg(t, t0, t0 + .4));
     drawTags.push(() => {
-      const cx = (SAFE.x0 + SAFE.x1) / 2, font = '64px Serif', h = '@moodbod.agency', w = textW(h, font), u = eo(seg(t, tl.start + tl.dur + .25, tl.start + tl.dur + .85));
-      g.save(); g.globalAlpha = hA; g.textAlign = 'center';
-      g.font = '600 26px Jost'; g.letterSpacing = '6px'; g.fillStyle = 'rgba(244,241,234,.7)'; g.fillText('FOLLOW FOR MORE', cx + 3, 1392); g.letterSpacing = '0px';
-      g.fillStyle = CSS.lime; g.beginPath(); g.roundRect(cx - w / 2 - 18, 1410, (w + 36) * u, 78, 12); g.fill();
-      g.font = font; g.fillStyle = '#111'; g.fillText(h, cx, 1466 + (1 - hA) * 8);
+      const cx = (SAFE.x0 + SAFE.x1) / 2, w = 560, h = 92, x = cx - w / 2, y = 1330, word = 'TOWEL', n = Math.floor(clamp((t - t0 - .5) / .9) * (word.length + .99));
+      g.save(); g.globalAlpha = pa; g.strokeStyle = CSS.ink; g.lineWidth = 3; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.stroke();
+      g.font = '600 38px Jost'; g.letterSpacing = '6px'; g.fillStyle = CSS.ink; g.textAlign = 'left'; g.fillText('DM  ' + word.slice(0, n) + (n < word.length && Math.floor(t * 3) % 2 ? '|' : ''), x + 44, y + 60); g.letterSpacing = '0px';
+      g.fillStyle = CSS.lime; g.beginPath(); g.arc(x + w - 46, y + h / 2, 30, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111'; g.beginPath(); g.moveTo(x + w - 54, y + h / 2 - 12); g.lineTo(x + w - 54, y + h / 2 + 12); g.lineTo(x + w - 34, y + h / 2); g.closePath(); g.fill();
       g.restore();
+    });
+    const hA = ss(seg(t, t0 + 1.6, t0 + 2.0));
+    drawTags.push(() => {
+      const cx = (SAFE.x0 + SAFE.x1) / 2, font = '54px Serif', h = '@moodbod.agency', w = textW(h, font);
+      g.save(); g.globalAlpha = hA; g.textAlign = 'center'; g.fillStyle = CSS.lime; g.beginPath(); g.roundRect(cx - w / 2 - 16, 1440, w + 32, 66, 12); g.fill();
+      g.font = font; g.fillStyle = '#111'; g.fillText(h, cx, 1489); g.restore();
     });
   }
 
   renderer.render(scene, camera);
+  glows.forEach(f => f());
   drawTags.forEach(f => f());
   subtitles(t);
   for (const k of [1, 2, 3, 4, 5, 6]) { const d = 1 - ss(seg(t, SC[k] - .02, SC[k] + .16)); if (t >= SC[k] - .02 && d > 0) { g.fillStyle = `rgba(20,20,20,${d})`; g.fillRect(0, 0, W, H); } }

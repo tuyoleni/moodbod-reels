@@ -16,37 +16,37 @@
      "who": "guest",
      "t": "Please reuse your towels. Help save the environment."
     },
-    "Most guests ignored that card."
+    "Asking people to save the planet barely works."
    ]
   },
   {
    "lines": [
+    "The secret is one different sentence.",
     "Researchers tested new cards in a hotel.",
     "One asked guests to help save the environment.",
-    "The other said most guests reuse their towels.",
-    "Same hotel. A different sentence."
+    "The other said most guests reuse their towels."
    ]
   },
   {
    "lines": [
-    "Thirty five percent reused their towels with the first card.",
+    "Thirty five percent reused with the first card.",
     "Forty four percent with the second."
    ]
   },
   {
    "lines": [
-    "We do what people like us do."
+    "People copy people like them."
    ]
   },
   {
    "lines": [
-    "Now think about your business.",
-    "A website with no reviews. A shop with no sign of other customers.",
+    "Now picture your business.",
+    "A website with no reviews is an empty restaurant.",
     {
      "who": "guest",
      "t": "Is anyone even buying here?"
     },
-    "That's guessing alone."
+    "So people walk to the busy one."
    ]
   },
   {
@@ -62,5 +62,5 @@
    ]
   }
  ],
- "caption": "One sentence on a hotel card got more guests to reuse their towels.\n\nNoah Goldstein, Robert Cialdini and Vladas Griskevicius tested towel cards in a hotel. The usual card asked guests to help save the environment. 35% reused their towels. A card saying most other guests reuse theirs lifted it to 44%. A card naming guests who stayed in that very room pushed it to about half.\n\nWe do what people like us do. Your customers are the same. A website with no reviews, a shop with no sign of other customers: that's guessing alone.\n\nShow them they're not the first: real reviews, recent orders, a \"most popular\" tag right on the page. That's what we build at Moodbod: websites and booking apps that make customers feel safe to say yes.\n\nDM us the word TOWEL and we'll show you where to start.\n\nSource: Goldstein, Cialdini & Griskevicius, \"A Room with a Viewpoint\", Journal of Consumer Research (2008)."
+ "caption": "Asking guests to save the planet barely worked. One different sentence did.\n\nNoah Goldstein, Robert Cialdini and Vladas Griskevicius tested towel cards in a hotel. The usual card asked guests to help save the environment. 35% reused their towels. A card saying most other guests reuse theirs lifted it to 44%. A card naming guests who stayed in that very room pushed it to about half.\n\nWe do what people like us do. Your customers are the same. A website with no reviews, a shop with no sign of other customers: that's guessing alone.\n\nShow them they're not the first: real reviews, recent orders, a \"most popular\" tag right on the page. That's what we build at Moodbod: websites and booking apps that make customers feel safe to say yes.\n\nDM us the word TOWEL and we'll show you where to start.\n\nSource: Goldstein, Cialdini & Griskevicius, \"A Room with a Viewpoint\", Journal of Consumer Research (2008)."
 }
