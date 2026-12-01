@@ -144,3 +144,6 @@ Reference: instagram.com/oddfellowstv (refs: assets/refs/oddfellows_covers.jpg).
 - Contrarian / investigator hooks ("Some apps make you wait on purpose.") backed by one cited study.
 - One idea, one reveal, then a named-persona send CTA: "Send this to the friend who…". Sends per reach is the metric to win.
 - Post new formats as TRIAL reels first (recipe in 2m); judge on 3s hold, avg watch, and shares.
+
+## 2p. USER VERDICT 2026-12-01
+The user rejected the 3D wireframe "viral template" reel (wait-on-purpose-3d): "ugly and the UI is just shit, I prefer my original content". Do NOT post it. Don't build new reels in the 3D wireframe or midcentury-toon styles unless the user asks. Default back to the account's original content style.
