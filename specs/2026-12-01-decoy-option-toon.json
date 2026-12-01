@@ -1,0 +1,12 @@
+{"slug":"2026-12-01-decoy-option-toon","format":"midcentury-toon bespoke (study story)","bg":"offwhite","voice":"af_heart","gap":0.2,
+"voices":{"narrator":{"voice":"af_heart"},"barista":{"voice":"bm_lewis","speed":1.05},"customer":{"voice":"af_jessica","speed":1.0}},
+"scenes":[
+ {"lines":[{"who":"barista","t":"Small, medium or large?","gap":0.25},{"who":"customer","t":"Large, I guess.","gap":0.25},"You didn't choose that. A useless option did."]},
+ {"lines":["A magazine offered three plans. Web only, fifty nine dollars. Print only, a hundred and twenty five. Print and web, also a hundred and twenty five."]},
+ {"lines":["A hundred students chose. Eighty four percent took print and web. Nobody took print only."]},
+ {"lines":["Then the option nobody wanted was removed. Now sixty eight percent took the cheap one."]},
+ {"lines":["We don't know what anything is worth. We compare. The useless option made the big one look like a steal."]},
+ {"lines":["Pricing pages work the same way. So be honest."]},
+ {"lines":["Do you always pick the middle one? Comment yes or no."]}
+],
+"caption":"You didn't choose the large. A useless option chose it for you.\n\nIn a test described by behavioural economist Dan Ariely (Predictably Irrational, 2008), 100 students saw three Economist subscriptions: web only for $59, print only for $125, and print + web for $125. 84% took print + web, 16% took web only, and nobody took print only. When the print-only option was removed, 68% chose the cheaper web-only plan and 32% chose print + web.\n\nThe print-only plan was a decoy. Nobody wanted it, but it made print + web look like a free upgrade. We rarely know what something is worth, so we compare what's in front of us. Menus, cup sizes and pricing pages use this every day.\n\nBe honest: do you always go for the middle one? Comment YES or NO.\n\nRunning a business in Windhoek? DM us the word PLANS and we'll look at how your prices and packages are laid out.\n\n#psychology #pricing #ux #marketing #moodbod\n\nSources: Dan Ariely, Predictably Irrational (2008); The Conversation, \"The decoy effect: how you are influenced to choose without really knowing it\"; Wikipedia, \"Decoy effect\". Café voices are an illustration with AI voices."}

@@ -100,3 +100,12 @@ Every reel gets its own world and layout built for the story (no shared template
 
 ## 2i. QUEUE
 If log.md has a line marked "QUEUED: next run posts this first", post that draft (drafts/<slug>.mp4 + .caption.txt) at the start of the next run (gates still apply), move it to reels/, update its log line, and then build the day's new reel.
+
+## 2j. SCRIPT FORMAT OF THE WINNERS + CTA (user, 1 Dec 2026)
+Copy the script shape of the top reels (cafeteria, jam, crosswalk):
+1. Hook = a surprising outcome in a place the viewer has personally been (a cafeteria, a grocery shelf, a street crossing, a café menu). It must be about THEM, not about a company's UI ("a button" is not personal).
+2. Who ran it + the real numbers (study or reporting, named in the caption).
+3. The human truth in one plain sentence (people trust what they can see; too many options freeze us; we compare).
+4. ONE line that bridges to apps/websites/business. Never more.
+5. CTA on screen and spoken = an easy one-word answer about the viewer ("Do you always pick the middle one? Comment YES or NO") + "Follow @moodbod.agency for more". The DM keyword (lead) lives in the caption only.
+Reference: specs/2026-12-01-decoy-option-toon.json (films/decoy-toon).
