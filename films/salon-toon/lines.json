@@ -1,0 +1,137 @@
+{
+ "total": 44.18,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.918,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A robot called a hair salon.",
+     "start": 0.0,
+     "dur": 1.685
+    },
+    {
+     "who": "narrator",
+     "text": "It never said it was a robot.",
+     "start": 1.905,
+     "dur": 1.643
+    }
+   ]
+  },
+  {
+   "start": 3.768,
+   "dur": 11.453,
+   "lines": [
+    {
+     "who": "salon",
+     "text": "Hi, how can I help?",
+     "start": 4.118,
+     "dur": 1.408
+    },
+    {
+     "who": "robot",
+     "text": "Hi! I'd like to book a haircut for next week, please.",
+     "start": 5.676,
+     "dur": 3.221
+    },
+    {
+     "who": "salon",
+     "text": "Sure, one sec.",
+     "start": 9.047,
+     "dur": 1.216
+    },
+    {
+     "who": "robot",
+     "text": "Sure, no rush.",
+     "start": 10.463,
+     "dur": 1.493
+    },
+    {
+     "who": "narrator",
+     "text": "That was Google's AI, in twenty eighteen.",
+     "start": 12.377,
+     "dur": 2.475
+    }
+   ]
+  },
+  {
+   "start": 15.071,
+   "dur": 3.037,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The crowd cheered. Critics called it deception.",
+     "start": 15.071,
+     "dur": 2.667
+    }
+   ]
+  },
+  {
+   "start": 17.958,
+   "dur": 6.642,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Since July twenty twenty five, Google's AI calls shops for prices. Quotes back in thirty minutes.",
+     "start": 17.958,
+     "dur": 6.272
+    }
+   ]
+  },
+  {
+   "start": 24.45,
+   "dur": 9.709,
+   "lines": [
+    {
+     "who": "googlebot",
+     "text": "Hi, it's Google's automated system. Dog groom, Saturday. Price?",
+     "start": 24.8,
+     "dur": 4.779
+    },
+    {
+     "who": "owner",
+     "text": "Sorry... can I call you back?",
+     "start": 29.729,
+     "dur": 1.789
+    },
+    {
+     "who": "rival",
+     "text": "Saturday 10am. Here's the price.",
+     "start": 31.768,
+     "dur": 1.941
+    }
+   ]
+  },
+  {
+   "start": 34.009,
+   "dur": 4.735,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Robot or human, same question. What's the price, and when are you free?",
+     "start": 34.129,
+     "dur": 4.245
+    }
+   ]
+  },
+  {
+   "start": 38.594,
+   "dur": 5.586,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "If a robot called you today, would it get a price?",
+     "start": 38.594,
+     "dur": 2.603
+    },
+    {
+     "who": "narrator",
+     "text": "DM us the word price.",
+     "start": 41.417,
+     "dur": 1.493
+    }
+   ]
+  }
+ ]
+}
