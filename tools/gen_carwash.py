@@ -95,7 +95,7 @@ S.append({"type":"stage","lines":["Good apps do it too. Your profile starts at t
 S.append({"type":"stage","lines":["How many stamps do your customers start with?","Follow Moodbod for more."],
  "headline":"How many stamps|do they [[start with?]]",
  "objects":[ground(), car(300,GY-112,d=.1), card(40,60,10,0,"YOUR CARD",d=.3,w=300), {"k":"float","x":330,"y":120,"text":"?","color":INK,"size":60,"d":.8}]})
-spec={"slug":"2026-12-02-car-wash-head-start","format":"character-scene","bg":"offwhite","voice":"am_michael","speed":1.0,"cine":False,"scenes":S,
+spec={"slug":"2026-12-02-car-wash-head-start","format":"character-scene","bg":"offwhite","voice":"am_fenrir","speed":1.12,"gap":0.16,"cine":False,"scenes":S,
 "caption":"""A car wash gave away two free stamps, and almost twice as many customers finished the card.
 
 Researchers Joseph Nunes and Xavier Drèze handed out car wash loyalty cards. One card needed 8 stamps. The other needed 10, but came with 2 already stamped. Same 8 washes to go. 19% finished the first card. 34% finished the one with the head start, and they came back sooner between washes.

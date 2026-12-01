@@ -2,8 +2,9 @@
  "slug": "2026-12-02-car-wash-head-start",
  "format": "character-scene",
  "bg": "offwhite",
- "voice": "am_michael",
- "speed": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
  "cine": false,
  "scenes": [
   {
