@@ -336,8 +336,8 @@ function render(t) {
       const cx = (SAFE.x0 + SAFE.x1) / 2, font = '64px Serif', h = '@moodbod.agency', w = textW(h, font), u = eo(seg(t, tl.start + tl.dur + .25, tl.start + tl.dur + .85));
       g.save(); g.globalAlpha = hA; g.textAlign = 'center';
       g.font = '600 26px Jost'; g.letterSpacing = '6px'; g.fillStyle = 'rgba(244,241,234,.7)'; g.fillText('FOLLOW FOR MORE', cx + 3, 1392); g.letterSpacing = '0px';
-      g.font = font; g.fillStyle = CSS.ink; g.fillText(h, cx, 1462 + (1 - hA) * 8);
-      g.fillStyle = CSS.lime; g.fillRect(cx - w / 2, 1482, w * u, 5);
+      g.fillStyle = CSS.lime; g.beginPath(); g.roundRect(cx - w / 2 - 18, 1410, (w + 36) * u, 78, 12); g.fill();
+      g.font = font; g.fillStyle = '#111'; g.fillText(h, cx, 1466 + (1 - hA) * 8);
       g.restore();
     });
   }
