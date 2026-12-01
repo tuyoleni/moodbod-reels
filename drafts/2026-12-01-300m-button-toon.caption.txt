@@ -1,0 +1,13 @@
+One button stood between a huge online store and $300 million a year.
+
+In usability tests, shoppers who pressed Checkout hit a login form with two choices: Login or Register. One said: "I'm not here to enter into a relationship. I just want to buy something." Returning customers forgot their passwords: about 160,000 reset requests a day, and 75% of those people never tried to finish the purchase. 45% of customers had more than one account.
+
+The fix: the Register button became Continue, with one line: "You do not need to create an account to make purchases on our site." Customers buying went up 45%: an extra $15 million in the first month and an estimated $300 million in the first year (Jared Spool, UIE, 2009).
+
+Most online shops and booking forms in Windhoek still ask for an account before you can pay. Is one of your buttons in the way?
+
+DM us the word BUTTON and we'll check your checkout for free.
+
+#moodbod #uxdesign #websitedesign #windhoek #smallbusinessnamibia
+
+Sources: Jared M. Spool, "The $300 Million Button", UIE (14 Jan 2009); UIE Brain Sparks, "The Back Story for the $300 Million Button" (17 Oct 2011). The retailer was never named. Voices are a reenactment with AI voices.

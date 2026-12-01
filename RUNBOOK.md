@@ -97,3 +97,6 @@ Snapshot 1 Dec 2026 (391 followers, 52 posts):
 - Carousels/feed posts: 15-80 views. Zero comments on everything -> end on a question people can answer in one word.
 Rule: pick "surprising design that changed behaviour / money" stories that tie to websites, apps and automation, and that a viewer would save or send to a friend.
 Every reel gets its own world and layout built for the story (no shared template: no reused caption cards, badges, sunburst or end card).
+
+## 2i. QUEUE
+If log.md has a line marked "QUEUED: next run posts this first", post that draft (drafts/<slug>.mp4 + .caption.txt) at the start of the next run (gates still apply), move it to reels/, update its log line, and then build the day's new reel.

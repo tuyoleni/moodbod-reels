@@ -1,0 +1,89 @@
+{
+ "total": 38.332,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.655,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Changing one button made a shop three hundred million dollars.",
+     "start": 0.0,
+     "dur": 3.285
+    }
+   ]
+  },
+  {
+   "start": 3.505,
+   "dur": 6.451,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A huge online store. You fill your cart, press checkout, and it asks you to log in, or register.",
+     "start": 3.655,
+     "dur": 5.931
+    }
+   ]
+  },
+  {
+   "start": 9.806,
+   "dur": 4.247,
+   "lines": [
+    {
+     "who": "shopper",
+     "text": "I'm not here to enter into a relationship. I just want to buy something.",
+     "start": 9.806,
+     "dur": 3.797
+    }
+   ]
+  },
+  {
+   "start": 13.903,
+   "dur": 8.362,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Returning shoppers forgot their passwords. A hundred and sixty thousand reset requests a day. Three in four never finished buying.",
+     "start": 14.023,
+     "dur": 7.872
+    }
+   ]
+  },
+  {
+   "start": 22.115,
+   "dur": 7.261,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "So the designers removed the register button. It became continue, with one line: you don't need an account to buy.",
+     "start": 22.115,
+     "dur": 6.891
+    }
+   ]
+  },
+  {
+   "start": 29.226,
+   "dur": 4.701,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Buyers went up forty five percent. Fifteen million extra in month one.",
+     "start": 29.226,
+     "dur": 4.331
+    }
+   ]
+  },
+  {
+   "start": 33.777,
+   "dur": 4.555,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Is a button on your site in the way? DM us the word button.",
+     "start": 33.777,
+     "dur": 3.285
+    }
+   ]
+  }
+ ]
+}

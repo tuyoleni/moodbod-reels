@@ -1,0 +1,12 @@
+{"slug":"2026-12-01-300m-button-toon","format":"midcentury-toon bespoke","bg":"offwhite","voice":"af_heart","gap":0.22,
+"voices":{"narrator":{"voice":"af_heart"},"shopper":{"voice":"am_eric","speed":1.0},"designer":{"voice":"bf_emma","speed":1.0}},
+"scenes":[
+ {"lines":["Changing one button made a shop three hundred million dollars."]},
+ {"lead":0.15,"lines":["A huge online store. You fill your cart, press checkout, and it asks you to log in, or register."]},
+ {"lines":[{"who":"shopper","t":"I'm not here to enter into a relationship. I just want to buy something.","gap":0.3}]},
+ {"lines":["Returning shoppers forgot their passwords. A hundred and sixty thousand reset requests a day. Three in four never finished buying."]},
+ {"lines":["So the designers removed the register button. It became continue, with one line: you don't need an account to buy."]},
+ {"lines":["Buyers went up forty five percent. Fifteen million extra in month one."]},
+ {"lines":["Is a button on your site in the way? DM us the word button."]}
+],
+"caption":"One button stood between a huge online store and $300 million a year.\n\nIn usability tests, shoppers who pressed Checkout hit a login form with two choices: Login or Register. One said: \"I'm not here to enter into a relationship. I just want to buy something.\" Returning customers forgot their passwords: about 160,000 reset requests a day, and 75% of those people never tried to finish the purchase. 45% of customers had more than one account.\n\nThe fix: the Register button became Continue, with one line: \"You do not need to create an account to make purchases on our site.\" Customers buying went up 45%: an extra $15 million in the first month and an estimated $300 million in the first year (Jared Spool, UIE, 2009).\n\nMost online shops and booking forms in Windhoek still ask for an account before you can pay. Is one of your buttons in the way?\n\nDM us the word BUTTON and we'll check your checkout for free.\n\n#moodbod #uxdesign #websitedesign #windhoek #smallbusinessnamibia\n\nSources: Jared M. Spool, \"The $300 Million Button\", UIE (14 Jan 2009); UIE Brain Sparks, \"The Back Story for the $300 Million Button\" (17 Oct 2011). The retailer was never named. Voices are a reenactment with AI voices."}
