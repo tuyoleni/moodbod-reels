@@ -161,7 +161,8 @@ function halo(x, y, r, a = 1, lime = false) {
 function pawn(s = 1) { // a person: head, torso, two arms, two legs (limbs swing when walking)
   const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
   I.add(obj(new THREE.BoxGeometry(.17, .3, .1).translate(0, .43, 0), 2.2, 20));
-  I.add(obj(new THREE.IcosahedronGeometry(.08, 1).translate(0, .68, 0), 2.2, 25));
+  I.add(obj(new THREE.CylinderGeometry(.04, .04, .08, 8).translate(0, .62, 0), 2, 20)); // neck
+  { const hd = obj(new THREE.SphereGeometry(.115, 14, 10).translate(0, .75, 0), 2.4, 1); hd.userData.head = 1; I.add(hd); } // clearly visible head
   const limb = (x, y, w, h) => { const P = new THREE.Group(); P.position.set(x, y, 0); P.add(obj(new THREE.BoxGeometry(w, h, w).translate(0, -h / 2, 0), 2, 20)); I.add(P); return P; };
   G.userData.L = limb(-.04, .28, .06, .28); G.userData.R = limb(.04, .28, .06, .28);
   G.userData.AL = limb(-.11, .54, .045, .24); G.userData.AR = limb(.11, .54, .045, .24);

@@ -214,3 +214,6 @@ What each shot actually does (principle, not look; we do not copy objects):
 - Transitions are WHIP-PANS: the old object streaks out sideways blurred while the next arrives from the other side blurred and settles with overshoot. No fades, no black dips.
 - A glowing focal dot is in almost every shot and leads the eye; camera always drifts (orbit/tilt); shots 1.5-4s, cut on the narration.
 Our engine now does (films/towel-3d/main.js): temporal motion blur (6 sub-frames per frame, shutter .05s, up to .27s around cuts), whip-pan between scenes (WHIP offsets the camera sideways), light burst() on key reveals, sp() spring with anticipation, halo() focal glow. Copy these helpers into every new 3D reel. Every scene must have an action that demonstrates its sentence with real mechanics, and every reveal gets a burst.
+
+## 2x. People in 3D must have a visible head (user, 2026-12-02: "the people/char look headless")
+The old pawn head (icosahedron r .08, edge threshold 25) rendered as almost nothing. pawn() in films/towel-3d and films/clock-3d now uses a neck plus a SphereGeometry r .115 (14x10) with edge threshold 1, so the head reads as a wire globe. Copy pawn() from films/clock-3d/main.js for any new reel; check a still of every shot that has a person before rendering.
