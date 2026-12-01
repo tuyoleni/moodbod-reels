@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_reel.py spec.json [--stills]   ->  out/<slug>.mp4 + out/<slug>.caption.txt
-Spec: {slug,bg,voice,scenes:[{type,lines:[..],...}],caption}
+Spec: {slug,bg,voice,voices:{role:{voice,speed,fx}},scenes:[{type,who,lines:[str|{who,t,speed,gap,overlap,fx}],...}],caption}
 Needs: kokoro-onnx + models (kokoro-v1.0.onnx, voices-v1.0.bin in ./models), playwright+chrome, ffmpeg, numpy, soundfile."""
 from icons import icon
 import asyncio, json, os, re, subprocess, sys, shutil, math
@@ -18,28 +18,61 @@ LIME="#D6F25A"; INK="#fff" if DARK else "#111"; RED="#E5322D"
 PH=os.path.join(HERE,"photos")
 def ph(n): return "file://"+os.path.join(PH,n)
 def hl(s): return re.sub(r"\[\[(.+?)\]\]",lambda m:f"<span class=hl>{m.group(1)}</span>",s)
-# ---------- voice
+# ---------- voice (multi-voice cast)
+# A line is either a string (narrator) or an object:
+#   {"who":"manager","t":"text","speed":0.95,"gap":0.1,"overlap":0.2,"fx":"phone|radio|room|far|whisper","vol":0.9}
+# spec["voices"] maps roles to {"voice":"am_michael" | {"am_michael":0.6,"am_eric":0.4}, "speed":1.0, "fx":..., "vol":...}
+# "narrator" defaults to spec["voice"] (af_heart). Every line is loudness-matched so voices sit together.
+def _voice_style(k,v):
+    if isinstance(v,dict):
+        tot=sum(v.values()); return sum(k.get_voice_style(n)*(w/tot) for n,w in v.items()).astype(np.float32)
+    return v
+def _bp(a,sr,lo,hi):
+    F=np.fft.rfft(a); f=np.fft.rfftfreq(len(a),1/sr); g=np.clip((f-lo*.7)/(lo*.3),0,1)*np.clip((hi*1.3-f)/(hi*.3),0,1)
+    return np.fft.irfft(F*g,len(a)).astype(np.float32)
+def _verb(a,sr,dec=.35,wet=.22):
+    L=int(dec*sr); rng=np.random.default_rng(7); ir=(rng.standard_normal(L)*np.exp(-np.arange(L)/(L/5))).astype(np.float32); ir/=np.sqrt((ir**2).sum())
+    w=np.convolve(a,ir)[:len(a)+L//2]; d=np.concatenate([a,np.zeros(len(w)-len(a),np.float32)]); return (d*(1-wet)+w*wet).astype(np.float32)
+def voice_fx(a,sr,fx):
+    if not fx: return a
+    if fx=="phone": a=np.tanh(_bp(a,sr,320,3300)*2.2)/1.6
+    elif fx=="radio": a=np.tanh(_bp(a,sr,450,2800)*3)/2+np.random.default_rng(3).standard_normal(len(a)).astype(np.float32)*.006
+    elif fx=="speaker": a=_verb(np.tanh(_bp(a,sr,380,3600)*2.6)/1.8,sr,.25,.18)
+    elif fx=="room": a=_verb(a,sr,.4,.2)
+    elif fx=="far": a=_verb(_bp(a,sr,120,4200),sr,.6,.35)*.7
+    elif fx=="whisper": a=_bp(a,sr,900,7000)*.8
+    return a.astype(np.float32)
+def _norm(a,target=.075):
+    r=np.sqrt(np.mean(a[np.abs(a)>.005]**2)) if np.any(np.abs(a)>.005) else 0
+    return a*(target/r) if r>0 else a
 def tts():
     from kokoro_onnx import Kokoro
     k=Kokoro(os.path.join(HERE,"models","kokoro-v1.0.onnx"),os.path.join(HERE,"models","voices-v1.0.bin"))
-    sr=24000; segs=[]; t=0.0; GAP=0.28; scenes=[]
+    roles={"narrator":{"voice":spec.get("voice","af_heart"),"speed":spec.get("speed",1.0)}}; roles.update(spec.get("voices",{}))
+    sr=24000; segs=[]; t=0.0; GAP=0.28; scenes=[]; prev=None
     for sc in spec["scenes"]:
-        st=t; tl=[]
+        st=t; tl=[]; t+=sc.get("lead",0)
         for ln in sc["lines"]:
-            a,sr=k.create(ln,voice=spec.get("voice","af_heart"),speed=spec.get("speed",1.0),lang="en-us")
-            a=np.asarray(a,dtype=np.float32); segs.append((t,a)); tl.append((t,len(a)/sr)); t+=len(a)/sr+GAP
-        scenes.append({"start":st,"dur":t-st+0.15,"lines":tl}); 
+            L={"t":ln} if isinstance(ln,str) else dict(ln)
+            who=L.get("who",sc.get("who","narrator")); R={**roles["narrator"],**roles.get(who,{})}
+            if who!=prev and prev is not None and "gap" not in L and "overlap" not in L: t+=0.12   # beat between speakers
+            if "overlap" in L: t=max(st,t-GAP-L["overlap"])
+            a,sr=k.create(L["t"],voice=_voice_style(k,L.get("voice",R["voice"])),speed=L.get("speed",R.get("speed",1.0)),lang=R.get("lang","en-us"))
+            a=voice_fx(_norm(np.asarray(a,dtype=np.float32)),sr,L.get("fx",R.get("fx")))*L.get("vol",R.get("vol",1.0))
+            segs.append((t,a)); tl.append((t,len(a)/sr)); t+=len(a)/sr+L.get("gap",GAP); prev=who
+        scenes.append({"start":st,"dur":t-st+0.15,"lines":tl})
     scenes[-1]["dur"]+=0.9
     total=scenes[-1]["start"]+scenes[-1]["dur"]
-    v=np.zeros(int(total*sr)+sr,dtype=np.float32)
+    v=np.zeros(int(total*sr)+2*sr,dtype=np.float32)
     for s,a in segs: i=int(s*sr); v[i:i+len(a)]+=a
+    v/=max(1,np.max(np.abs(v))/.9)
     return v,sr,scenes,total
 # ---------- scene html
 CSS=f"""*{{box-sizing:border-box;margin:0;padding:0}}
 body{{width:720px;height:1280px;background:{BG};font-family:Inter,sans-serif;color:{INK};position:relative;overflow:hidden}}
 .safe{{position:absolute;left:88px;top:167px;width:487px;height:833px;display:flex;flex-direction:column;padding-top:{PADTOP}px}}
 h1{{font-weight:500;font-size:52px;line-height:1.12;letter-spacing:-1px}}
-.hl{{background:{LIME};color:#111;padding:0 8px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
+.hl{{background:{'#111' if spec.get('bg')=='lime' else LIME};color:{LIME if spec.get('bg')=='lime' else '#111'};padding:0 8px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
 .card{{background:#fff;color:#111;border:2px solid #111;border-radius:22px}}
 @keyframes fu{{from{{opacity:0;transform:translateY(34px)}}to{{opacity:1;transform:none}}}}
 @keyframes pop{{0%{{opacity:0;transform:scale(.5)}}60%{{opacity:1;transform:scale(1.1)}}100%{{opacity:1;transform:scale(1)}}}}
@@ -64,6 +97,8 @@ h1{{font-weight:500;font-size:52px;line-height:1.12;letter-spacing:-1px}}
 @keyframes flash{{0%{{opacity:0}}12%{{opacity:.38}}100%{{opacity:0}}}}
 @keyframes fall{{0%{{opacity:0;transform:translateY(-40px) rotate(0)}}15%{{opacity:1}}100%{{opacity:1;transform:translateY(420px) rotate(540deg)}}}}
 @keyframes wob{{0%,100%{{transform:rotate(-5deg)}}50%{{transform:rotate(5deg)}}}}
+@keyframes bh{{from{{max-height:0;opacity:0}}to{{max-height:var(--h);opacity:1}}}}
+@keyframes wave{{from{{transform:scaleY(.35)}}to{{transform:scaleY(1.15)}}}}
 @keyframes pulse2{{0%,100%{{opacity:1}}50%{{opacity:.45}}}}
 @keyframes planeX{{from{{transform:translateX(-30px)}}to{{transform:translateX(90px)}}}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
@@ -140,6 +175,26 @@ def scene_html(sc,dur):
     elif t=="thread":
         ms="".join(f"<div style='display:flex;justify-content:{'flex-end' if m['from']=='me' else 'flex-start'};margin-top:10px;{A('fu',.35,.7+i*.7)}'><div style='max-width:78%;padding:9px 13px;border-radius:18px;font-size:17px;font-weight:500;line-height:1.2;background:{'#1FA855' if m['from']=='me' else '#e9e9eb'};color:{'#fff' if m['from']=='me' else '#111'}'>{m['text']}</div></div>" for i,m in enumerate(sc["msgs"]))
         body=head(sc["headline"])+f"<div style='margin:26px auto 0;width:272px;zoom:{sc.get("zoom",1)};background:#0b0b0c;border-radius:42px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.25);position:relative;{A('fu',.6,.2)}'><div style='position:absolute;left:50%;top:15px;width:70px;height:20px;margin-left:-35px;background:#0b0b0c;border-radius:12px;z-index:2'></div><div style='background:#fff;color:#111;border-radius:34px;overflow:hidden;height:{sc.get('h',500)}px;display:flex;flex-direction:column'><div style='height:40px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 22px 4px;font-size:13px;font-weight:700'><span>{sc.get('time','9:41')}</span><span style='display:flex;gap:5px'>{icon('signal',14,'#111',2.4)}{icon('battery-full',18,'#111',2.2)}</span></div><div style='display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #eee;font-size:16px;font-weight:700'>{icon('chevron-left',18,'#111',2.4)}<div style='width:28px;height:28px;border-radius:50%;background:{TONE};display:flex;align-items:center;justify-content:center;font-size:14px'>{sc['contact'][0]}</div>{sc['contact']}</div><div style='padding:6px 12px'>{ms}</div></div></div>"
+    elif t=="call":
+        # live phone call: in-call screen + transcript bubbles synced to each voice line, set in front of the story's place
+        # sc: env {icons:[..], tag, tint}, caller, sub, show:[per line text or null], tags {who:{label,icon,color}}
+        tl=sc.get("_tl",[]); TG=sc.get("tags",{}); env=sc.get("env",{})
+        def bub(i,ln):
+            L={"t":ln} if isinstance(ln,str) else ln; who=L.get("who","narrator")
+            txt=(sc.get("show") or [None]*99)[i] if sc.get("show") else L.get("show",L["t"] if who!="narrator" else None)
+            if not txt: return ""
+            g=TG.get(who,{"label":who,"icon":"user","color":"#e9e9eb"}); me=g.get("side","left")=="right"
+            d=tl[i][0] if i<len(tl) else .5+i*.8; H=46+23*(-(-len(re.sub(r'\*','',txt))//17))
+            hi=re.sub(r"\*(.+?)\*",lambda m:f"<b style='background:{RED};color:#fff;padding:0 5px;border-radius:6px'>{m.group(1)}</b>",txt)
+            return f"<div style='overflow:hidden;flex:none;animation:bh .35s ease {d:.2f}s both;--h:{H+120}px'><div style='display:flex;justify-content:{'flex-end' if me else 'flex-start'};padding-top:8px'><div style='max-width:86%;padding:7px 11px 9px;border-radius:16px;background:{g['color']};color:{g.get('ink','#111')};font-size:18px;font-weight:500;line-height:1.25'><div style='display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;opacity:.75'>{icon(g['icon'],13,g.get('ink','#111'),2.6)}{g['label']}</div>{hi}</div></div></div>"
+        bubs="".join(bub(i,l) for i,l in enumerate(sc["lines"]))
+        bars="".join(f"<i style='display:block;width:5px;border-radius:3px;background:#1FA855;height:{8+((k*37)%26)}px;animation:wave {.5+(k%5)*.09:.2f}s ease-in-out {k*.05:.2f}s infinite alternate'></i>" for k in range(17))
+        bgi="".join(f"<div style='position:absolute;{p}'>{icon(n,s,'rgba(0,0,0,.16)',1.6)}</div>" for n,s,p in zip(env.get("icons",["scissors","armchair"]),(170,150,120),("left:-18px;top:30px;transform:rotate(-14deg)","right:-22px;top:250px;transform:rotate(10deg)","left:-6px;bottom:20px")))
+        mirror="".join(f"<i style='position:absolute;left:{50+44*math.cos(a*math.pi/5):.1f}%;top:{50+44*math.sin(a*math.pi/5):.1f}%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff6c8;box-shadow:0 0 12px #ffe27a'></i>" for a in range(10)) if env.get("mirror") else ""
+        mir=f"<div style='position:absolute;left:300px;top:28px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#cfe3ea);border:6px solid #111;opacity:.9'>{mirror}</div>" if env.get("mirror") else ""
+        tag=f"<div style='position:absolute;left:0;top:0;background:#ffe27a;border:2px solid #111;border-width:0 2px 2px 0;padding:6px 12px;font-size:16px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;z-index:3'>{env.get('tag','')}</div>" if env.get("tag") else ""
+        phone=f"<div style='position:absolute;left:50%;top:{sc.get('ptop',20)}px;margin-left:-165px;width:330px;background:#0b0b0c;border-radius:42px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.3);{A('fu',.6,.15)}'><div style='position:absolute;left:50%;top:15px;width:70px;height:20px;margin-left:-35px;background:#0b0b0c;border-radius:12px;z-index:2'></div><div style='border-radius:34px;overflow:hidden;height:{sc.get('h',540)}px;display:flex;flex-direction:column;background:linear-gradient(#1d2b26,#0f1513);color:#fff;padding:44px 12px 14px'><div style='text-align:center'><div style='width:62px;height:62px;margin:0 auto;border-radius:50%;background:{sc.get('avatar','#3a4b45')};display:flex;align-items:center;justify-content:center;animation:pulse 1.4s ease infinite'>{icon(sc.get('caller_icon','phone'),32,'#fff',2)}</div><div style='font-size:22px;font-weight:700;margin-top:8px'>{sc.get('caller','Unknown')}</div><div style='font-size:13px;opacity:.7;margin-top:2px;display:flex;justify-content:center;align-items:center;gap:6px'><i style='width:8px;height:8px;border-radius:50%;background:#1FA855'></i>{sc.get('sub','On call')}</div></div><div style='flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(transparent,#000 46px)'>{bubs}</div><div style='display:flex;gap:4px;align-items:center;justify-content:center;height:34px;margin-top:8px'>{bars}</div><div style='display:flex;justify-content:center;margin-top:10px'><div style='width:52px;height:52px;border-radius:50%;background:#e5322d;display:flex;align-items:center;justify-content:center'>{icon('phone-off',24,'#fff',2.2)}</div></div></div></div>"
+        body=head(sc["headline"])+f"<div style='position:relative;margin-top:22px;width:487px;height:{sc.get('h',540)+60}px'><div style='position:absolute;inset:0;border-radius:22px;background:{env.get('tint','rgba(255,255,255,.35)')};border:2px solid #111;overflow:hidden;{A('fu',.5,.05)}'>{bgi}{mir}{tag}</div>{phone}</div>"
     elif t=="dealersite":
         # car-dealer website with live-chat widget (environment of the story); generic, no brand marks
         ms="".join(f"<div style='display:flex;justify-content:{'flex-end' if m['from']=='me' else 'flex-start'};margin-top:9px;{A('fu',.35,m.get('at',.9+i*.8))}'><div style='max-width:84%;padding:9px 12px;border-radius:14px;font-size:17px;font-weight:500;line-height:1.22;background:{'#2563eb' if m['from']=='me' else '#eef0f3'};color:{'#fff' if m['from']=='me' else '#111'};{('border:2px solid '+RED) if m.get('bad') else ''}'>{m['text']}</div></div>" for i,m in enumerate(sc["msgs"]))
@@ -218,6 +273,9 @@ def mix(v,sr,scenes,total):
     for sc,s in zip(spec["scenes"],scenes):
         t0=s["start"]; place(fx,sr,t0+.05,pop(sr,520,.18))
         ty=sc["type"]; bad=sc.get("tone")=="bad"
+        if ty=="call" and sc.get("ring",True):
+            for r in range(sc.get("rings",1)):
+                rt=np.arange(int(.9*sr))/sr; rr=((np.sin(2*np.pi*440*rt)+np.sin(2*np.pi*480*rt))*.05*(np.sin(2*np.pi*20*rt)>0)).astype(np.float32); place(fx,sr,t0+.15+r*1.2,rr)
         if ty=="stat":
             for k in range(10): place(fx,sr,t0+.5+k*.085,tone(500+k*60,.1,sr,.1,30))
             place(fx,sr,t0+1.5,thud(sr,60,.7,.7))

@@ -66,3 +66,11 @@ Use scene type `cinema` (cine.py) for most scenes; see specs/2026-11-24-hubspot-
 
 ## 2e. PROMO-UI FORMAT (from the user's reference video, 2026-11-24)
 Scene type `promo` (promo.py): soft light stage, floating UI cards (prompt typing, "working" checklist with ticks, fanned cards, chips, big word, typed-keyword bar), and short blur-in caption phrases (`caps`, `*bold*` keyword) timed across each voice line. Use it for how-to / tool-tip / "set this up" hooks; end on the keyword bar. Reference spec: specs/2026-11-24-whatsapp-auto-reply.json. Mix with cinema for news hooks. Not posted yet: wait for user approval of the look.
+
+## 2f. MULTI-VOICE (user request, 2026-12-01: "multiple voices in one video so the expression feels real")
+make_reel.py now supports a voice cast. Use it in every reel that has a conversation, call, chat, customer, staff or crowd moment; the narrator (af_heart/af_bella) still carries the story.
+- `"voices": {"role": {"voice": "bf_emma" | {"am_michael":0.6,"am_eric":0.4}, "speed": 0.9-1.1, "fx": "phone|speaker|radio|room|far|whisper", "vol": 1.0}}`. A dict blends voice styles into a new, unique voice. "narrator" defaults to spec `voice`.
+- A line is a string (narrator) or `{"who":"role","t":"spoken text","show":"on-screen text, *red highlight*","speed":..,"gap":..,"overlap":0.1,"fx":..}`. A small beat is added automatically when the speaker changes; `overlap` lets people cut each other off. Every line is loudness-matched.
+- Make it sound human: write fillers and hesitations ("Uhh...", "Um,", "Mm-hmm."), short interruptions, different speeds per character (nervous 0.93, eager 1.06), and put callers on `phone`, shop speakers on `speaker`. Pick contrasting voices (accent/gender/pitch): American af_*/am_*, British bf_*/bm_*. Never imitate a real person's voice; label reenactments on screen and in the caption.
+- New scene `call` (in-call phone screen + live transcript bubbles synced to each line, in front of a backdrop of the place: `env {icons, tag, tint, mirror}`, `tags {role:{label,icon,color,ink,side}}`, `caller`, `caller_icon`, `lead` seconds of ring before the first line). Reference: specs/2026-12-01-robot-called-the-salon.json.
+- On lime backgrounds the highlight is now black with lime text (lime on lime was invisible).

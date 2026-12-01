@@ -1,0 +1,249 @@
+{
+ "slug": "2026-12-01-robot-called-the-salon",
+ "format": "experiment-multivoice (phone-thread + new call scene)",
+ "bg": "lime",
+ "voice": "af_heart",
+ "cine": true,
+ "voices": {
+  "narrator": {
+   "voice": "af_heart"
+  },
+  "robot": {
+   "voice": {
+    "af_nova": 0.6,
+    "af_sky": 0.4
+   },
+   "speed": 1.0
+  },
+  "salon": {
+   "voice": "bf_emma",
+   "fx": "phone",
+   "speed": 1.04
+  },
+  "googlebot": {
+   "voice": {
+    "am_michael": 0.5,
+    "am_echo": 0.5
+   },
+   "fx": "phone",
+   "speed": 0.98
+  },
+  "owner": {
+   "voice": "am_eric",
+   "fx": "speaker",
+   "speed": 0.93
+  },
+  "rival": {
+   "voice": "af_jessica",
+   "fx": "phone",
+   "speed": 1.06
+  }
+ },
+ "scenes": [
+  {
+   "type": "kinetic",
+   "lines": [
+    "A robot called a hair salon.",
+    "It never said it was a robot."
+   ],
+   "headline": "x",
+   "big": [
+    "A robot",
+    "called a",
+    "[[hair salon.]]"
+   ],
+   "sub": "It never said it was a robot.",
+   "size": 92,
+   "top": 90,
+   "gap": 0.35
+  },
+  {
+   "type": "call",
+   "lead": 0.5,
+   "headline": "May 2018. [[Reenacted.]]",
+   "caller": "Hair Salon",
+   "caller_icon": "scissors",
+   "sub": "Calling...",
+   "env": {
+    "icons": [
+     "scissors",
+     "armchair",
+     "spray-can"
+    ],
+    "tag": "The salon",
+    "mirror": true,
+    "tint": "#fff4e8"
+   },
+   "tags": {
+    "robot": {
+     "label": "Assistant",
+     "icon": "bot",
+     "color": "#1FA855",
+     "ink": "#fff",
+     "side": "right"
+    },
+    "salon": {
+     "label": "Salon",
+     "icon": "scissors",
+     "color": "#e9e9eb"
+    }
+   },
+   "h": 520,
+   "lines": [
+    {
+     "who": "salon",
+     "t": "Hi, how can I help?",
+     "gap": 0.15
+    },
+    {
+     "who": "robot",
+     "t": "Hi! I'd like to book a haircut. Um... next week?",
+     "show": "Hi! I'd like to book a haircut. *Um...* next week?",
+     "gap": 0.15
+    },
+    {
+     "who": "salon",
+     "t": "Sure, one sec.",
+     "gap": 0.2
+    },
+    {
+     "who": "robot",
+     "t": "Mm-hmm.",
+     "show": "*Mm-hmm.*",
+     "speed": 0.92,
+     "gap": 0.3
+    },
+    {
+     "t": "That was Google's AI, in twenty eighteen."
+    }
+   ]
+  },
+  {
+   "type": "comic",
+   "lines": [
+    "The crowd cheered. Critics called it deception."
+   ],
+   "headline": "",
+   "panels": [
+    {
+     "icon": "party-popper",
+     "cap": "The crowd",
+     "sfx": "WOW!",
+     "bg": "#ffe27a"
+    },
+    {
+     "icon": "eye-off",
+     "cap": "Critics: deception",
+     "sfx": "HUH?!",
+     "bg": "#FF9B93",
+     "shake": true
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "style": "big",
+   "lines": [
+    "Since July twenty twenty five, Google's AI calls shops for prices. Quotes back in thirty minutes."
+   ],
+   "headline": "Now it [[calls shops.]]",
+   "sub": "Google's AI rings shops for prices, emails quotes back (US, Jul 2025)",
+   "pre": "",
+   "suf": " min",
+   "to": 30
+  },
+  {
+   "type": "call",
+   "lead": 0.5,
+   "headline": "Two shops. [[One answer.]]",
+   "caller": "Pet groomer",
+   "caller_icon": "paw-print",
+   "sub": "Incoming...",
+   "env": {
+    "icons": [
+     "paw-print",
+     "bath",
+     "dog"
+    ],
+    "tag": "The groomer",
+    "tint": "#e8f4ff"
+   },
+   "tags": {
+    "googlebot": {
+     "label": "Google AI",
+     "icon": "bot",
+     "color": "#1FA855",
+     "ink": "#fff",
+     "side": "right"
+    },
+    "owner": {
+     "label": "Shop A",
+     "icon": "store",
+     "color": "#ffe0dd"
+    },
+    "rival": {
+     "label": "Shop B",
+     "icon": "store",
+     "color": "#e9e9eb"
+    }
+   },
+   "h": 520,
+   "lines": [
+    {
+     "who": "googlebot",
+     "t": "Hi, it's Google's automated system. A dog groom, Saturday. Price?",
+     "show": "Hi, it's Google's automated system. Dog groom, Saturday. Price?",
+     "gap": 0.15
+    },
+    {
+     "who": "owner",
+     "t": "Uhh... can I call you back?",
+     "show": "Uhh... *can I call you back?*",
+     "gap": 0.25
+    },
+    {
+     "who": "rival",
+     "t": "Saturday at ten. Here's the price.",
+     "show": "Saturday 10am. Here's the price.",
+     "gap": 0.3
+    }
+   ]
+  },
+  {
+   "type": "versus",
+   "lines": [
+    "Robot or human, same question. What's the price, and when are you free?"
+   ],
+   "headline": "Same question.|[[Every caller.]]",
+   "left": {
+    "title": "Ready shop",
+    "icon": "badge-check",
+    "items": [
+     "Prices on the website",
+     "Booking slots online",
+     "WhatsApp catalogue"
+    ]
+   },
+   "right": {
+    "title": "Let me check",
+    "icon": "phone-missed",
+    "items": [
+     "Prices in your head",
+     "Call back later",
+     "Quote goes elsewhere"
+    ]
+   },
+   "tone": "bad"
+  },
+  {
+   "type": "object",
+   "lines": [
+    "If a robot called you today, would it get a price?"
+   ],
+   "headline": "A robot calls [[you.]]",
+   "icon": "phone-incoming",
+   "label": "Would it get a price?"
+  }
+ ],
+ "caption": "In 2018, a robot booked a haircut over the phone, and it never said it was a robot.\n\nOn 8 May 2018 at Google I/O, Google played recordings of Duplex, its AI assistant, calling a hair salon to book an appointment. It said \"um\" and \"mm-hmm\" like a person. The crowd cheered; critics called it deception, and Google said the AI would identify itself. Since July 2025, Google's AI calls local businesses in the US (salons, pet groomers, auto shops) to ask about prices and availability, then emails the customer quotes in about 30 minutes. Every call opens by saying it's an automated system from Google.\n\nIt's US-only for now, but the question is the one every caller asks a business in Windhoek too: what does it cost, and when are you free? Put your prices, booking slots and a WhatsApp catalogue where people (and robots) can find them.\n\nIf a robot called your business today, would it get a price? DM us the word PRICE and we'll check how easy your prices are to find.\n\n#moodbod #aiautomation #smallbusinessnamibia #windhoek #websitedesign\n\nSources: NPR (9 May 2018); TechCrunch (8 May 2018); TechCrunch (16 Jul 2025); Google Search Help, \"How to check pricing for local businesses with AI\". Call audio is a reenactment with AI voices."
+}
