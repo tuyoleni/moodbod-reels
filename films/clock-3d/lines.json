@@ -1,0 +1,125 @@
+{
+ "total": 43.599,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.47,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "If you reply to customers after an hour, you've probably already lost them.",
+     "start": 0.0,
+     "dur": 4.16
+    }
+   ]
+  },
+  {
+   "start": 4.32,
+   "dur": 9.483,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Researchers sent a test enquiry to 2,241 companies.",
+     "start": 4.32,
+     "dur": 4.843
+    },
+    {
+     "who": "narrator",
+     "text": "The average reply took 42 hours.",
+     "start": 9.323,
+     "dur": 2.005
+    },
+    {
+     "who": "narrator",
+     "text": "And 23% never replied at all.",
+     "start": 11.488,
+     "dur": 2.005
+    }
+   ]
+  },
+  {
+   "start": 13.653,
+   "dur": 7.915,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Then they studied 1.25 million sales leads.",
+     "start": 13.653,
+     "dur": 2.987
+    },
+    {
+     "who": "narrator",
+     "text": "Reply within the hour, and you're nearly 7 times more likely to talk to the buyer.",
+     "start": 16.8,
+     "dur": 4.459
+    }
+   ]
+  },
+  {
+   "start": 21.419,
+   "dur": 8.459,
+   "lines": [
+    {
+     "who": "guest",
+     "text": "Hi, are you open? How much for this?",
+     "start": 21.539,
+     "dur": 2.027
+    },
+    {
+     "who": "narrator",
+     "text": "While you wait to answer, they message the next business.",
+     "start": 23.845,
+     "dur": 2.581
+    },
+    {
+     "who": "owner",
+     "text": "Sorry, only just saw this!",
+     "start": 26.707,
+     "dur": 1.92
+    },
+    {
+     "who": "narrator",
+     "text": "Too late.",
+     "start": 28.907,
+     "dur": 0.661
+    }
+   ]
+  },
+  {
+   "start": 29.728,
+   "dur": 9.803,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Your customer asked at nine last night.",
+     "start": 29.728,
+     "dur": 1.899
+    },
+    {
+     "who": "narrator",
+     "text": "Your competitor's website answered in seconds.",
+     "start": 31.787,
+     "dur": 2.219
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod: websites and booking that reply instantly, day or night.",
+     "start": 34.165,
+     "dur": 5.056
+    }
+   ]
+  },
+  {
+   "start": 39.381,
+   "dur": 4.218,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who replies to customers tomorrow.",
+     "start": 39.381,
+     "dur": 3.008
+    }
+   ]
+  }
+ ]
+}
