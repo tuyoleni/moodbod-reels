@@ -1,19 +1,66 @@
 {
  "slug": "2026-12-02-night-shift-toon",
- "format": "story episode 1 (Oddfellows-style story series, midcentury-toon, Moodbod dark/lime)",
+ "format": "story episode 1 (storyteller narration, town inside the phone, midcentury-toon, Moodbod dark/lime)",
  "bg": "dark",
- "voice": "af_heart",
- "gap": 0.75,
- "voices": {"narrator": {"voice": "af_heart"}, "customer": {"voice": "af_jessica", "speed": 1.0}},
+ "voice": "bf_emma",
+ "speed": 0.92,
+ "gap": 0.7,
+ "voices": {
+  "narrator": {
+   "voice": "bf_emma",
+   "speed": 0.92,
+   "lang": "en-gb"
+  },
+  "customer": {
+   "voice": "af_jessica",
+   "speed": 1.0
+  }
+ },
  "scenes": [
-  {"lines": ["Windhoek. Eleven at night. Ndapewa closed her salon at five."]},
-  {"lines": [{"who": "customer", "t": "Hi! Are you open on Saturday? How much for braids?"}]},
-  {"lines": ["The message lands in her inbox. Ndapewa is asleep."]},
-  {"lines": ["By the time she sees it, the customer has booked somewhere else."]},
-  {"lines": ["So what if her shop had a night shift?"]},
-  {"lines": ["Now a message at eleven gets an answer. The prices, the open slots, and a booking."]},
-  {"lines": ["Ndapewa wakes up to three new bookings she never had to answer."]},
-  {"lines": ["Send this to the owner who still answers WhatsApp at midnight."]}
+  {
+   "lines": [
+    "Every night at eleven, her phone went quiet. She'd been braiding hair since seven, and she was fast asleep."
+   ]
+  },
+  {
+   "lines": [
+    "But inside her phone, a little town stayed awake."
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "customer",
+     "t": "Hi! Are you open on Saturday? How much for braids?"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Most nights, letters like this waited at the Inbox until morning. And by morning, a lot of them had walked away."
+   ]
+  },
+  {
+   "lines": [
+    "So the town hired a night shift."
+   ]
+  },
+  {
+   "lines": [
+    "One opened the letter. One fetched the prices. And the smallest one ran the booking all the way to the Calendar house."
+   ]
+  },
+  {
+   "lines": [
+    "In the morning, her phone buzzed. Saturday, ten o'clock. Braids. Booked."
+   ]
+  },
+  {
+   "lines": [
+    "She never found out who answered.",
+    "Send this to someone who still answers messages at midnight."
+   ]
+  }
  ],
- "caption": "Eleven at night is when your customers finally have time to ask.\n\nEpisode 1 of a little story series about the tiny helpers who keep a small business running after the lights go off. Ndapewa closes her salon at five. Her customers message at eleven, ask the price, ask for Saturday, and if nobody answers, they book wherever replies first.\n\nSo we gave her shop a night shift: a WhatsApp assistant that sends the price list, shows the open slots and books the appointment while she sleeps.\n\nSend this to the owner who still answers WhatsApp at midnight.\n\nWant a night shift for your business in Windhoek? DM us the word NIGHT.\n\nNdapewa and the town are made up for this story; the 11pm messages are not. Voices are AI."
+ "caption": "Every phone has a little town inside it. Most of it goes to sleep when you do.\n\nEpisode 1 of The Night Shift, a small story about the helpers who keep a business answering after the lights go off. She braids hair from seven to five. Her customers write at eleven. Three tiny helpers make sure somebody answers.\n\nIn real life, the night shift is a WhatsApp assistant that sends your prices, shows open slots and books the appointment while you sleep.\n\nSend this to someone who still answers messages at midnight.\n\nWant a night shift for your business in Windhoek? DM us the word NIGHT.\n\nThe town and its helpers are made up. The 11pm messages are not. Voices are AI."
 }
