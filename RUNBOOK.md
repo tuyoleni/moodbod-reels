@@ -191,3 +191,19 @@ Reference: the motion-designer reel the user shared (frames studied). What it do
 6. Reference build of this language: films/towel-3d (helpers pawn(), halo(), sp()).
 7. WE ARE NOT COPYING THE REFERENCE, we are learning to do better (user, 2026-12-02). Take principles (concept-acting objects, motion craft, script structure), never its look or objects.
 8. METAPHORS MUST MAKE SENSE: use the literal thing. People are drawn as people (head, torso, arms, legs; films/towel-3d pawn() builds a person), hotel rooms are doors, shops are shops. NO chess pieces or other stand-ins for people, no abstract objects the viewer has to decode. Before building a scene ask: would a viewer know what this object is without being told?
+
+## 2w. ANIMATION LESSONS FROM THE FULL REFERENCE (dense study at 4 fps, ~150 frames, 2026-12-02; the earlier 10-frame look was not enough)
+What each shot actually does (principle, not look; we do not copy objects):
+- Typewriter: the page FEEDS UP out of the carriage as lines type; roller rotates; arrives blurred, settles. -> the object's own mechanics are the animation.
+- Robot on a turntable: stands stiff, then tilts and tumbles away. -> show the failure itself.
+- Vault wheel: spins, then a BURST of light and rays when the "secret" opens. -> big reveals get a bloom + radial rays + flying particles.
+- Pawns with "?" bubbles pop in staggered, bubbles morph. -> crowd = stagger.
+- Pendulum chain: each segment lags the previous (overlapping action); a trail on the tip; below, bars slide with offset starts.
+- Slingshot: pulls BACK first (anticipation), releases with a motion-blur streak.
+- Grid of bars rippling in a wave (offset). Easel: spotlight dot + converging lines pull the eye (composition).
+- Fan: blades blur into arcs, speed streaks fly past (motion blur).
+- Easing shot: a curve morphs linear -> ease in -> ease out -> S-curve -> bounce while a glowing ball races a track with exactly that easing, label text changing. -> the demo IS the concept.
+- Cipher cylinder: each ring spins and locks at a different time to spell the keyword, then bursts apart in light. Roller prints shapes. Keyword pill types the word.
+- Transitions are WHIP-PANS: the old object streaks out sideways blurred while the next arrives from the other side blurred and settles with overshoot. No fades, no black dips.
+- A glowing focal dot is in almost every shot and leads the eye; camera always drifts (orbit/tilt); shots 1.5-4s, cut on the narration.
+Our engine now does (films/towel-3d/main.js): temporal motion blur (6 sub-frames per frame, shutter .05s, up to .27s around cuts), whip-pan between scenes (WHIP offsets the camera sideways), light burst() on key reveals, sp() spring with anticipation, halo() focal glow. Copy these helpers into every new 3D reel. Every scene must have an action that demonstrates its sentence with real mechanics, and every reveal gets a burst.
