@@ -135,3 +135,5 @@ Reference: instagram.com/oddfellowstv (refs: assets/refs/oddfellows_covers.jpg).
 - NO character names in narration or captions (the TTS can't pronounce invented or local names, and the user doesn't want them). Use "she", "the owner", "one helper", "the smallest one".
 - Arms: in front view the F arm uses ik bend -1 and the B arm bend +1, so the elbows point outward and never fold across the chest. Hands stay below the shoulders.
 - Scale: people and the "town of tools" never share a frame. The town lives inside the phone; people live in real rooms.
+- Sync (user, 2026-12-01: "the animation doesn't follow the story"): put EVERY sentence in the spec as its own line, so lines.json has its exact start time, and give each sentence one visible action that starts on it. The camera moves to whoever is acting.
+- Voice for stories: male narrator am_michael at speed 1.0 (the user disliked af_heart for stories and the slow British bf_emma).
