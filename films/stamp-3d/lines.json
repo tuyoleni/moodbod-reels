@@ -1,0 +1,155 @@
+{
+ "total": 39.781,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 7.739,
+   "lines": [
+    {
+     "who": "owner",
+     "text": "Here's your card. Two stamps are on the house.",
+     "start": 0.0,
+     "dur": 2.731
+    },
+    {
+     "who": "customer",
+     "text": "Nice. See you Friday.",
+     "start": 3.011,
+     "dur": 1.515
+    },
+    {
+     "who": "narrator",
+     "text": "Almost twice as many customers finished that card.",
+     "start": 4.805,
+     "dur": 2.624
+    }
+   ]
+  },
+  {
+   "start": 7.589,
+   "dur": 9.003,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Researchers handed out loyalty cards at a car wash.",
+     "start": 7.589,
+     "dur": 2.965
+    },
+    {
+     "who": "narrator",
+     "text": "One card needed eight stamps.",
+     "start": 10.715,
+     "dur": 1.536
+    },
+    {
+     "who": "narrator",
+     "text": "The other needed ten, but two were already stamped.",
+     "start": 12.411,
+     "dur": 2.389
+    },
+    {
+     "who": "narrator",
+     "text": "Same eight washes to go.",
+     "start": 14.96,
+     "dur": 1.323
+    }
+   ]
+  },
+  {
+   "start": 16.443,
+   "dur": 3.99,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Nineteen percent finished the first card.",
+     "start": 16.443,
+     "dur": 1.856
+    },
+    {
+     "who": "narrator",
+     "text": "Thirty four percent finished the second.",
+     "start": 18.459,
+     "dur": 1.664
+    }
+   ]
+  },
+  {
+   "start": 20.283,
+   "dur": 2.657,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A head start makes the finish line feel closer.",
+     "start": 20.283,
+     "dur": 2.347
+    }
+   ]
+  },
+  {
+   "start": 22.789,
+   "dur": 7.622,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Now think about your business.",
+     "start": 22.789,
+     "dur": 1.301
+    },
+    {
+     "who": "narrator",
+     "text": "A long booking form. An empty loyalty card.",
+     "start": 24.251,
+     "dur": 2.411
+    },
+    {
+     "who": "customer",
+     "text": "Another form? Maybe later.",
+     "start": 26.941,
+     "dur": 1.685
+    },
+    {
+     "who": "narrator",
+     "text": "That's starting from zero.",
+     "start": 28.907,
+     "dur": 1.195
+    }
+   ]
+  },
+  {
+   "start": 30.261,
+   "dur": 6.646,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Give them a head start.",
+     "start": 30.261,
+     "dur": 1.045
+    },
+    {
+     "who": "narrator",
+     "text": "A stamp on the first visit. Details saved. Booking in one tap.",
+     "start": 31.467,
+     "dur": 3.584
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod.",
+     "start": 35.211,
+     "dur": 1.387
+    }
+   ]
+  },
+  {
+   "start": 36.757,
+   "dur": 3.023,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who owns a shop.",
+     "start": 36.757,
+     "dur": 1.813
+    }
+   ]
+  }
+ ]
+}

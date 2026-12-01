@@ -1,0 +1,74 @@
+{
+ "slug": "2026-12-02-car-wash-head-start-3d",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "scenes": [
+  {
+   "lines": [
+    {
+     "who": "owner",
+     "t": "Here's your card. Two stamps are on the house."
+    },
+    {
+     "who": "customer",
+     "t": "Nice. See you Friday."
+    },
+    "Almost twice as many customers finished that card."
+   ]
+  },
+  {
+   "lines": [
+    "Researchers handed out loyalty cards at a car wash.",
+    "One card needed eight stamps.",
+    "The other needed ten, but two were already stamped.",
+    "Same eight washes to go."
+   ]
+  },
+  {
+   "lines": [
+    "Nineteen percent finished the first card.",
+    "Thirty four percent finished the second."
+   ]
+  },
+  {
+   "lines": [
+    "A head start makes the finish line feel closer."
+   ]
+  },
+  {
+   "lines": [
+    "Now think about your business.",
+    "A long booking form. An empty loyalty card.",
+    {
+     "who": "customer",
+     "t": "Another form? Maybe later."
+    },
+    "That's starting from zero."
+   ]
+  },
+  {
+   "lines": [
+    "Give them a head start.",
+    "A stamp on the first visit. Details saved. Booking in one tap.",
+    "That's what we build at Moodbod."
+   ]
+  },
+  {
+   "lines": [
+    "Send this to the friend who owns a shop."
+   ]
+  }
+ ],
+ "caption": "A car wash gave away two free stamps, and almost twice as many customers finished the card.\n\nResearchers Joseph Nunes and Xavier Dr\u00e8ze handed out car wash loyalty cards. One card needed 8 stamps. The other needed 10, but came with 2 already stamped. Same 8 washes to go. 19% finished the first card. 34% finished the one with the head start, and they came back sooner between washes.\n\nA head start makes the finish line feel closer. Your customers are the same. A long booking form, an empty loyalty card, details they have to type again every time: that's starting from zero.\n\nGive them a head start instead: a stamp on the first visit, their details saved, booking in one tap. That's what we build at Moodbod: websites and booking apps that bring customers back.\n\nDM us the word STAMP and we'll show you where to start.\n\nSource: Nunes & Dr\u00e8ze, \"The Endowed Progress Effect\", Journal of Consumer Research (2006).",
+ "voices": {
+  "owner": {
+   "voice": "bm_george",
+   "speed": 1.05
+  },
+  "customer": {
+   "voice": "af_jessica",
+   "speed": 1.08
+  }
+ }
+}

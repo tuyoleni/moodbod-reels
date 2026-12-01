@@ -162,3 +162,6 @@ The look: plain offwhite or peach background, Inter headline top-left (2 short l
 
 ## 2r. THE ENDING MUST TRANSLATE TO THE VIEWER'S BUSINESS (user, 2026-12-01)
 The CTA is not "follow for more". The last 3-4 scenes: (1) "Now think about your business" in a real small-business place (shop counter, salon), (2) the same problem in their business (form, empty card, retyped details), (3) the fix shown on a phone screen, (4) what Moodbod builds to fix it + "DM us the word X". Reference: tools/gen_carwash.py scenes 9-12.
+
+## 2s. MULTI-VOICE IN THE 3D FORMAT (user, 2026-12-01: "including the multi voices")
+The 3D format also uses the voice cast (2f): 1-2 short in-world lines from named roles (owner, customer) at the start and where the viewer's problem appears, narrator elsewhere. Roles: owner bm_george, customer af_jessica, narrator am_fenrir. No speaker labels on subtitles. Reference: specs/2026-12-02-car-wash-head-start-3d.json, films/stamp-3d (objects: car, loyalty cards with stamps, shop counter, clipboard, finish track).
