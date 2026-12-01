@@ -46,3 +46,6 @@ Animations must be well defined, relatable, hook-full. Reuse: real study, real n
 1. Anchor every reel in a REAL, widely recalled event (average person remembers it), with a verified number and source. Candidates verified: Facebook/Instagram/WhatsApp outage 4 Oct 2021 (~6h; Zuckerberg lost >$6B; small businesses lost sales); Healthcare.gov launch 2013 (6 sign-ups on day 1, 248 by day 2; SNL joke); Spool's $300M button (+45% purchases).
 2. Every visual must be real: real device proportions and real photos/screenshots inside UI. No invented-looking grey placeholders. Stock photos must be actually fetched (Pexels/Unsplash blocked from the workspace shell: need browser download or user-supplied images).
 3. ig-viral skill: rank by outlier multiple (views / account's own median). Needs captured reels via a signed-in browser; never scrape.
+
+## Analysis note 2026-12-02 (data-backed, weak n)
+Instagram API: study stories (jam 1628, cafeteria 1913, crossing button 1534, decoy-3d 1304 views) beat tech-outage character-scenes (median 148, 0 saves/shares). Supports the "study story" rule; outage-explainer topics are not earning reach. Also: many log.md permalinks (24 Nov - 1 Dec) are missing from the API feed; verify they actually published.
