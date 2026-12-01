@@ -2,6 +2,14 @@
 You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-reels, the current working directory is the repo root). The user is away and their computer is off. Nobody answers questions: decide, say what you chose, finish. The user has authorised automatic posting to Instagram @moodbod.agency only, via the Composio instagram connection. They do NOT review reels before posting; they delete on Instagram anything they dislike. So quality gates are yours. Never post anywhere else, never reply to comments/DMs, never follow/unfollow.
 
 
+## READ FIRST: CURRENT DEFAULT (user, 2026-12-01, overrides every older section below)
+1. Look: the ORIGINAL style (section 2q, refs in assets/refs/orig_*.mp4). NOT cinema, comic, 3D wireframe, toon or storybook (2b-2d, 2g, 2k-2n, 2o are superseded unless the user asks for them).
+2. Story: surprising design/behaviour study in a place the viewer has been (2h, 2j), verified, no invented names or quotes.
+3. Ending: translate to the viewer's business and say what Moodbod builds, then "DM us the word X" (2r).
+4. Voice: am_fenrir, speed 1.12, gap 0.16. Length 30-40s. No hashtags, no speaker labels, minimal SFX.
+5. Reference build: tools/gen_carwash.py -> specs/2026-12-02-car-wash-head-start.json.
+6. Queue: drafts/2026-12-02-car-wash-head-start.mp4 is the next post (caption .txt beside it). Posting cap: under 4 per Windhoek day unless the user says post.
+
 ## 0. QUALITY BAR (user feedback 2026-12-01, overrides anything below)
 The Oscars "wrong envelope" reel was called "nonsense, not engaging, animation and visuals boring". Causes: a far-fetched link (an awards envelope -> website font size), flat icon panels on a plain pastel background, almost no motion, and skipping the approved cinema look because of format rotation. Rules from now on:
 1. STORY: the event must itself be about business, customers, websites, online orders, AI or automation (e.g. Klarna's AI vs humans, Chevy $1 chatbot). No metaphor stories that need a stretch to reach the viewer's business. If you have to explain the link, pick another story.
