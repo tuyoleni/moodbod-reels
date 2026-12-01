@@ -169,3 +169,14 @@ The 3D format also uses the voice cast (2f): 1-2 short in-world lines from named
 
 ## 2t. DELETING POSTS
 Instagram's API cannot delete media (DELETE /{media-id} returns "Unsupported delete request", tested 2026-12-01). Never try. When the user wants low performers removed, give them the list of permalinks with 0 likes and 0 comments; they delete in the app. Zero-like list on 2026-12-01: DgZ7LOnBgob, DgZvnoFhp9s, DgZUIWeBWJy, DgHobywAn8G, DgHSgO0lJV6, Df-PUyhOB_9 (reels) and DfUjDCOjq5Q, DfTvnxDjukr, DfTtqK8jnq5 (carousels).
+
+## 2u. MOTION PRINCIPLES (learned 2026-12-02 from a motion designer's video the user shared: "you can write the longest prompt, but AI animation still looks robotic; the secret is motion details")
+Apply to every 3D reel (films/towel-3d has the first implementation, helper `sp()`):
+1. Anticipation: a small dip/pull-back before an object pops or moves (sp(): -6% dip in the first 18% of the move).
+2. Overshoot / follow-through: things settle past their target and return (back() easing, 1.4-1.7), never a linear or plain ease-out stop.
+3. Offset / stagger: items in a group start 0.1-0.3s apart (cubes, stamps, stars), never all at once. Overlapping keyframes: the next move starts before the previous one finishes.
+4. Vary the curves on purpose: ease-in for leaving, ease-out for arriving, S-curve (eio) for camera moves, bounce for stamps/stars; the choice should match the meaning (heavy = slow ease, light = quick spring).
+5. Composition guides the eye: dim everything except the hero (look(o,.35)), move the camera toward what the narrator is talking about, keep one lime accent per shot.
+6. Motion blur is not available in the live-render engine; fake speed with stretched trails only when the story needs speed.
+7. Hook shot must already be moving at frame 1.
+Source video: a 3D wireframe motion-design reel whose CTA is "Comment SKILL and I'll send you the link" (comment-keyword CTA; we keep DM keyword in the caption and never reply to comments).

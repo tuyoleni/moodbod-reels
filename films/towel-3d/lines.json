@@ -1,0 +1,149 @@
+{
+ "total": 39.714,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.793,
+   "lines": [
+    {
+     "who": "guest",
+     "text": "Please reuse your towels. Help save the environment.",
+     "start": 0.0,
+     "dur": 2.752
+    },
+    {
+     "who": "narrator",
+     "text": "Most guests ignored that card.",
+     "start": 3.032,
+     "dur": 1.451
+    }
+   ]
+  },
+  {
+   "start": 4.643,
+   "dur": 8.982,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Researchers tested new cards in a hotel.",
+     "start": 4.643,
+     "dur": 2.176
+    },
+    {
+     "who": "narrator",
+     "text": "One asked guests to help save the environment.",
+     "start": 6.979,
+     "dur": 2.091
+    },
+    {
+     "who": "narrator",
+     "text": "The other said most guests reuse their towels.",
+     "start": 9.229,
+     "dur": 2.176
+    },
+    {
+     "who": "narrator",
+     "text": "Same hotel. A different sentence.",
+     "start": 11.565,
+     "dur": 1.749
+    }
+   ]
+  },
+  {
+   "start": 13.475,
+   "dur": 5.099,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Thirty five percent reused their towels with the first card.",
+     "start": 13.475,
+     "dur": 3.093
+    },
+    {
+     "who": "narrator",
+     "text": "Forty four percent with the second.",
+     "start": 16.728,
+     "dur": 1.536
+    }
+   ]
+  },
+  {
+   "start": 18.424,
+   "dur": 1.803,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "We do what people like us do.",
+     "start": 18.424,
+     "dur": 1.493
+    }
+   ]
+  },
+  {
+   "start": 20.077,
+   "dur": 9.137,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Now think about your business.",
+     "start": 20.077,
+     "dur": 1.301
+    },
+    {
+     "who": "narrator",
+     "text": "A website with no reviews. A shop with no sign of other customers.",
+     "start": 21.539,
+     "dur": 3.925
+    },
+    {
+     "who": "guest",
+     "text": "Is anyone even buying here?",
+     "start": 25.744,
+     "dur": 1.792
+    },
+    {
+     "who": "narrator",
+     "text": "That's guessing alone.",
+     "start": 27.816,
+     "dur": 1.088
+    }
+   ]
+  },
+  {
+   "start": 29.064,
+   "dur": 6.774,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Show them they're not the first.",
+     "start": 29.064,
+     "dur": 1.28
+    },
+    {
+     "who": "narrator",
+     "text": "Real reviews. Recent orders. Most popular, right on the page.",
+     "start": 30.504,
+     "dur": 3.477
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod.",
+     "start": 34.141,
+     "dur": 1.387
+    }
+   ]
+  },
+  {
+   "start": 35.688,
+   "dur": 4.026,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend whose website has no reviews.",
+     "start": 35.688,
+     "dur": 2.816
+    }
+   ]
+  }
+ ]
+}

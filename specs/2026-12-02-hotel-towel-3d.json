@@ -1,0 +1,66 @@
+{
+ "slug": "2026-12-02-hotel-towel-3d",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "guest": {
+   "voice": "af_jessica",
+   "speed": 1.08
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "who": "guest",
+     "t": "Please reuse your towels. Help save the environment."
+    },
+    "Most guests ignored that card."
+   ]
+  },
+  {
+   "lines": [
+    "Researchers tested new cards in a hotel.",
+    "One asked guests to help save the environment.",
+    "The other said most guests reuse their towels.",
+    "Same hotel. A different sentence."
+   ]
+  },
+  {
+   "lines": [
+    "Thirty five percent reused their towels with the first card.",
+    "Forty four percent with the second."
+   ]
+  },
+  {
+   "lines": [
+    "We do what people like us do."
+   ]
+  },
+  {
+   "lines": [
+    "Now think about your business.",
+    "A website with no reviews. A shop with no sign of other customers.",
+    {
+     "who": "guest",
+     "t": "Is anyone even buying here?"
+    },
+    "That's guessing alone."
+   ]
+  },
+  {
+   "lines": [
+    "Show them they're not the first.",
+    "Real reviews. Recent orders. Most popular, right on the page.",
+    "That's what we build at Moodbod."
+   ]
+  },
+  {
+   "lines": [
+    "Send this to the friend whose website has no reviews."
+   ]
+  }
+ ],
+ "caption": "One sentence on a hotel card got more guests to reuse their towels.\n\nNoah Goldstein, Robert Cialdini and Vladas Griskevicius tested towel cards in a hotel. The usual card asked guests to help save the environment. 35% reused their towels. A card saying most other guests reuse theirs lifted it to 44%. A card naming guests who stayed in that very room pushed it to about half.\n\nWe do what people like us do. Your customers are the same. A website with no reviews, a shop with no sign of other customers: that's guessing alone.\n\nShow them they're not the first: real reviews, recent orders, a \"most popular\" tag right on the page. That's what we build at Moodbod: websites and booking apps that make customers feel safe to say yes.\n\nDM us the word TOWEL and we'll show you where to start.\n\nSource: Goldstein, Cialdini & Griskevicius, \"A Room with a Viewpoint\", Journal of Consumer Research (2008)."
+}
