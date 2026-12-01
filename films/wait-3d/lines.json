@@ -1,0 +1,83 @@
+{
+ "total": 25.007,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 2.521,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Some apps make you wait on purpose.",
+     "start": 0.0,
+     "dur": 2.091
+    }
+   ]
+  },
+  {
+   "start": 2.371,
+   "dur": 10.611,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Harvard researchers gave people two flight searches with the same results.",
+     "start": 2.371,
+     "dur": 4.501
+    },
+    {
+     "who": "narrator",
+     "text": "One was instant.",
+     "start": 7.152,
+     "dur": 1.28
+    },
+    {
+     "who": "narrator",
+     "text": "The other took up to a minute, and showed every airline it was checking.",
+     "start": 8.712,
+     "dur": 3.84
+    }
+   ]
+  },
+  {
+   "start": 12.832,
+   "dur": 2.414,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Most people picked the slow one.",
+     "start": 12.832,
+     "dur": 1.984
+    }
+   ]
+  },
+  {
+   "start": 15.096,
+   "dur": 4.657,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "When we see the work, we trust the result.",
+     "start": 15.096,
+     "dur": 2.325
+    },
+    {
+     "who": "narrator",
+     "text": "It's called the labor illusion.",
+     "start": 17.701,
+     "dur": 1.621
+    }
+   ]
+  },
+  {
+   "start": 19.603,
+   "dur": 5.405,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who refreshes the page every two seconds.",
+     "start": 19.603,
+     "dur": 4.075
+    }
+   ]
+  }
+ ]
+}

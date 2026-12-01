@@ -1,0 +1,17 @@
+{
+ "slug": "2026-12-02-wait-on-purpose-3d",
+ "format": "3d wireframe (Moodbod dark/lime), viral-instagram-reels template: 3s hook + on-screen headline, contrarian, named-persona send CTA, ~22s",
+ "bg": "dark",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "gap": 0.28,
+ "voices": {"narrator": {"voice": "am_michael", "speed": 1.08}},
+ "scenes": [
+  {"lines": ["Some apps make you wait on purpose."]},
+  {"lines": ["Harvard researchers gave people two flight searches with the same results.", "One was instant.", "The other took up to a minute, and showed every airline it was checking."]},
+  {"lines": ["Most people picked the slow one."]},
+  {"lines": ["When we see the work, we trust the result.", "It's called the labor illusion."]},
+  {"lines": ["Send this to the friend who refreshes the page every two seconds."]}
+ ],
+ "caption": "Some apps make you wait on purpose.\n\nIn studies by Ryan Buell and Michael Norton at Harvard Business School (Management Science, 2011), people compared two travel search sites that returned identical results. One answered instantly. The other took 30 to 60 seconds and showed each airline being searched. A majority preferred the slower one, because they could see the work being done. The researchers called it the labor illusion.\n\nIt's why travel sites list every airline while you wait, and why some ATMs animate the notes being counted. If you build a website or app, a fast answer is good. A fast answer people can see being made is better.\n\nSend this to the friend who refreshes the page every two seconds.\n\nBuilding a site or app in Windhoek? DM us the word WAIT.\n\nSources: Buell & Norton, \"The Labor Illusion: How Operational Transparency Increases Perceived Value\", Management Science 57(9), 2011; Harvard Business Review summary via Barker (2011)."
+}

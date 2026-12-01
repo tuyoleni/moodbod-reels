@@ -137,3 +137,10 @@ Reference: instagram.com/oddfellowstv (refs: assets/refs/oddfellows_covers.jpg).
 - Scale: people and the "town of tools" never share a frame. The town lives inside the phone; people live in real rooms.
 - Sync (user, 2026-12-01: "the animation doesn't follow the story"): put EVERY sentence in the spec as its own line, so lines.json has its exact start time, and give each sentence one visible action that starts on it. The camera moves to whoever is acting.
 - Voice for stories: male narrator am_michael at speed 1.0 (the user disliked af_heart for stories and the slow British bf_emma).
+
+## 2o. VIRAL TEMPLATE (from vyralcontent / reels-scripting skills, adopted 2026-12-01)
+- Length 20–26s. Avg watch on our account is ~10s, so cut anything longer.
+- Frame 1: the hook in serif on screen (3–6 words, one lime phrase) and something already moving. No title card, no logo intro.
+- Contrarian / investigator hooks ("Some apps make you wait on purpose.") backed by one cited study.
+- One idea, one reveal, then a named-persona send CTA: "Send this to the friend who…". Sends per reach is the metric to win.
+- Post new formats as TRIAL reels first (recipe in 2m); judge on 3s hold, avg watch, and shares.
