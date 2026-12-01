@@ -61,11 +61,7 @@
    "sfx": [
     {
      "k": "ring",
-     "t": 0.15
-    },
-    {
-     "k": "ring",
-     "t": 1.7
+     "t": 0.3
     }
    ]
   },
@@ -87,8 +83,8 @@
     },
     {
      "who": "robot",
-     "t": "Hi! I'd like to book a haircut. Um... next week?",
-     "show": "Hi! I'd like to book a haircut. *Um...* next week?",
+     "t": "Hi! I'd like to book a haircut for next week, please.",
+     "show": "Hi! I'd like to book a haircut for next week, please.",
      "gap": 0.15
     },
     {
@@ -98,9 +94,8 @@
     },
     {
      "who": "robot",
-     "t": "Mm-hmm.",
-     "show": "*Mm-hmm.*",
-     "speed": 0.92,
+     "t": "Sure, no rush.",
+     "show": "Sure, no rush.",
      "gap": 0.3
     },
     {
@@ -127,7 +122,8 @@
     "tag": "GOOGLE I/O \u00b7 8 MAY 2018",
     "text": "The caller was Google's AI",
     "d": 9.2
-   }
+   },
+   "sfx": []
   },
   {
    "type": "realphoto",
@@ -141,13 +137,7 @@
     "The crowd cheered. Critics called it deception."
    ],
    "headline": "Crowd: [[wow.]]|Critics: [[deception.]]",
-   "sfx": [
-    {
-     "k": "crowd",
-     "t": 0.05,
-     "d": 2.0
-    }
-   ]
+   "sfx": []
   },
   {
    "type": "realphone",
@@ -158,12 +148,7 @@
    ],
    "press": 1.2,
    "toast": 4.6,
-   "sfx": [
-    {
-     "k": "pop",
-     "t": 1.2
-    }
-   ]
+   "sfx": []
   },
   {
    "type": "realphoto",
@@ -183,8 +168,8 @@
     },
     {
      "who": "owner",
-     "t": "Uhh... can I call you back?",
-     "show": "Uhh... *can I call you back?*",
+     "t": "Sorry... can I call you back?",
+     "show": "Sorry... *can I call you back?*",
      "gap": 0.25
     },
     {
@@ -225,12 +210,7 @@
     "w": 190,
     "h": 250
    },
-   "sfx": [
-    {
-     "k": "ring",
-     "t": 0.05
-    }
-   ]
+   "sfx": []
   },
   {
    "type": "realphone",
@@ -238,7 +218,8 @@
    "bgimg": "groomer_table_pexels6130991.jpg",
    "lines": [
     "Robot or human, same question. What's the price, and when are you free?"
-   ]
+   ],
+   "sfx": []
   },
   {
    "type": "realphoto",
@@ -259,17 +240,7 @@
     "sub": "We'll check how easy your prices are to find",
     "d": 1.0
    },
-   "sfx": [
-    {
-     "k": "ring",
-     "t": 0.1
-    },
-    {
-     "k": "ding",
-     "t": 1.0,
-     "f": 1047
-    }
-   ]
+   "sfx": []
   }
  ],
  "caption": "In 2018, a robot booked a haircut over the phone, and it never said it was a robot.\n\nOn 8 May 2018 at Google I/O, Google played recordings of Duplex, its AI assistant, calling a hair salon to book an appointment. It said \"um\" and \"mm-hmm\" like a person. The crowd cheered; critics called it deception, and Google said the AI would identify itself. Since July 2025, Google's AI calls local businesses in the US (salons, pet groomers, auto shops) to ask about prices and availability, then emails the customer quotes in about 30 minutes. Every call opens by saying it's an automated system from Google.\n\nIt's US-only for now, but the question is the one every caller asks a business in Windhoek too: what does it cost, and when are you free? Put your prices, booking slots and a WhatsApp catalogue where people (and robots) can find them.\n\nIf a robot called your business today, would it get a price? DM us the word PRICE and we'll check how easy your prices are to find.\n\n#moodbod #aiautomation #smallbusinessnamibia #windhoek #websitedesign\n\nSources: NPR (9 May 2018); TechCrunch (8 May 2018); TechCrunch (16 Jul 2025); Google Search Help, \"How to check pricing for local businesses with AI\". Call audio is a reenactment with AI voices.",

@@ -337,7 +337,8 @@ def sparkle(sr,vol=.12):
 def mix(v,sr,scenes,total):
     n=len(v); fx=np.zeros(n,dtype=np.float32)
     for sc,s in zip(spec["scenes"],scenes):
-        t0=s["start"]; place(fx,sr,t0+.05,pop(sr,520,.18))
+        t0=s["start"]
+        if spec.get("scene_pop",False): place(fx,sr,t0+.05,pop(sr,520,.18))
         ty=sc["type"]; bad=sc.get("tone")=="bad"
         if ty=="call" and sc.get("ring",True):
             for r in range(sc.get("rings",1)):
