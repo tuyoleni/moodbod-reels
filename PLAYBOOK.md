@@ -6,7 +6,7 @@ Brand: moodbod.agency, Windhoek. Websites, custom software, AI automation for sm
 - Reel 35-46s, 1080x1920. One idea. Hook -> stake (one real number) -> body (frame changes every beat) -> payoff -> last line echoes a hook word so the replay loops.
 - Write 3 hooks from different formulas, score them (hookscore.py), pick the best, time it (beats.py). Aim for hook under 3s, no beat over 4s.
 - Turn the reel into a GAME or visible payoff, not advice. "Spot the mistake" and the 97-dot Google grid were the 10/10s. Advice reels get scrolled past; lame/boring feedback came on "stop closing at 5" and the 41-blues stick figures.
-- Ask a question at the end ("Which one would you call?", "What are you still guessing on?"). NO "drop it in the comments" and NO on-screen CTA. The CTA lives in the caption only.
+- Ask a question at the end ("Which one would you call?", "What are you still guessing on?"). NO "drop it in the comments" and ON-SCREEN CTA REQUIRED (user, 1 Dec 2026): end card 'DM us the word X' + narrator says it; caption repeats it.
 - Only true numbers, searched first (StatCounter, DataReportal, Google, named case studies). Never invent. List sources under the caption.
 
 ## Visual rules

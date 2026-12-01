@@ -1,0 +1,11 @@
+In 2018, a robot booked a haircut over the phone, and it never said it was a robot.
+
+On 8 May 2018 at Google I/O, Google played recordings of Duplex, its AI assistant, calling a hair salon to book an appointment. It said "um" and "mm-hmm" like a person. The crowd cheered; critics called it deception, and Google said the AI would identify itself. Since July 2025, Google's AI calls local businesses in the US (salons, pet groomers, auto shops) to ask about prices and availability, then emails the customer quotes in about 30 minutes. Every call opens by saying it's an automated system from Google.
+
+It's US-only for now, but the question is the one every caller asks a business in Windhoek too: what does it cost, and when are you free? Put your prices, booking slots and a WhatsApp catalogue where people (and robots) can find them.
+
+If a robot called your business today, would it get a price? DM us the word PRICE and we'll check how easy your prices are to find.
+
+#moodbod #aiautomation #smallbusinessnamibia #windhoek #websitedesign
+
+Sources: NPR (9 May 2018); TechCrunch (8 May 2018); TechCrunch (16 Jul 2025); Google Search Help, "How to check pricing for local businesses with AI". Call audio is a reenactment with AI voices.

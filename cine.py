@@ -1,6 +1,6 @@
 """Cinematic scene engine: full-bleed layered sets (720x1280), parallax drift, camera moves, silhouette reveals, FX.
 Used by make_reel.py for scene type "cinema". All art is generated SVG (no photos, no real likenesses)."""
-import random, math
+import random, math, re
 import chars as C
 from icons import icon_at
 
@@ -321,7 +321,8 @@ def render(sc, dur):
     world = f"<g style='transform-box:view-box;transform-origin:{o[0]}px {o[1]}px;animation:cam {dur:.2f}s cubic-bezier(.35,.05,.25,1) both'>{world}</g>"
     if punch: world = f"<g style='transform-box:view-box;transform-origin:360px 640px;animation:punch .35s ease-out {punch}s both'>{world}</g>"
     bars = ("<rect width='720' height='104' fill='#000' style='--o:-104px;animation:bar .7s ease-out both'/><rect y='1176' width='720' height='104' fill='#000' style='--o:104px;animation:bar .7s ease-out both'/>") if sc.get("bars", True) else ""
-    return (f"<style>{KEY}{camcss}</style><svg width='720' height='1280' viewBox='0 0 720 1280' style='position:absolute;left:0;top:0'>{defs}{world}{bars}</svg>")
+    subs = fx_subs(sc, dur) if sc.get('subs') else ''
+    return (f"<style>{KEY}{camcss}</style><svg width='720' height='1280' viewBox='0 0 720 1280' style='position:absolute;left:0;top:0'>{defs}{world}{bars}{subs}</svg>")
 
 
 # --- fast-food drive-thru lane at night: lit menu board, speaker post, order-confirmation screen, car in the lane (generic, no brand marks)
@@ -442,3 +443,152 @@ def set_kitchen(sc, dur):
 
 SETS["drivethru"] = (set_drivethru, front_drivethru)
 SETS["kitchen"] = (set_kitchen, None)
+
+
+# ================= 2026-12-01: real-world sets for the "robot called the salon" remake =================
+# --- hair salon interior: mirror stations with bulbs, styling chairs, product shelf, checker floor; front = reception desk + desk phone
+def set_salon(sc, dur):
+    g = f"<rect width='{W}' height='{H}' fill='#e8d6c0'/>"
+    g += "<rect x='0' y='0' width='720' height='120' fill='#d9c3a8'/>"
+    # pendant lamps
+    for x in (180, 540):
+        g += f"<path d='M{x} 0 V150' stroke='#2b2b2b' stroke-width='3'/><path d='M{x-46} 190 Q{x} 120 {x+46} 190Z' fill='#2b2b2b'/><ellipse cx='{x}' cy='196' rx='30' ry='8' fill='#fff4cc'/>"
+        g += f"<path d='M{x-40} 196 L{x-150} 760 L{x+150} 760 L{x+40} 196Z' fill='#fff4cc' opacity='.16'/>"
+    # mirror stations
+    for mx in (40, 400):
+        g += f"<rect x='{mx}' y='300' width='280' height='400' rx='140' fill='#2b2b2b'/><rect x='{mx+14}' y='314' width='252' height='372' rx='126' fill='#b9cdd3'/>"
+        g += f"<path d='M{mx+40} 420 L{mx+120} 340 L{mx+150} 340 L{mx+60} 440Z' fill='#fff' opacity='.35'/>"
+        for k in range(9):
+            a = math.pi * (k / 8); bx = mx + 140 - 150 * math.cos(a); by = 440 - 150 * math.sin(a)
+            g += f"<circle cx='{bx:.0f}' cy='{by:.0f}' r='9' fill='#fff7d1' stroke='#c9a54a' stroke-width='2' style='filter:drop-shadow(0 0 6px #ffe9a0)'/>"
+        # counter + products
+        g += f"<rect x='{mx-10}' y='700' width='300' height='22' fill='#2b2b2b'/>"
+        for j, (c, h) in enumerate((("#e5605a", 44), ("#4fb3a9", 58), ("#f7e3b2", 36), ("#7a5bd6", 50))):
+            g += f"<rect x='{mx+20+j*30}' y='{700-h}' width='20' height='{h}' rx='5' fill='{c}' stroke='#2b2b2b' stroke-width='2'/>"
+        # styling chair (back view)
+        g += f"<path d='M{mx+80} 560 Q{mx+140} 530 {mx+200} 560 L{mx+196} 700 L{mx+84} 700Z' fill='#1c1c1c'/><rect x='{mx+70}' y='690' width='140' height='26' rx='10' fill='#1c1c1c'/><rect x='{mx+134}' y='716' width='12' height='70' fill='#555'/><ellipse cx='{mx+140}' cy='792' rx='54' ry='10' fill='#555'/>"
+    # floor (checker in perspective)
+    g += "<rect x='0' y='760' width='720' height='520' fill='#f2ede6'/>"
+    for r_ in range(7):
+        y0 = 760 + (r_ * r_) * 11 + r_ * 18; y1 = 760 + ((r_ + 1) ** 2) * 11 + (r_ + 1) * 18
+        for c_ in range(-6, 7):
+            if (r_ + c_) % 2 == 0:
+                x0a = 360 + c_ * (40 + r_ * 16); x1a = 360 + (c_ + 1) * (40 + r_ * 16); x0b = 360 + c_ * (40 + (r_ + 1) * 16); x1b = 360 + (c_ + 1) * (40 + (r_ + 1) * 16)
+                g += f"<path d='M{x0a} {y0} L{x1a} {y0} L{x1b} {y1} L{x0b} {y1}Z' fill='#2b2b2b' opacity='.85'/>"
+    return g
+
+def front_salon(sc):
+    if sc.get("no_desk"): return ""
+    ring = sc.get("ring", 0)
+    g = "<rect x='-20' y='960' width='760' height='330' fill='#b88a5e'/><rect x='-20' y='944' width='760' height='26' rx='6' fill='#e8cfae'/>"
+    g += "".join(f"<rect x='{x}' y='990' width='8' height='300' fill='#9c7149'/>" for x in range(30, 720, 90))
+    # appointment book
+    g += "<path d='M60 930 L250 930 L262 956 L48 956Z' fill='#fff' stroke='#2b2b2b' stroke-width='3'/><path d='M155 930 V956' stroke='#2b2b2b' stroke-width='2'/>"
+    g += "".join(f"<path d='M{70+i%2*96} {936+(i//2)*6} h70' stroke='#9aa' stroke-width='2'/>" for i in range(6))
+    # desk phone (base + handset); rings via jolt
+    px = sc.get("phone_x", 470)
+    anim = f"animation:shake .18s linear {ring}s 8" if ring is not None and sc.get("ringing", True) else ""
+    g += (f"<g style='transform-box:fill-box;transform-origin:center bottom;{anim}'><path d='M{px} 948 L{px+150} 948 L{px+132} 900 L{px+18} 900Z' fill='#202330' stroke='#111' stroke-width='3'/>"
+          f"<rect x='{px+44}' y='908' width='62' height='30' rx='4' fill='#7fc6ff' opacity='.85'/>"
+          + ("" if sc.get("handset_off") else f"<path d='M{px+6} 900 Q{px+6} 868 {px+30} 868 L{px+120} 868 Q{px+144} 868 {px+144} 900 L{px+120} 900 Q{px+112} 884 {px+75} 884 Q{px+38} 884 {px+30} 900Z' fill='#202330' stroke='#111' stroke-width='3'/>")
+          + "</g>")
+    if sc.get("ringing", True) and not sc.get("handset_off"):
+        g += "".join(f"<path d='M{px+160+i*16} {870-i*10} q14 18 0 36' fill='none' stroke='#e5322d' stroke-width='5' stroke-linecap='round' style='opacity:0;animation:pulse2 .6s ease-in-out {ring+i*.1:.2f}s 5'/>" for i in range(3))
+    # plant
+    g += "<rect x='620' y='900' width='60' height='48' rx='6' fill='#e8cfae' stroke='#2b2b2b' stroke-width='3'/>" + "".join(f"<path d='M650 902 q{dx} -60 {dx*2} -80' stroke='#3c8a4c' stroke-width='9' fill='none' stroke-linecap='round'/>" for dx in (-22, -8, 6, 20))
+    return g
+
+# --- tech keynote: huge screen with a call waveform, presenter on a lit stage, audience silhouettes holding up lit phones
+def set_keynote(sc, dur):
+    g = f"<rect width='{W}' height='{H}' fill='#07070f'/>"
+    for x, a in ((120, -18), (600, 18), (360, 0)):
+        g += f"<path d='M{x} -40 L{x-140+a*6} 900 L{x+140+a*6} 900Z' fill='#9fc3ff' opacity='.07'/>"
+    sx, sy, sw, sh = 50, 300, 620, 360
+    g += f"<rect x='{sx-8}' y='{sy-8}' width='{sw+16}' height='{sh+16}' rx='10' fill='#1c2233'/><rect x='{sx}' y='{sy}' width='{sw}' height='{sh}' fill='#0d1830'/>"
+    g += f"<text x='360' y='{sy+64}' text-anchor='middle' font-size='30' font-weight='800' fill='#9fc3ff' font-family='Inter,sans-serif' letter-spacing='3'>{sc.get('screen_tag','LIVE CALL DEMO')}</text>"
+    for k in range(34):
+        h = 30 + ((k * 53) % 110)
+        g += f"<rect x='{sx+48+k*15.5:.0f}' y='{sy+200-h/2:.0f}' width='9' height='{h}' rx='4' fill='#7fe0ff' style='transform-box:fill-box;transform-origin:center;animation:wave {.4+(k%5)*.08:.2f}s ease-in-out {k*.03:.2f}s infinite alternate'/>"
+    g += f"<text x='360' y='{sy+320}' text-anchor='middle' font-size='44' font-weight='800' fill='#fff' font-family='Inter,sans-serif'>{sc.get('screen','“Mm-hmm.”')}</text>"
+    # stage
+    g += "<path d='M0 820 L720 820 L720 900 L0 900Z' fill='#141a2c'/><rect x='0' y='812' width='720' height='10' fill='#2c3a5e'/>"
+    g += "<ellipse cx='360' cy='818' rx='120' ry='16' fill='#fff4cc' opacity='.35'/>"
+    g += "<g transform='translate(330,700) scale(.62)'><circle cx='50' cy='30' r='18' fill='#0a0a12'/><rect x='28' y='52' width='44' height='120' rx='14' fill='#0a0a12'/></g>"
+    g += "<rect x='0' y='900' width='720' height='380' fill='#05050b'/>"
+    return g
+
+def front_keynote(sc):
+    r = random.Random(21); g = ""
+    for row, (y, s, n) in enumerate(((980, .9, 9), (1080, 1.15, 7), (1200, 1.45, 5))):
+        for j in range(n):
+            x = (j + .5) * 720 / n + r.randint(-14, 14)
+            g += f"<g transform='translate({x:.0f},{y}) scale({s})'><circle cx='0' cy='-34' r='22' fill='#0b0b14'/><path d='M-40 40 Q-40 -8 0 -8 Q40 -8 40 40Z' fill='#0b0b14'/></g>"
+            if r.random() < .35:
+                d = r.uniform(.2, 1.4)
+                g += f"<g style='opacity:0;animation:fu .4s ease {d:.2f}s both'><rect x='{x+18*s:.0f}' y='{y-110*s:.0f}' width='{18*s:.0f}' height='{32*s:.0f}' rx='3' fill='#cfe6ff' style='filter:drop-shadow(0 0 10px #9fc3ff)'/><path d='M{x+22*s:.0f} {y-78*s:.0f} L{x+14*s:.0f} {y-30*s:.0f}' stroke='#0b0b14' stroke-width='{10*s:.0f}'/></g>"
+    return g
+
+# --- dog groomer: tiled wall, grooming table with arm + dog, bath tub with shower, leashes on pegboard, counter
+def _dog(x, y, s=1.0, col="#e9c48f"):
+    return (f"<g transform='translate({x},{y}) scale({s})'><ellipse cx='0' cy='0' rx='70' ry='40' fill='{col}' stroke='#2b2b2b' stroke-width='4'/>"
+            f"<rect x='-55' y='20' width='18' height='50' rx='8' fill='{col}' stroke='#2b2b2b' stroke-width='4'/><rect x='35' y='20' width='18' height='50' rx='8' fill='{col}' stroke='#2b2b2b' stroke-width='4'/>"
+            f"<path d='M-70 -10 q-30 -20 -24 -44' stroke='#2b2b2b' stroke-width='12' fill='none' stroke-linecap='round'/><path d='M-70 -10 q-30 -20 -24 -44' stroke='{col}' stroke-width='5' fill='none' stroke-linecap='round'/>"
+            f"<circle cx='70' cy='-40' r='38' fill='{col}' stroke='#2b2b2b' stroke-width='4'/><path d='M50 -70 q-26 10 -18 50 q16 -10 22 -40Z' fill='#b8854d' stroke='#2b2b2b' stroke-width='3'/><path d='M92 -72 q24 10 16 48 q-16 -10 -20 -38Z' fill='#b8854d' stroke='#2b2b2b' stroke-width='3'/>"
+            f"<circle cx='60' cy='-44' r='5' fill='#111'/><circle cx='84' cy='-44' r='5' fill='#111'/><ellipse cx='72' cy='-26' rx='9' ry='6' fill='#111'/><rect x='52' y='-6' width='40' height='9' rx='4' fill='#e5322d'/></g>")
+
+def set_groomer(sc, dur):
+    g = f"<rect width='{W}' height='{H}' fill='#d7ece8'/>"
+    for y in range(0, 800, 46):
+        g += f"<path d='M0 {y} H720' stroke='#b9d8d2' stroke-width='2'/>"
+    for x in range(0, 720, 46):
+        g += f"<path d='M{x} 0 V800' stroke='#b9d8d2' stroke-width='2'/>"
+    # pegboard with leashes + towels
+    g += "<rect x='40' y='260' width='250' height='200' rx='8' fill='#c99a5b' stroke='#2b2b2b' stroke-width='3'/>"
+    for i, c in enumerate(("#e5605a", "#4f7bd6", "#1FA855", "#f2b630")):
+        x = 70 + i * 58; g += f"<circle cx='{x}' cy='290' r='6' fill='#2b2b2b'/><path d='M{x} 290 q-16 70 0 130 q16 -40 0 -130' stroke='{c}' stroke-width='7' fill='none'/>"
+    g += "<rect x='40' y='480' width='250' height='26' rx='4' fill='#2b2b2b'/>" + "".join(f"<rect x='{52+i*58}' y='506' width='48' height='70' rx='6' fill='{c}' stroke='#2b2b2b' stroke-width='2'/>" for i, c in enumerate(("#ffffff", "#f6c6cf", "#bcd8f5", "#ffffff")))
+    # tub + shower
+    g += "<path d='M440 300 V420 q0 20 20 20 h40' stroke='#8a96a0' stroke-width='10' fill='none'/><rect x='490' y='428' width='40' height='20' rx='6' fill='#8a96a0'/>"
+    g += "<rect x='400' y='560' width='300' height='190' rx='26' fill='#f4f7f8' stroke='#2b2b2b' stroke-width='4'/><rect x='420' y='578' width='260' height='40' rx='14' fill='#bfe3f2'/>"
+    g += "".join(f"<circle cx='{450+i*44}' cy='{560-((i*29)%40)}' r='{8+i%3*4}' fill='#fff' stroke='#9cc' stroke-width='2' style='animation:bob {1.4+i*.2:.1f}s ease-in-out infinite'/>" for i in range(6))
+    # floor
+    g += "<rect x='0' y='780' width='720' height='500' fill='#9aa7ad'/>" + "".join(f"<path d='M{360+i*30} 780 L{360+i*170} 1280' stroke='#87959b' stroke-width='2'/>" for i in range(-5, 6))
+    # grooming table with arm + dog
+    if sc.get("dog", True):
+        g += "<path d='M120 640 V380 H250' stroke='#8a96a0' stroke-width='10' fill='none'/><path d='M250 380 V520' stroke='#c99a5b' stroke-width='4'/>"
+        g += "<rect x='60' y='690' width='300' height='22' rx='6' fill='#5f6b73' stroke='#2b2b2b' stroke-width='3'/><rect x='200' y='712' width='18' height='160' fill='#8a96a0'/><rect x='150' y='870' width='120' height='14' rx='6' fill='#5f6b73'/>"
+        g += _dog(180, 612, .95)
+    return g
+
+def front_groomer(sc):
+    if not sc.get("counter", True): return ""
+    return ("<rect x='-20' y='1010' width='760' height='280' fill='#4f7bd6'/><rect x='-20' y='996' width='760' height='22' rx='6' fill='#e9eef2'/>"
+            "<rect x='520' y='950' width='120' height='50' rx='8' fill='#fff' stroke='#2b2b2b' stroke-width='3'/>" + icon_at("paw-print", 556, 952, 46, "#2b2b2b", 2.2))
+
+SETS["salon"] = (set_salon, front_salon)
+SETS["keynote"] = (set_keynote, front_keynote)
+SETS["groomer"] = (set_groomer, front_groomer)
+
+# --- film subtitles: one bubble per spoken line, anchored to the speaker, on screen only while that line plays
+# sc["subs"] = {who: {x, y, w, label, color, ink, tail:"down|none"}}; uses sc["_tl"] (line timings) + line "show"/"t"
+def fx_subs(sc, dur):
+    spk = sc.get("subs", {}); tl = sc.get("_tl", []); out = ""
+    for i, ln in enumerate(sc.get("lines", [])):
+        if isinstance(ln, str) or ln.get("who", "narrator") not in spk or i >= len(tl): continue
+        S = spk[ln["who"]]; txt = ln.get("show", ln["t"]); t0 = tl[i][0]
+        t1 = tl[i + 1][0] if i + 1 < len(tl) else dur
+        w = S.get("w", 420); fs = 30; cpl = int((w - 40) / (fs * .55)); lines = []; cur = ""
+        for wd in txt.split():
+            if len(cur) + len(wd) + 1 > cpl: lines.append(cur); cur = wd
+            else: cur = (cur + " " + wd).strip()
+        lines.append(cur); h = 64 + 38 * len(lines); x = S["x"]; y = S["y"] - h
+        def rich(s):
+            return re.sub(r"\*(.+?)\*", lambda m: f"<tspan fill='#e5322d'>{m.group(1)}</tspan>", s)
+        tsp = "".join(f"<tspan x='{x+22}' dy='{0 if k==0 else 38}'>{rich(l)}</tspan>" for k, l in enumerate(lines))
+        tail = f"<path d='M{x+S.get('tx',60)} {y+h-2} l18 30 l14 -30Z' fill='{S.get('color','#fff')}' stroke='#111' stroke-width='3'/>" if S.get("tail", "down") == "down" else ""
+        out += (f"<g style='opacity:0;animation:fu .25s ease {t0:.2f}s both, hide .15s ease {t1-.05:.2f}s forwards'>{tail}"
+                f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='22' fill='{S.get('color','#fff')}' stroke='#111' stroke-width='3'/>"
+                f"<rect x='{x+18}' y='{y+12}' width='{len(S['label'])*10+46}' height='26' rx='13' fill='#111'/>{icon_at(S.get('icon','user'), x+24, y+15, 20, '#fff', 2.4)}"
+                f"<text x='{x+50}' y='{y+31}' font-size='15' font-weight='800' letter-spacing='1.2' fill='#fff' font-family='Inter,sans-serif'>{S['label'].upper()}</text>"
+                f"<text x='{x+22}' y='{y+76}' font-size='{fs}' font-weight='700' fill='{S.get('ink','#111')}' font-family='Inter,sans-serif'>{tsp}</text></g>")
+    return out

@@ -49,7 +49,7 @@ def tts():
     from kokoro_onnx import Kokoro
     k=Kokoro(os.path.join(HERE,"models","kokoro-v1.0.onnx"),os.path.join(HERE,"models","voices-v1.0.bin"))
     roles={"narrator":{"voice":spec.get("voice","af_heart"),"speed":spec.get("speed",1.0)}}; roles.update(spec.get("voices",{}))
-    sr=24000; segs=[]; t=0.0; GAP=0.28; scenes=[]; prev=None
+    sr=24000; segs=[]; t=0.0; GAP=spec.get('gap',0.28); scenes=[]; prev=None
     for sc in spec["scenes"]:
         st=t; tl=[]; t+=sc.get("lead",0)
         for ln in sc["lines"]:
@@ -195,6 +195,70 @@ def scene_html(sc,dur):
         tag=f"<div style='position:absolute;left:0;top:0;background:#ffe27a;border:2px solid #111;border-width:0 2px 2px 0;padding:6px 12px;font-size:16px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;z-index:3'>{env.get('tag','')}</div>" if env.get("tag") else ""
         phone=f"<div style='position:absolute;left:50%;top:{sc.get('ptop',20)}px;margin-left:-165px;width:330px;background:#0b0b0c;border-radius:42px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.3);{A('fu',.6,.15)}'><div style='position:absolute;left:50%;top:15px;width:70px;height:20px;margin-left:-35px;background:#0b0b0c;border-radius:12px;z-index:2'></div><div style='border-radius:34px;overflow:hidden;height:{sc.get('h',540)}px;display:flex;flex-direction:column;background:linear-gradient(#1d2b26,#0f1513);color:#fff;padding:44px 12px 14px'><div style='text-align:center'><div style='width:62px;height:62px;margin:0 auto;border-radius:50%;background:{sc.get('avatar','#3a4b45')};display:flex;align-items:center;justify-content:center;animation:pulse 1.4s ease infinite'>{icon(sc.get('caller_icon','phone'),32,'#fff',2)}</div><div style='font-size:22px;font-weight:700;margin-top:8px'>{sc.get('caller','Unknown')}</div><div style='font-size:13px;opacity:.7;margin-top:2px;display:flex;justify-content:center;align-items:center;gap:6px'><i style='width:8px;height:8px;border-radius:50%;background:#1FA855'></i>{sc.get('sub','On call')}</div></div><div style='flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(transparent,#000 46px)'>{bubs}</div><div style='display:flex;gap:4px;align-items:center;justify-content:center;height:34px;margin-top:8px'>{bars}</div><div style='display:flex;justify-content:center;margin-top:10px'><div style='width:52px;height:52px;border-radius:50%;background:#e5322d;display:flex;align-items:center;justify-content:center'>{icon('phone-off',24,'#fff',2.2)}</div></div></div></div>"
         body=head(sc["headline"])+f"<div style='position:relative;margin-top:22px;width:487px;height:{sc.get('h',540)+60}px'><div style='position:absolute;inset:0;border-radius:22px;background:{env.get('tint','rgba(255,255,255,.35)')};border:2px solid #111;overflow:hidden;{A('fu',.5,.05)}'>{bgi}{mir}{tag}</div>{phone}</div>"
+    elif t=="realphoto":
+        # full-bleed REAL photo (assets/photos), slow push, white caption cards, timed call subtitles, picture-in-picture
+        img="file://"+os.path.join(HERE,"assets","photos",sc["img"]); kb=sc.get("kb",[1.0,1.1]); pos=sc.get("pos","50% 50%")
+        pre=(f"<style>@keyframes kb{{from{{transform:scale({kb[0]})}}to{{transform:scale({kb[1]})}}}}.safe h1{{font-size:46px}}.safe h1 span.bx{{background:#fff;color:#111;padding:2px 12px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.32}}</style>"
+             f"<div style='position:absolute;inset:0;overflow:hidden;background:#000'><div style='position:absolute;inset:0;background:url({img}) {pos}/cover no-repeat;transform-origin:{sc.get('origin','50% 50%')};animation:kb {dur:.2f}s linear both'></div></div>")
+        hd="".join(f"<h1 style='margin-top:{0 if i==0 else 8}px;{A('fu',.45,.1+i*.12)}'><span class=bx>{hl(l)}</span></h1>" for i,l in enumerate(sc["headline"].split("|"))) if sc.get("headline") else ""
+        tl=sc.get("_tl",[]); SP=sc.get("subs",{}); subs=""
+        for i,ln in enumerate(sc["lines"]):
+            if isinstance(ln,str) or ln.get("who") not in SP or i>=len(tl): continue
+            g=SP[ln["who"]]; t0=tl[i][0]; t1=tl[i+1][0] if i+1<len(tl) else dur
+            txt=re.sub(r"\*(.+?)\*",lambda m:f"<span style='color:{g.get('hi',RED)}'>{m.group(1)}</span>",ln.get("show",ln["t"]))
+            subs+=(f"<div style='position:absolute;left:0;right:0;bottom:{g.get('bottom',0)}px;opacity:0;animation:fu .25s ease {t0:.2f}s both, hide .12s ease {t1-.05:.2f}s forwards'>"
+                   f"<div style='background:{g.get('color','#fff')};color:{g.get('ink','#111')};border-radius:20px;padding:14px 18px 16px'>"
+                   f"<div style='display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.8'>{icon(g.get('icon','phone'),17,g.get('ink','#111'),2.6)}{g['label']}</div>"
+                   f"<div style='font-size:30px;font-weight:700;line-height:1.2;margin-top:6px'>{txt}</div></div></div>")
+        pip=""
+        if sc.get("pip"):
+            P=sc["pip"]; pt=tl[P["line"]][0] if "line" in P and P["line"]<len(tl) else P.get("at",1)
+            pip=(f"<div style='position:absolute;right:0;top:{P.get('top',150)}px;width:{P.get('w',210)}px;{A('pop',.4,pt)}'><div style='border:4px solid #fff;border-radius:18px;overflow:hidden;height:{P.get('h',280)}px;background:url(file://{os.path.join(HERE,'assets','photos',P['img'])}) {P.get('pos','50% 30%')}/cover'></div>"
+                 f"<div style='margin-top:6px;background:#fff;color:#111;border-radius:10px;padding:5px 10px;font-size:15px;font-weight:800;text-align:center'>{P['label']}</div></div>")
+        lt=sc.get("lt"); ltx=f"<div style='position:absolute;left:0;bottom:{lt.get('bottom',0)}px;{A('fu',.4,lt.get('d',.6))}'><div style='background:#fff;color:#111;border-radius:14px;padding:10px 16px;border-left:8px solid {LIME if not BAD else RED}'><div style='font-size:15px;font-weight:800;letter-spacing:1.2px;opacity:.6'>{lt['tag']}</div><div style='font-size:26px;font-weight:700;margin-top:2px'>{lt['text']}</div></div></div>" if lt else ""
+        cta=sc.get("cta")
+        ctx=f"<div style='position:absolute;left:0;right:0;bottom:{cta.get('bottom',0)}px;{A('pop',.5,cta.get('d',1.0))}'><div style='background:{LIME};color:#111;border-radius:22px;padding:18px 22px;text-align:center'><div style='font-size:24px;font-weight:700'>{cta.get('pre','DM us the word')}</div><div style='font-size:76px;font-weight:900;letter-spacing:3px;line-height:1.02'>{cta['word']}</div><div style='font-size:20px;font-weight:600;margin-top:4px'>{cta.get('sub','')}</div></div></div>" if cta else ""
+        body=hd+pip+subs+ltx+ctx
+    elif t=="realphone":
+        # phone at true 19.5:9 proportions over a blurred real photo; screens copied from real UI references (assets/refs):
+        # "aicall" = Google Search local results + "Let Google call" card -> calling status; "catalogue" = WhatsApp Business catalog
+        PW,PHh=(300,650) if sc.get("headline") else (380,823); v=sc.get("screen","aicall"); P=lambda f:"file://"+os.path.join(HERE,"assets","photos",f)
+        bgp=f"<div style='position:absolute;inset:-40px;background:url({P(sc['bgimg'])}) {sc.get('bgpos','50% 50%')}/cover;filter:blur(16px) brightness(.8)'></div>" if sc.get("bgimg") else ""
+        pre=f"<div style='position:absolute;inset:0;overflow:hidden;background:#222'>{bgp}</div>"
+        thumb=lambda f,pos,w=74,h=74,r=10:f"<div style='width:{w}px;height:{h}px;border-radius:{r}px;flex:none;background:url({P(f)}) {pos}/cover'></div>"
+        if v=="aicall":
+            press=sc.get("press",1.0)
+            def place(n,r,c,typ,st,f,pos,d):
+                return (f"<div style='display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #e8eaed;{A('fu',.3,d)}'><div style='flex:1;min-width:0'><div style='font-size:16px;color:#202124'>{n}</div>"
+                        f"<div style='font-size:13px;color:#4d5156'>{r} <span style='color:#fbbc04'>&#9733;</span> ({c})</div><div style='font-size:13px;color:#4d5156'>{typ}</div><div style='font-size:13px'><span style='color:#188038'>Open</span><span style='color:#4d5156'> &middot; {st}</span></div></div>{thumb(f,pos)}</div>")
+            places=place("Happy Paws Grooming","4.8","212","Pet groomer &middot; 12 Elm St","Closes 6PM","groomer_dog_pexels19145889.jpg","30% 30%",.2)+place("Suds &amp; Pups","4.6","98","Pet groomer &middot; 301 Main St","Closes 7PM","groomer_table_pexels6130991.jpg","55% 60%",.35)
+            card=(f"<div style='margin:12px -6px 0;background:#fff;border-radius:18px;padding:14px 16px 16px;box-shadow:0 0 0 1px #e3e3e3,0 0 24px rgba(66,133,244,.25);{A('pop',.4,.6)}'>"
+                  f"<div style='font-size:20px;color:#1f1f1f'>Let Google call</div><div style='font-size:13.5px;color:#444746;line-height:1.4;margin-top:4px'>Google can call a few nearby groomers to check pricing and availability.</div>"
+                  f"<div style='margin-top:12px;border-radius:24px;padding:2px;background:linear-gradient(90deg,#ea4335,#fbbc04,#34a853,#4285f4)'><div style='border-radius:22px;background:#f0f4f9;padding:9px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1f1f1f;animation:pressb .25s ease {press}s both'>{icon('phone',16,'#1f1f1f',2)}Get started</div></div></div>")
+            calls=""
+            for i,(n,ok) in enumerate(sc.get("calls",[["Happy Paws Grooming",True],["Suds & Pups",True],["Bark Avenue Spa",False]])):
+                d=press+.9+i*.3; dd=press+2.2+i*.6
+                calls+=(f"<div style='display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e8eaed;{A('fu',.3,d)}'><div style='width:34px;height:34px;border-radius:50%;background:#e8f0fe;display:flex;align-items:center;justify-content:center'>{icon('phone-outgoing',17,'#1a73e8',2.2)}</div><div style='flex:1;font-size:15px;color:#202124'>{n}</div>"
+                        f"<div style='position:relative;width:96px;height:18px'><span style='position:absolute;right:0;font-size:13px;color:#1a73e8;animation:hide .01s linear {dd:.2f}s forwards'>Calling...</span><span style='position:absolute;right:0;font-size:13px;font-weight:600;opacity:0;color:{'#188038' if ok else '#80868b'};animation:show .01s linear {dd:.2f}s forwards'>{'Got a quote' if ok else 'No answer'}</span></div></div>")
+            sheet=(f"<div style='position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -1px 0 #e3e3e3;padding:10px 16px 18px;transform:translateY(105%);animation:sheet .45s cubic-bezier(.2,.8,.2,1) {press+.3:.2f}s forwards'>"
+                   f"<div style='width:36px;height:4px;border-radius:2px;background:#c4c7c5;margin:0 auto 10px'></div><div style='display:flex;align-items:center;gap:6px;font-size:13px;color:#0b57d0;font-weight:600'>{icon('sparkles',15,'#0b57d0',2)}AI calling for you</div>"
+                   f"<div style='font-size:19px;color:#1f1f1f;margin:4px 0 4px'>Full groom, medium dog, Saturday</div>{calls}"
+                   f"<div style='display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:#444746;{A('fu',.3,sc.get('toast',4.4))}'>{icon('mail',16,'#444746',2)}Quotes will be emailed to you in about 30 min</div></div>")
+            scr=(f"<div style='padding:4px 16px 0'><div style='display:flex;align-items:center;gap:10px;background:#f0f4f9;border-radius:24px;padding:10px 14px;font-size:15px;color:#1f1f1f'>{icon('search',17,'#444746',2.2)}dog groomers near me</div>"
+                 f"<div style='display:flex;gap:16px;font-size:13px;color:#444746;padding:10px 4px 0;border-bottom:1px solid #e8eaed'><span style='color:#0b57d0;border-bottom:3px solid #0b57d0;padding-bottom:7px'>All</span><span>Maps</span><span>Images</span><span>News</span></div>{places}{card}</div>{sheet}")
+            pre+="<style>@keyframes sheet{to{transform:none}}@keyframes pressb{0%{transform:scale(1)}50%{transform:scale(.95);background:#dbe6f7}100%{transform:scale(1);background:#dbe6f7}}</style>"
+        else:
+            items="".join(f"<div style='display:flex;gap:12px;padding:10px 14px;{A('fu',.3,.5+i*.3)}'>{thumb(f,pos,64,64,6)}<div style='flex:1;min-width:0'><div style='font-size:15px;font-weight:600;color:#111b21'>{n}</div><div style='font-size:13px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>{ds}</div><div style='font-size:13px;color:#111b21;margin-top:2px'>{p}</div></div></div>"
+                          for i,(n,ds,p,f,pos) in enumerate(sc.get("items",[["Full groom, small dog","Bath, cut, nails, ears","N$280.00","groomer_table_pexels6130991.jpg","60% 55%"],["Full groom, large dog","Bath, cut, nails, ears","N$420.00","groomer_dog_pexels19145889.jpg","35% 40%"],["Wash & blow-dry","Shampoo, conditioner, dry","N$180.00","groomer_dog_pexels19145889.jpg","20% 20%"],["Nail trim","Walk-in, 10 minutes","N$80.00","groomer_table_pexels6130991.jpg","50% 75%"]])))
+            scr=(f"<div style='background:#008069;color:#fff;padding:10px 14px 12px;display:flex;align-items:center;gap:16px;font-size:19px;font-weight:500'>{icon('arrow-left',22,'#fff',2.2)}Catalog<span style='flex:1'></span>{icon('ellipsis-vertical',20,'#fff',2.2)}</div>"
+                 f"<div style='height:150px;background:url({P('groomer_dog_pexels19145889.jpg')}) 40% 35%/cover;display:flex;align-items:center;justify-content:center'><div style='color:#fff;font-size:26px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)'>{sc.get('shop','Paws &amp; Co. Windhoek')}</div></div>"
+                 f"<div style='padding:6px 0'>{items}</div>"
+                 f"<div style='margin:6px 14px;border:1px solid #d1d7db;border-radius:22px;text-align:center;padding:10px;font-size:15px;font-weight:600;color:#008069;{A('pop',.3,2.0)}'>Message business</div>")
+        phone=(f"<div style='position:relative;margin:{sc.get('pm',10 if sc.get('headline') else -92)}px auto 0;width:{PW}px;height:{PHh}px;{A('fu',.5,.05)}'><div style='position:absolute;inset:0;border-radius:52px;background:linear-gradient(135deg,#e9e9e9,#a9a9a9 40%,#f2f2f2 60%,#9c9c9c);padding:4px'><div style='width:100%;height:100%;border-radius:48px;background:#0a0a0a'></div></div>"
+               f"<div style='position:absolute;left:13px;top:13px;right:13px;bottom:13px;background:#fff;border-radius:40px;overflow:hidden;font-family:Roboto,Inter,sans-serif'>"
+               f"<div style='height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 24px 0;font-size:15px;font-weight:600;color:{'#fff;background:#008069' if v!='aicall' else '#1f1f1f'}'><span>{sc.get('clock','12:28')}</span><span style='width:14px;height:14px;border-radius:50%;background:#000'></span><span style='display:flex;gap:4px'>{icon('wifi',15,'#fff' if v!='aicall' else '#1f1f1f',2.4)}{icon('battery-full',17,'#fff' if v!='aicall' else '#1f1f1f',2)}</span></div>"
+               f"<div style='position:relative;height:{PHh-26-40}px;overflow:hidden'>{scr}</div></div></div>")
+        body=(f"<h1 style='{A('fu',.45,.05)}'><span style='background:#fff;color:#111;padding:2px 12px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.3;font-size:44px'>{hl(sc['headline'].replace('|','<br>'))}</span></h1>" if sc.get("headline") else "")+phone
     elif t=="dealersite":
         # car-dealer website with live-chat widget (environment of the story); generic, no brand marks
         ms="".join(f"<div style='display:flex;justify-content:{'flex-end' if m['from']=='me' else 'flex-start'};margin-top:9px;{A('fu',.35,m.get('at',.9+i*.8))}'><div style='max-width:84%;padding:9px 12px;border-radius:14px;font-size:17px;font-weight:500;line-height:1.22;background:{'#2563eb' if m['from']=='me' else '#eef0f3'};color:{'#fff' if m['from']=='me' else '#111'};{('border:2px solid '+RED) if m.get('bad') else ''}'>{m['text']}</div></div>" for i,m in enumerate(sc["msgs"]))
@@ -227,7 +291,9 @@ def scene_html(sc,dur):
         hd=head(sc["headline"]) if sc.get("headline") else ""
         lt=sc.get("lt")
         ltx=f"<div class=lt style='{A('fu',.5,lt.get('d',.8))}'><div style='display:flex;align-items:stretch;background:rgba(10,10,20,.72);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18)'><div style='width:8px;background:{TONE}'></div><div style='padding:12px 16px;color:#fff'><div style='font-size:17px;font-weight:800;letter-spacing:1.4px;opacity:.75'>{lt['tag']}</div><div style='font-size:28px;font-weight:700;line-height:1.1;margin-top:3px'>{lt['text']}</div></div></div></div>" if lt else ""
-        body=hd+ltx
+        cta=sc.get("cta")
+        ctx=f"<div style='position:absolute;left:0;right:0;bottom:{cta.get('bottom',40)}px;display:flex;justify-content:center;{A('pop',.5,cta.get('d',1.0))}'><div style='background:{LIME};color:#111;border:3px solid #111;border-radius:22px;padding:16px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)'><div style='font-size:22px;font-weight:700'>{cta.get('pre','DM us the word')}</div><div style='font-size:64px;font-weight:900;letter-spacing:2px;line-height:1'>{cta['word']}</div><div style='font-size:19px;font-weight:600;margin-top:4px'>{cta.get('sub','')}</div></div></div>" if cta else ""
+        body=hd+ltx+ctx
     elif t=="awardcard":
         # backstage of an awards show: velvet curtain, spotlight, red envelope with gold lettering, winner card with a tiny category line, magnifier reveals it (generic, no real logos)
         mz=sc.get("mag_at",2.2)
@@ -320,7 +386,7 @@ def mix(v,sr,scenes,total):
                 if k=="burst": place(fx,sr,t0+d,pop(sr,900,.3)); place(fx,sr,t0+d+.05,sparkle(sr))
                 if k=="phone":
                     for t in e.get("buzz",[]): place(fx,sr,t0+t,buzz(sr,140,.25,.18))
-        if ty=="cinema":
+        if ty in ("cinema","realphoto","realphone"):
             for e in sc.get("sfx",[]):
                 k=e["k"]; tt=t0+e["t"]
                 if k=="thud": place(fx,sr,tt,thud(sr,e.get("f",55),e.get("d",.9),e.get("v",.7)))
@@ -328,6 +394,10 @@ def mix(v,sr,scenes,total):
                 elif k=="buzz": place(fx,sr,tt,buzz(sr,e.get("f",120),e.get("d",.6),.22))
                 elif k=="pop": place(fx,sr,tt,pop(sr,e.get("f",520),.25))
                 elif k=="spark": place(fx,sr,tt,sparkle(sr))
+                elif k=="ring":
+                    rt=np.arange(int(e.get("d",.9)*sr))/sr; place(fx,sr,tt,((np.sin(2*np.pi*440*rt)+np.sin(2*np.pi*480*rt))*.05*(np.sin(2*np.pi*20*rt)>0)).astype(np.float32))
+                elif k=="crowd":
+                    n_=int(e.get("d",1.6)*sr); r_=np.random.default_rng(5).standard_normal(n_).astype(np.float32); env_=np.minimum(1,np.arange(n_)/(.2*sr))*np.minimum(1,(n_-np.arange(n_))/(.6*sr)); place(fx,sr,tt,(np.convolve(r_,np.ones(40)/40,'same')*env_*.35).astype(np.float32))
                 elif k=="beat":
                     for j in range(e.get("n",4)): place(fx,sr,tt+j*e.get("gap",.6),thud(sr,48,.35,.55))
         if sc.get("flash"): place(fx,sr,t0+sc["flash"],thud(sr,55,.8,.7))

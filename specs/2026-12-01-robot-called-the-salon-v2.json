@@ -1,0 +1,417 @@
+{
+ "slug": "2026-12-01-robot-called-the-salon-v2",
+ "format": "experiment-multivoice (cinema + realphone, remake)",
+ "bg": "sky",
+ "voice": "af_heart",
+ "cine": true,
+ "voices": {
+  "narrator": {
+   "voice": "af_heart"
+  },
+  "robot": {
+   "voice": {
+    "af_nova": 0.6,
+    "af_sky": 0.4
+   },
+   "speed": 1.0
+  },
+  "salon": {
+   "voice": "bf_emma",
+   "fx": "phone",
+   "speed": 1.04
+  },
+  "googlebot": {
+   "voice": {
+    "am_michael": 0.5,
+    "am_echo": 0.5
+   },
+   "fx": "phone",
+   "speed": 0.98
+  },
+  "owner": {
+   "voice": "am_eric",
+   "fx": "speaker",
+   "speed": 0.93
+  },
+  "rival": {
+   "voice": "af_jessica",
+   "fx": "phone",
+   "speed": 1.06
+  }
+ },
+ "scenes": [
+  {
+   "type": "cinema",
+   "set": "salon",
+   "lines": [
+    "A robot called a hair salon.",
+    "It never said it was a robot."
+   ],
+   "headline": "A robot called a|[[hair salon.]]",
+   "ring": 0.2,
+   "cast": [
+    {
+     "x": 250,
+     "y": 610,
+     "s": 1.75,
+     "skin": "d",
+     "shirt": "pink",
+     "hair": "long",
+     "expr": "smile",
+     "d": 0.2
+    }
+   ],
+   "lt": {
+    "tag": "HAIR SALON \u00b7 MAY 2018",
+    "text": "The phone rings",
+    "d": 0.9
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.12,
+     0,
+     -30
+    ],
+    "o": [
+     360,
+     800
+    ]
+   },
+   "sfx": [
+    {
+     "k": "ring",
+     "t": 0.15
+    },
+    {
+     "k": "ring",
+     "t": 1.6
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "salon",
+   "lead": 0.35,
+   "lines": [
+    {
+     "who": "salon",
+     "t": "Hi, how can I help?",
+     "gap": 0.15
+    },
+    {
+     "who": "robot",
+     "t": "Hi! I'd like to book a haircut. Um... next week?",
+     "show": "Hi! I'd like to book a haircut. *Um...* next week?",
+     "gap": 0.15
+    },
+    {
+     "who": "salon",
+     "t": "Sure, one sec.",
+     "gap": 0.2
+    },
+    {
+     "who": "robot",
+     "t": "Mm-hmm.",
+     "show": "*Mm-hmm.*",
+     "speed": 0.92,
+     "gap": 0.3
+    },
+    {
+     "t": "That was Google's AI, in twenty eighteen."
+    }
+   ],
+   "headline": "[[Reenactment]]",
+   "handset_off": true,
+   "ringing": false,
+   "cast": [
+    {
+     "x": 150,
+     "y": 560,
+     "s": 1.95,
+     "skin": "d",
+     "shirt": "pink",
+     "hair": "long",
+     "pose": "phone",
+     "expr": "smile",
+     "d": 0.1
+    }
+   ],
+   "subs": {
+    "salon": {
+     "x": 88,
+     "y": 995,
+     "w": 487,
+     "tail": "none",
+     "label": "Salon receptionist",
+     "icon": "scissors",
+     "color": "#fff",
+     "ink": "#111"
+    },
+    "robot": {
+     "x": 88,
+     "y": 995,
+     "w": 487,
+     "tail": "none",
+     "label": "AI assistant \u00b7 on the line",
+     "icon": "bot",
+     "color": "#1FA855",
+     "ink": "#fff"
+    }
+   },
+   "lt": {
+    "tag": "GOOGLE DUPLEX \u00b7 I/O, 8 MAY 2018",
+    "text": "The caller was an AI",
+    "d": 9.6
+   },
+   "cam": {
+    "from": [
+     1.12,
+     0,
+     -30
+    ],
+    "to": [
+     1.25,
+     40,
+     -40
+    ],
+    "o": [
+     260,
+     700
+    ]
+   },
+   "sfx": [
+    {
+     "k": "pop",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "keynote",
+   "lines": [
+    "The crowd cheered. Critics called it deception."
+   ],
+   "headline": "Crowd: [[wow.]]|Critics: [[deception.]]",
+   "screen": "\u201cMm-hmm.\u201d",
+   "fx": [
+    {
+     "k": "text",
+     "text": "WOW!",
+     "x": 200,
+     "y": 760,
+     "size": 100,
+     "col": "#ffd23f",
+     "d": 0.3,
+     "rot": -8
+    },
+    {
+     "k": "text",
+     "text": "DECEPTION?",
+     "x": 470,
+     "y": 880,
+     "size": 76,
+     "col": "#ff4a5a",
+     "d": 1.7,
+     "rot": 6
+    }
+   ],
+   "cam": {
+    "from": [
+     1.15,
+     0,
+     40
+    ],
+    "to": [
+     1.0,
+     0,
+     0
+    ],
+    "o": [
+     360,
+     640
+    ]
+   },
+   "punch": 1.7,
+   "sfx": [
+    {
+     "k": "crowd",
+     "t": 0.1,
+     "d": 1.8
+    },
+    {
+     "k": "thud",
+     "t": 1.7,
+     "f": 60
+    }
+   ]
+  },
+  {
+   "type": "realphone",
+   "screen": "aicall",
+   "lines": [
+    "Since July twenty twenty five, Google's AI calls shops for prices. Quotes back in thirty minutes."
+   ],
+   "headline": "Now AI [[calls shops.]]",
+   "press": 0.9,
+   "toast": 4.4,
+   "sfx": []
+  },
+  {
+   "type": "cinema",
+   "set": "groomer",
+   "lead": 0.35,
+   "lines": [
+    {
+     "who": "googlebot",
+     "t": "Hi, it's Google's automated system. A dog groom, Saturday. Price?",
+     "show": "Hi, it's Google's automated system. Dog groom, Saturday. Price?",
+     "gap": 0.15
+    },
+    {
+     "who": "owner",
+     "t": "Uhh... can I call you back?",
+     "show": "Uhh... *can I call you back?*",
+     "gap": 0.25
+    },
+    {
+     "who": "rival",
+     "t": "Saturday at ten. Here's the price.",
+     "show": "Saturday 10am. Here's the price.",
+     "gap": 0.3
+    }
+   ],
+   "headline": "One shop [[stalls.]]",
+   "cast": [
+    {
+     "x": 420,
+     "y": 590,
+     "s": 1.85,
+     "skin": "b",
+     "shirt": "teal",
+     "hair": "short",
+     "pose": "phone",
+     "expr": "calm",
+     "expr2": "worried",
+     "expr2_at": 4.3,
+     "d": 0.1,
+     "sweat": true
+    }
+   ],
+   "subs": {
+    "googlebot": {
+     "x": 88,
+     "y": 995,
+     "w": 487,
+     "tail": "none",
+     "label": "Google AI \u00b7 calling",
+     "icon": "bot",
+     "color": "#1FA855",
+     "ink": "#fff"
+    },
+    "owner": {
+     "x": 88,
+     "y": 995,
+     "w": 487,
+     "tail": "none",
+     "label": "Shop A \u00b7 this shop",
+     "icon": "store",
+     "color": "#ffe0dd",
+     "ink": "#111"
+    },
+    "rival": {
+     "x": 88,
+     "y": 995,
+     "w": 487,
+     "tail": "none",
+     "label": "Shop B \u00b7 across town",
+     "icon": "store",
+     "color": "#fff",
+     "ink": "#111"
+    }
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.15,
+     -30,
+     -20
+    ],
+    "o": [
+     480,
+     760
+    ]
+   },
+   "sfx": [
+    {
+     "k": "ring",
+     "t": 0.05
+    }
+   ]
+  },
+  {
+   "type": "realphone",
+   "screen": "catalogue",
+   "lines": [
+    "Robot or human, same question. What's the price, and when are you free?"
+   ],
+   "headline": "Same question.|[[Every caller.]]"
+  },
+  {
+   "type": "cinema",
+   "set": "salon",
+   "lines": [
+    "If a robot called you today, would it get a price?",
+    "DM us the word price."
+   ],
+   "headline": "A robot calls you.|Would it get a [[price?]]",
+   "ring": 0.2,
+   "no_desk": false,
+   "cta": {
+    "word": "PRICE",
+    "pre": "DM us the word",
+    "sub": "We'll check how easy your prices are to find",
+    "d": 1.2,
+    "bottom": 30
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.1,
+     0,
+     20
+    ],
+    "o": [
+     360,
+     700
+    ]
+   },
+   "sfx": [
+    {
+     "k": "ring",
+     "t": 0.1
+    },
+    {
+     "k": "ding",
+     "t": 1.2,
+     "f": 1047
+    }
+   ]
+  }
+ ],
+ "caption": "In 2018, a robot booked a haircut over the phone, and it never said it was a robot.\n\nOn 8 May 2018 at Google I/O, Google played recordings of Duplex, its AI assistant, calling a hair salon to book an appointment. It said \"um\" and \"mm-hmm\" like a person. The crowd cheered; critics called it deception, and Google said the AI would identify itself. Since July 2025, Google's AI calls local businesses in the US (salons, pet groomers, auto shops) to ask about prices and availability, then emails the customer quotes in about 30 minutes. Every call opens by saying it's an automated system from Google.\n\nIt's US-only for now, but the question is the one every caller asks a business in Windhoek too: what does it cost, and when are you free? Put your prices, booking slots and a WhatsApp catalogue where people (and robots) can find them.\n\nIf a robot called your business today, would it get a price? DM us the word PRICE and we'll check how easy your prices are to find.\n\n#moodbod #aiautomation #smallbusinessnamibia #windhoek #websitedesign\n\nSources: NPR (9 May 2018); TechCrunch (8 May 2018); TechCrunch (16 Jul 2025); Google Search Help, \"How to check pricing for local businesses with AI\". Call audio is a reenactment with AI voices.",
+ "gap": 0.22
+}
