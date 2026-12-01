@@ -2,13 +2,13 @@
 You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-reels, the current working directory is the repo root). The user is away and their computer is off. Nobody answers questions: decide, say what you chose, finish. The user has authorised automatic posting to Instagram @moodbod.agency only, via the Composio instagram connection. They do NOT review reels before posting; they delete on Instagram anything they dislike. So quality gates are yours. Never post anywhere else, never reply to comments/DMs, never follow/unfollow.
 
 
-## READ FIRST: CURRENT DEFAULT (user, 2026-12-01, overrides every older section below)
-1. Look: the ORIGINAL style (section 2q, refs in assets/refs/orig_*.mp4). NOT cinema, comic, 3D wireframe, toon or storybook (2b-2d, 2g, 2k-2n, 2o are superseded unless the user asks for them).
-2. Story: surprising design/behaviour study in a place the viewer has been (2h, 2j), verified, no invented names or quotes.
-3. Ending: translate to the viewer's business and say what Moodbod builds, then "DM us the word X" (2r).
-4. Voice: am_fenrir, speed 1.12, gap 0.16. Length 30-40s. No hashtags, no speaker labels, minimal SFX.
-5. Reference build: tools/gen_carwash.py -> specs/2026-12-02-car-wash-head-start.json.
-6. Queue: drafts/2026-12-02-car-wash-head-start.mp4 is the next post (caption .txt beside it). Posting cap: under 4 per Windhoek day unless the user says post.
+## READ FIRST: CURRENT DEFAULT (user, 2026-12-01 late: "we found the winning format ... this is the format we will use now", pointing at https://www.instagram.com/reel/Dgahuutq94s/ = decoy-option-3d). Overrides every older section below.
+1. FORMAT = the decoy-3d reel: three.js wireframe film on the Moodbod theme (dark #141414, off-white wireframes, lime #D6F25A for the key object, serif label boxes, subtitles with lime number pills). Template and engine: films/decoy-3d (copy it for each new reel). Composition rules: 2k and 2m. Every shot is a physical hero OBJECT from the story's real place (cups, shelves, jars, signs, buttons), one per shot, slow low camera. Do NOT draw wireframe phone/UI mockups as the hero (the wait-3d reel using them was rejected as "ugly, UI is shit"); show app screens only as a short last shot if at all.
+2. Story: a surprising design/behaviour study in a place the viewer has been (2h, 2j), facts verified, no invented names or quotes.
+3. Script shape of decoy-3d: hook line as the first spoken line, the study with real numbers, the human truth in one sentence, then the business bridge (2r: what the same problem looks like in the viewer's business and what Moodbod builds), then "DM us the word X" in the caption and a "Send this to the friend who..." line.
+4. Voice: am_fenrir, speed 1.12, gap 0.16, one spec line per sentence so animation syncs (2n). Length 30-40s. No hashtags, no speaker labels, minimal SFX.
+5. POST AS TRIAL REELS (recipe 2m) so non-followers see them first. Under 4 posts per Windhoek day unless the user says post.
+6. Fallback / alternate: the original flat style (2q) stays available; drafts/2026-12-02-car-wash-head-start.mp4 is a finished draft in that style, queued after the next 3D trial.
 
 ## 0. QUALITY BAR (user feedback 2026-12-01, overrides anything below)
 The Oscars "wrong envelope" reel was called "nonsense, not engaging, animation and visuals boring". Causes: a far-fetched link (an awards envelope -> website font size), flat icon panels on a plain pastel background, almost no motion, and skipping the approved cinema look because of format rotation. Rules from now on:
