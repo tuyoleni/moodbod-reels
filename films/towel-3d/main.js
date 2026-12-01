@@ -30,7 +30,7 @@ const scene = new THREE.Scene(); scene.fog = new THREE.Fog(BG, 6, 16);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
 const ov = document.getElementById('ov'), g = ov.getContext('2d');
 
-const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); grid.visible = false; // pure black void like the reference; soft rings under the hero instead
+const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); scene.add(grid); // the Moodbod grid-floor background stays
 
 const mat = (w = 2.6, o = 1) => { const m = new LineMaterial({ color: INKC, linewidth: w, transparent: true, opacity: o, fog: true }); m.resolution.set(W, H); return m; };
 const fillMat = () => new THREE.MeshBasicMaterial({ color: BG, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -156,13 +156,16 @@ function halo(x, y, r, a = 1, lime = false) {
   gr.addColorStop(0, `rgba(${c},.85)`); gr.addColorStop(.25, `rgba(${c},.25)`); gr.addColorStop(1, `rgba(${c},0)`);
   g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
 }
-function pawn(s = 1) {
+function pawn(s = 1) { // a person: head, torso, two arms, two legs (limbs swing when walking)
   const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
-  const prof = [[0, 0], [.15, 0], [.15, .035], [.09, .07], [.065, .2], [.1, .235], [.05, .265]].map(([x, y]) => new THREE.Vector2(x, y));
-  I.add(obj(new THREE.LatheGeometry(prof, 12), 2.2, 15));
-  const hd = obj(new THREE.SphereGeometry(.085, 10, 8).translate(0, .33, 0), 2.2, 20); I.add(hd);
-  G.scale.setScalar(s); G.userData.I = I; return G;
+  I.add(obj(new THREE.BoxGeometry(.17, .3, .1).translate(0, .43, 0), 2.2, 20));
+  I.add(obj(new THREE.IcosahedronGeometry(.08, 1).translate(0, .68, 0), 2.2, 25));
+  const limb = (x, y, w, h) => { const P = new THREE.Group(); P.position.set(x, y, 0); P.add(obj(new THREE.BoxGeometry(w, h, w).translate(0, -h / 2, 0), 2, 20)); I.add(P); return P; };
+  G.userData.L = limb(-.04, .28, .06, .28); G.userData.R = limb(.04, .28, .06, .28);
+  G.userData.AL = limb(-.11, .54, .045, .24); G.userData.AR = limb(.11, .54, .045, .24);
+  G.scale.setScalar(s * .8); G.userData.I = I; return G;
 }
+function walkPose(p, ph, amt) { const a = Math.sin(ph) * .6 * amt; p.userData.L.rotation.x = a; p.userData.R.rotation.x = -a; p.userData.AL.rotation.x = -a * .8; p.userData.AR.rotation.x = a * .8; }
 // ------------------------------------------------------------------ S0/S1 the hotel card
 function hangCard() {
   const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
@@ -231,7 +234,7 @@ function dotAt(x, y, z, a = 1, lime = false) { DOT.visible = a > 0; DOT.position
 function render(t) {
   const S = shot(t), drawTags = [], glows = [];
   hideAll(); g.clearRect(0, 0, W, H);
-  RINGS.visible = true; RINGS.position.set(0, 0, 0); look(RINGS, 1, 1, 0);
+  RINGS.visible = false;
 
   if (S === 0) { // the plain card swings; nobody reuses the towel
     const u = seg(t, 0, SC[1]);
@@ -280,13 +283,13 @@ function render(t) {
 
   if (S === 3) { // people copy people like them: pawns turn and follow a leader
     const u = seg(t, SC[3], SC[4]);
-    setCam(0, .4, 0, lerp(-16, 10, eio(u)), lerp(14, 22, u), lerp(9.0, 8.0, eio(u)), 36);
+    setCam(0, .4, 0, lerp(-14, 8, eio(u)), lerp(8, 12, u), lerp(8.6, 7.8, eio(u)), 36);
     PAWNS.forEach((p, i) => {
-      const gx = (i % 3 - 1) * .7 - .4, gz = (Math.floor(i / 3) - 1) * .7;
+      const gx = (i % 3 - 1) * .55 - .35, gz = (Math.floor(i / 3) - 1) * .6;
       const turn = ss(seg(t, B.copy + .3 + (i % 3) * .12 + Math.floor(i / 3) * .18, B.copy + .8 + (i % 3) * .12 + Math.floor(i / 3) * .18));
       const lead = i === 4 ? sp(seg(t, B.copy + .2, B.copy + 1.2)) : 0;
       const walk = ss(seg(t, B.copy + .9 + (i % 3) * .1 + Math.floor(i / 3) * .15, B.copy + 1.8));
-      place(p, gx + (i === 4 ? lead * .9 : walk * .9), 0, gz, lerp(.4 * (i - 4), Math.PI / 2, i === 4 ? 1 : turn)); p.userData.I.position.y = Math.abs(Math.sin(t * 6 + i)) * .04 * (i === 4 ? lead : walk) * 2;
+      place(p, gx + (i === 4 ? lead * .9 : walk * .9), 0, gz, lerp(.4 * (i - 4), Math.PI / 2, i === 4 ? 1 : turn)); p.userData.I.position.y = 0; walkPose(p, t * 9 + i, (i === 4 ? (lead > .02 && lead < .99 ? 1 : 0) : (walk > .02 && walk < .99 ? 1 : 0)));
       look(p, i === 4 ? 1 : .8, 1, i === 4 ? 1 : turn * .85);
     });
     glows.push(dotAt(-.4 + sp(seg(t, B.copy + .2, B.copy + 1.2)) * .9, .72, 0, 1, true));
@@ -299,9 +302,9 @@ function render(t) {
     const u = seg(t, SC[4], SC[5]);
     setCam(0, .3, 0, lerp(-10, 8, eio(u)), lerp(7, 9, u), lerp(11.4, 10.4, eio(u)), 36);
     place(SHOPS[0], -.76, 0, 0); place(SHOPS[1], .76, 0, 0); SHOPS.forEach(s => { s.scale.setScalar(.74); look(s, 1, 1, 0); s.userData.stars.forEach(st => st.visible = false); });
-    CROWD.forEach((c, i) => { const q = i < 5; const r = q ? sp(seg(t, B.empty + .4 + i * .18, B.empty + .8 + i * .18)) : 0; c.visible = q && r > .02; c.scale.setScalar(1.15 * Math.max(.001, r)); place(c, .95 * 1 + (i - 2) * .0, 0, .75 + i * .26, 0); c.rotation.y = Math.PI; c.position.x = .76; look(c, 1, 1, 0); c.visible = q && r > .02; });
+    CROWD.forEach((c, i) => { const q = i < 5; const r = q ? sp(seg(t, B.empty + .4 + i * .18, B.empty + .8 + i * .18)) : 0; c.visible = q && r > .02; c.scale.setScalar(1.15 * Math.max(.001, r)); place(c, .76 + (i % 2 ? .13 : -.13), 0, .7 + i * .3, 0); c.rotation.y = Math.PI; look(c, 1, 1, 0); c.visible = q && r > .02; });
     const wk = ss(seg(t, B.walk, B.walk + 1.3));
-    place(WALKER, lerp(-.0, .76, wk), 0, lerp(1.6, 2.0, wk), lerp(.3, -.4, wk)); look(WALKER, 1, 1, 1);
+    place(WALKER, lerp(-.0, .76, wk), 0, lerp(1.6, 2.0, wk), lerp(.3, -.4, wk)); walkPose(WALKER, t * 9, wk > .02 && wk < .99 ? 1 : 0); look(WALKER, 1, 1, 1);
     glows.push(dotAt(WALKER.position.x, .75, WALKER.position.z, 1, true));
     const [wx, wy] = projObj(WALKER, .9);
     const qA = ss(seg(t, B.anyone, B.anyone + .3)) * (1 - ss(seg(t, B.walk, B.walk + .4)));
@@ -320,7 +323,7 @@ function render(t) {
     CROWD.forEach((c, i) => { // left shop gets customers one by one, right shop keeps its queue
       const left = i >= 5 ? false : false; void left;
       const r = i < 5 ? 1 : sp(seg(t, B.recent + .2 + (i - 5) * .3, B.recent + .7 + (i - 5) * .3));
-      const x = i < 5 ? .76 : -.76, z = i < 5 ? .75 + i * .26 : .75 + (i - 5) * .26;
+      const x = i < 5 ? .76 + (i % 2 ? .13 : -.13) : -.76 + ((i - 5) % 2 ? .13 : -.13), z = i < 5 ? .7 + i * .3 : .7 + (i - 5) * .3;
       c.visible = r > .02; c.scale.setScalar(1.15 * Math.max(.001, r)); c.position.set(x, 0, z); c.rotation.y = Math.PI; look(c, i < 5 ? .6 : 1, 1, i < 5 ? 0 : ss(r));
     });
     WALKER.visible = false;
