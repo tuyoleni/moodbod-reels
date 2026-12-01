@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+<defs>
+ <clipPath id="face"><path d="M302 470 C302 395 340 362 382 362 C428 362 462 398 462 470 C462 535 425 578 382 580 C340 578 302 535 302 470Z"/></clipPath>
+</defs>
+<!-- wall with round wall panels (from reference photo) -->
+<rect width="720" height="1280" fill="#efe4d8"/>
+<g fill="none" stroke="#e2d4c4" stroke-width="10">
+ <circle cx="90" cy="160" r="70"/><circle cx="90" cy="160" r="40"/>
+ <circle cx="270" cy="230" r="70"/><circle cx="270" cy="230" r="40"/>
+ <circle cx="470" cy="150" r="70"/><circle cx="470" cy="150" r="40"/>
+ <circle cx="650" cy="250" r="70"/><circle cx="650" cy="250" r="40"/>
+ <circle cx="120" cy="420" r="70"/><circle cx="120" cy="420" r="40"/>
+ <circle cx="620" cy="480" r="70"/><circle cx="620" cy="480" r="40"/>
+ <circle cx="90" cy="680" r="70"/><circle cx="90" cy="680" r="40"/>
+ <circle cx="640" cy="720" r="70"/><circle cx="640" cy="720" r="40"/>
+</g>
+<!-- chair back -->
+<rect x="470" y="700" width="150" height="260" rx="40" fill="#f6f1ea"/>
+<rect x="470" y="700" width="30" height="260" rx="15" fill="#e6ddd2"/>
+<!-- braids hanging behind -->
+<g stroke="#1b1411" stroke-width="16" stroke-linecap="round" fill="none">
+ <path d="M440 470 C470 560 470 640 462 720"/><path d="M455 450 C492 540 495 640 488 730"/><path d="M425 490 C445 580 440 650 430 700"/>
+</g>
+<!-- torso: black salon smock -->
+<path d="M248 1000 L248 720 C248 660 290 628 340 618 L420 618 C470 628 512 660 512 720 L512 1000Z" fill="#202027"/>
+<path d="M440 640 C480 655 505 685 510 730 L512 1000 L470 1000 L470 760Z" fill="#18181e"/>
+<!-- neck + v neckline -->
+<path d="M352 545 L352 625 L382 668 L412 625 L412 545Z" fill="#7a4d33"/>
+<path d="M352 560 C370 585 395 585 412 560 L412 600 C395 612 370 612 352 600Z" fill="#663f2a"/>
+<path d="M338 618 L382 672 L426 618" fill="none" stroke="#2b2b33" stroke-width="10" stroke-linejoin="round"/>
+<!-- ears -->
+<ellipse cx="461" cy="478" rx="13" ry="22" fill="#7a4d33"/>
+<!-- head -->
+<path d="M302 470 C302 395 340 362 382 362 C428 362 462 398 462 470 C462 535 425 578 382 580 C340 578 302 535 302 470Z" fill="#8b5a3c"/>
+<g clip-path="url(#face)"><path d="M420 380 C470 420 470 520 420 585 L470 585 L470 380Z" fill="#7a4d33"/></g>
+<!-- cornrows: hair cap + braid lines going back -->
+<path d="M298 468 C292 382 335 340 384 340 C440 340 474 385 468 468 C458 430 440 410 430 400 C400 395 350 398 330 410 C318 425 305 445 298 468Z" fill="#1b1411"/>
+<g stroke="#3a2a22" stroke-width="4" fill="none" stroke-linecap="round">
+ <path d="M318 430 C340 380 400 360 452 410"/><path d="M314 448 C335 398 400 375 460 430"/><path d="M325 412 C350 365 410 350 445 392"/><path d="M340 398 C365 360 410 352 436 375"/>
+</g>
+<!-- face: eyes looking down (on the phone), brows, nose, lips -->
+<path d="M335 470 q15 9 30 0" fill="none" stroke="#1b1411" stroke-width="5" stroke-linecap="round"/>
+<path d="M398 470 q15 9 30 0" fill="none" stroke="#1b1411" stroke-width="5" stroke-linecap="round"/>
+<path d="M332 452 q17 -10 34 -2" fill="none" stroke="#1b1411" stroke-width="6" stroke-linecap="round"/>
+<path d="M398 450 q17 -8 34 2" fill="none" stroke="#1b1411" stroke-width="6" stroke-linecap="round"/>
+<path d="M383 478 C380 500 372 510 378 516 C384 520 392 518 396 514" fill="none" stroke="#663f2a" stroke-width="5" stroke-linecap="round"/>
+<path d="M360 536 C372 530 392 530 406 536 C398 548 370 548 360 536Z" fill="#5c2f22"/>
+<path d="M362 537 C375 542 392 542 404 537" fill="none" stroke="#3d1e16" stroke-width="3"/>
+<!-- desk phone base on desk + coiled cord -->
+<path d="M300 560 C292 640 330 660 300 720 C272 780 330 800 300 860 C280 905 330 930 520 950" fill="none" stroke="#1b1b1b" stroke-width="5"/>
+<!-- left arm (viewer): short smock sleeve, upper arm down to the elbow, forearm up to the ear -->
+<path d="M262 640 C236 660 226 700 228 770 L296 770 C296 720 300 680 318 650Z" fill="#2c2c35"/>
+<path d="M232 768 L294 768 L296 878 C290 900 240 900 234 878Z" fill="#7a4d33"/>
+<path d="M238 888 C232 860 262 846 286 860 L330 604 C326 590 292 584 282 598Z" fill="#8b5a3c"/>
+<path d="M300 760 L322 620" stroke="#7a4d33" stroke-width="6" stroke-linecap="round"/>
+<!-- handset (white, vertical along the face) -->
+<rect x="278" y="440" width="46" height="150" rx="20" fill="#f7f7f5"/>
+<rect x="278" y="440" width="16" height="150" rx="8" fill="#e4e4e0"/>
+<!-- hand wrapped around handset -->
+<path d="M262 560 C258 530 270 505 300 505 L330 512 C340 520 336 534 324 536 L320 600 C300 615 270 610 262 590Z" fill="#8b5a3c"/>
+<path d="M318 520 C332 522 338 532 330 538 M318 545 C334 546 338 556 328 562 M316 568 C330 570 332 580 322 584" fill="none" stroke="#663f2a" stroke-width="4" stroke-linecap="round"/>
+<!-- desk -->
+<rect x="0" y="960" width="720" height="40" fill="#dcb98f"/>
+<rect x="0" y="1000" width="720" height="280" fill="#c49a6c"/>
+<g stroke="#b78c5f" stroke-width="3"><path d="M0 1060 H720"/><path d="M0 1140 H720"/><path d="M0 1220 H720"/></g>
+<!-- desk phone base -->
+<path d="M520 960 L520 925 C520 905 535 895 560 895 L640 895 C660 895 668 905 668 925 L668 960Z" fill="#f7f7f5"/>
+<rect x="545" y="908" width="70" height="26" rx="5" fill="#cfe6f2"/>
+<!-- appointment book -->
+<path d="M60 958 L60 940 L250 930 L250 958Z" fill="#ffffff"/><path d="M155 935 V958" stroke="#ddd" stroke-width="2"/>
+<g stroke="#c7d0d6" stroke-width="2"><path d="M75 946 h65"/><path d="M75 952 h55"/><path d="M168 942 h65"/><path d="M168 949 h50"/></g>
+</svg>
