@@ -151,3 +151,6 @@ The user rejected the 3D wireframe "viral template" reel (wait-on-purpose-3d): "
 ## 2q. ORIGINAL STYLE IS THE DEFAULT (user, 2026-12-01: "I prefer my original content")
 Reference videos: assets/refs/orig_cafeteria.mp4, orig_jam.mp4, orig_crosswalk.mp4 (the account's top 3, 1.5-1.9K views).
 The look: plain offwhite or peach background, Inter headline top-left (2 short lines, one lime-highlighted phrase), small flat chars.py people on a thin ground line, a few simple props, data as dot grids or thin progress bars, a phone/app screen for the bridge, and a question at the end. Built with make_reel.py `stage` scenes; raw SVG props via `{"k":"svg","svg":...}`. Reference: tools/gen_carwash.py -> specs/2026-12-02-car-wash-head-start.json. Voice am_fenrir at speed 1.12, gap 0.16 (user: am_michael at 1.0 "sloppy and slow"). About 30-35s.
+
+## 2r. THE ENDING MUST TRANSLATE TO THE VIEWER'S BUSINESS (user, 2026-12-01)
+The CTA is not "follow for more". The last 3-4 scenes: (1) "Now think about your business" in a real small-business place (shop counter, salon), (2) the same problem in their business (form, empty card, retyped details), (3) the fix shown on a phone screen, (4) what Moodbod builds to fix it + "DM us the word X". Reference: tools/gen_carwash.py scenes 9-12.

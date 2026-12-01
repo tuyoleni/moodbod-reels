@@ -58,7 +58,7 @@ S.append({"type":"stage","lines":["A car wash gave customers two free stamps, an
  "headline":"Two free stamps.|[[Almost 2x]] the comebacks.",
  "objects":[ground(), car(250,GY-112,d=0.0), bubbles(300,GY-150,.4), person(70,expr="smile",shirt="lime",skin="b"), card(40,40,10,2,"WASH CARD",d=.2,w=300,stamp_at=.5)]})
 # 2 setup
-S.append({"type":"stage","lines":["Researchers handed out loyalty cards at a car wash.","Buy enough washes, get one free."],
+S.append({"type":"stage","lines":["Researchers handed out loyalty cards at a car wash."],
  "headline":"A car wash.|Two [[loyalty cards.]]",
  "objects":[ground(), car(300,GY-112,col="#f6c6cf",d=.1), person(40,expr="smile",shirt="white",skin="d",pose="hold",enter="L",d=.3), person(170,expr="smile",shirt="blue",skin="a",pose="point",enter="L",d=.6)]})
 # 3 card A
@@ -87,22 +87,49 @@ S.append({"type":"stage","lines":["A head start makes the finish line feel close
  "objects":[ground(), {"k":"svg","svg":f"<g><line x1='470' y1='{GY}' x2='470' y2='{GY-170}' stroke='{INK}' stroke-width='4'/><path d='M470 {GY-170} h70 l-14 22 l14 22 h-70z' fill='{LIME}' stroke='{INK}' stroke-width='3'/></g>","style":pop(.8)},
    {"k":"svg","svg":"".join(f"<rect x='{130+i*32}' y='{GY-14}' width='22' height='10' rx='5' fill='{LIME if i<2 else '#fff'}' stroke='{INK}' stroke-width='2.5'/>" for i in range(10)),"style":"animation:sc .5s ease .3s both"},
    person(30,expr="smile",shirt="blue",skin="b",enter="L",d=.1,pace=True)]})
-# 9 bridge
-S.append({"type":"stage","lines":["Good apps do it too. Your profile starts at twenty percent."],
- "headline":"Apps do it too.",
- "objects":[phone(190,50,.2)]})
-# 10 CTA
-S.append({"type":"stage","lines":["How many stamps do your customers start with?","Follow Moodbod for more."],
- "headline":"How many stamps|do they [[start with?]]",
- "objects":[ground(), car(300,GY-112,d=.1), card(40,60,10,0,"YOUR CARD",d=.3,w=300), {"k":"float","x":330,"y":120,"text":"?","color":INK,"size":60,"d":.8}]})
+def scr(x,y,d,inner,w=210,h=410):
+    s=(f"<g transform='translate({x},{y})'><rect width='{w}' height='{h}' rx='30' fill='#fff' stroke='{INK}' stroke-width='5'/>"
+       f"<rect x='{w/2-30}' y='14' width='60' height='10' rx='5' fill='{INK}'/>{inner}</g>")
+    return {"k":"svg","svg":s,"style":pop(d)}
+def T(x,y,t,sz=17,w=600,c=INK,anc="start"): return f"<text x='{x}' y='{y}' text-anchor='{anc}' font-family='Inter' font-weight='{w}' font-size='{sz}' fill='{c}'>{t}</text>"
+def field(y,label,val="",d=None,filled=False):
+    st=f" style='{pop(d)}'" if d is not None else ""
+    return T(22,y,label,13,600,"#777")+f"<g{st}><rect x='20' y='{y+6}' width='170' height='30' rx='8' fill='{'#f3f8d4' if filled else '#fff'}' stroke='{INK}' stroke-width='2'/>"+(T(30,y+27,val,14,600) if val else "")+"</g>"
+# 9 your business
+S.append({"type":"stage","lines":["Now think about your business."],
+ "headline":"Now, think about|[[your business.]]",
+ "objects":[ground(), {"k":"awning","x":40,"y":120,"w":360}, person(170,expr="smile",shirt="white",skin="a",apron="#d9d3f0",d=.2), {"k":"counter","x":60,"y":GY-110,"w":320,"h":110}, person(430,expr="calm",shirt="lime",skin="d",enter="R",d=.5,flip=True)]})
+# 10 the problem
+form=T(105,62,"Book an appointment",15,700,anc="middle")+field(84,"Full name")+field(132,"Phone")+field(180,"Service")+field(228,"Date")+field(276,"Time")+field(324,"Notes")
+S.append({"type":"stage","lines":["Every new customer starts at zero.","A long form. An empty card."],
+ "headline":"Every customer|starts at [[zero.]]",
+ "objects":[ground(), scr(300,40,.2,form), person(80,expr="worried",expr2="frown",expr2_at=2.0,shirt="blue",skin="c",pose="hold",d=.1,sweat=True)]})
+# 11 the fix
+loy=T(105,62,"Welcome back",17,700,anc="middle")+T(105,86,"2 of 10 visits",14,600,"#666","middle")
+for i in range(10):
+    cx=40+(i%5)*32; cy=118+(i//5)*36
+    loy+=(f"<g style='{pop(.8+i*.25)}'><circle cx='{cx}' cy='{cy}' r='12' fill='{LIME}' stroke='{INK}' stroke-width='2.5'/></g>" if i<2 else f"<circle cx='{cx}' cy='{cy}' r='12' fill='#fff' stroke='{INK}' stroke-width='2' stroke-dasharray='4 4'/>")
+loy+=field(196,"Name","Your details saved",filled=True,d=2.2)+field(244,"Service","Same as last time",filled=True,d=2.6)
+loy+=f"<g style='{pop(3.0)}'><rect x='30' y='330' width='150' height='40' rx='20' fill='{LIME}' stroke='{INK}' stroke-width='2.5'/>"+T(105,356,"Book in 1 tap",15,700,anc="middle")+"</g>"
+S.append({"type":"stage","lines":["So give them a head start.","Details saved. Booking in one tap."],
+ "headline":"Give them a|[[head start.]]",
+ "objects":[ground(), scr(300,40,.2,loy), person(80,expr="smile",expr2="grin",expr2_at=2.6,shirt="blue",skin="c",pose="hold",d=.1)]})
+# 12 how we help + CTA
+S.append({"type":"stage","lines":["That's what we build at Moodbod: sites and booking apps that bring customers back.","DM us the word STAMP."],
+ "headline":"We build the|[[head start.]]",
+ "objects":[ground(), scr(40,40,.2,T(105,70,"Your shop",18,700,anc="middle")+"".join(f"<rect x='22' y='{96+i*46}' width='166' height='34' rx='8' fill='{['#e3ee9a','#d9d3f0','#bcd8f5','#f6c6cf'][i]}' stroke='{INK}' stroke-width='2'/>" for i in range(4))+f"<rect x='30' y='330' width='150' height='40' rx='20' fill='{LIME}' stroke='{INK}' stroke-width='2.5'/>"+T(105,356,"Book now",15,700,anc="middle")),
+   person(300,expr="grin",shirt="white",skin="a",apron="#d9d3f0",anim="wave",d=.3),
+   {"k":"svg","svg":f"<g transform='translate(300,60)'><rect width='240' height='70' rx='18' fill='{INK}'/>"+T(120,45,"DM  STAMP",30,700,LIME,"middle")+"</g>","style":pop(3.2)}]})
 spec={"slug":"2026-12-02-car-wash-head-start","format":"character-scene","bg":"offwhite","voice":"am_fenrir","speed":1.12,"gap":0.16,"cine":False,"scenes":S,
 "caption":"""A car wash gave away two free stamps, and almost twice as many customers finished the card.
 
 Researchers Joseph Nunes and Xavier Drèze handed out car wash loyalty cards. One card needed 8 stamps. The other needed 10, but came with 2 already stamped. Same 8 washes to go. 19% finished the first card. 34% finished the one with the head start, and they came back sooner between washes.
 
-A head start makes the finish line feel closer. Good apps do the same: a profile that starts at 20%, a checklist with step one already ticked.
+A head start makes the finish line feel closer. Your customers are the same. A long booking form, an empty loyalty card, details they have to type again every time: that's starting from zero.
 
-How many stamps do your customers start with? DM us the word STAMP and we'll help you give them a head start.
+Give them a head start instead: a stamp on the first visit, their details saved, booking in one tap. That's what we build at Moodbod: websites and booking apps that bring customers back.
+
+DM us the word STAMP and we'll show you where to start.
 
 Source: Nunes & Drèze, "The Endowed Progress Effect", Journal of Consumer Research (2006)."""}
 json.dump(spec,open('/home/claude/moodbod-reels/specs/2026-12-02-car-wash-head-start.json','w'),indent=1)
