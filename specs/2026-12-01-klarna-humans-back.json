@@ -1,0 +1,450 @@
+{
+ "slug": "2026-12-01-klarna-humans-back",
+ "format": "cinema",
+ "bg": "dark",
+ "voice": "af_heart",
+ "cine": true,
+ "scenes": [
+  {
+   "type": "cinema",
+   "set": "callcenter",
+   "sky": "night",
+   "lights_off": true,
+   "lines": [
+    "One AI. Doing the work of seven hundred people.",
+    "That's what Klarna claimed in February 2024."
+   ],
+   "headline": "One AI did the work|of [[700 agents.]]",
+   "screen": "700",
+   "screen_sub": "agents' worth of work, by one AI",
+   "lt": {
+    "tag": "KLARNA · FEB 2024",
+    "text": "Empty desks. One bot.",
+    "d": 2.6
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.32,
+     0,
+     10
+    ],
+    "o": [
+     360,
+     560
+    ]
+   },
+   "sfx": [
+    {
+     "k": "beat",
+     "t": 0.2,
+     "n": 4,
+     "gap": 0.8
+    },
+    {
+     "k": "ding",
+     "t": 2.8,
+     "f": 1568
+    }
+   ],
+   "sy": 480
+  },
+  {
+   "type": "cinema",
+   "set": "city",
+   "sky": "night",
+   "moon": false,
+   "tower_x": 250,
+   "lines": [
+    "Two point three million chats in its first month."
+   ],
+   "headline": "[[2.3 million]] chats.|Month one.",
+   "fx": [
+    {
+     "k": "speed",
+     "x": 360,
+     "y": 700,
+     "d": 0.4,
+     "col": "#7fe0ff"
+    },
+    {
+     "k": "text",
+     "text": "2.3M",
+     "x": 360,
+     "y": 800,
+     "size": 170,
+     "col": "#7fe0ff",
+     "d": 0.5,
+     "rot": -6
+    }
+   ],
+   "lt": {
+    "tag": "THE CLAIM",
+    "text": "Faster answers, lower cost",
+    "d": 1.4
+   },
+   "cam": {
+    "from": [
+     1.35,
+     0,
+     0
+    ],
+    "to": [
+     1.0,
+     0,
+     0
+    ],
+    "o": [
+     360,
+     700
+    ]
+   },
+   "punch": 0.5,
+   "sfx": [
+    {
+     "k": "thud",
+     "t": 0.5,
+     "f": 60
+    },
+    {
+     "k": "spark",
+     "t": 0.55
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "bedroom",
+   "sky": "night",
+   "tone": "bad",
+   "clock": "02:14",
+   "glow_x": 200,
+   "glow_y": 720,
+   "lines": [
+    "Then, in May 2025, Klarna's CEO admitted cost had come first.",
+    "The result? Lower quality."
+   ],
+   "headline": "Cheaper chats.|[[Lower quality.]]",
+   "cast": [
+    {
+     "x": 95,
+     "y": 560,
+     "s": 1.9,
+     "skin": "d",
+     "shirt": "pink",
+     "hair": "bun",
+     "pose": "phone",
+     "expr": "worried",
+     "expr2": "shock",
+     "expr2_at": 3.4,
+     "glow": "#7fc6ff",
+     "d": 0.2
+    }
+   ],
+   "fx": [
+    {
+     "k": "bubbles",
+     "x": 300,
+     "y": 440,
+     "w": 275,
+     "msgs": [
+      {
+       "from": "me",
+       "text": "I was charged twice.",
+       "d": 0.8
+      },
+      {
+       "from": "bot",
+       "text": "Here are our FAQs.",
+       "d": 1.7
+      },
+      {
+       "from": "me",
+       "text": "Can I talk to a person?",
+       "d": 2.7
+      },
+      {
+       "from": "bot",
+       "text": "Here are our FAQs.",
+       "d": 3.5,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "lt": {
+    "tag": "MAY 2025",
+    "text": "Cost came first. Quality dropped.",
+    "d": 4.6
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.12,
+     0,
+     -10
+    ],
+    "o": [
+     360,
+     700
+    ]
+   },
+   "sfx": [
+    {
+     "k": "pop",
+     "t": 0.8
+    },
+    {
+     "k": "pop",
+     "t": 1.7,
+     "f": 420
+    },
+    {
+     "k": "pop",
+     "t": 2.7
+    },
+    {
+     "k": "buzz",
+     "t": 3.5,
+     "f": 110,
+     "d": 0.5
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "callcenter",
+   "sky": "warm",
+   "staffed": true,
+   "expr": "smile",
+   "screen_icon": "headset",
+   "bar_col": "#ffd27a",
+   "screen": "Humans",
+   "screen_sub": "hiring again · fully remote",
+   "lines": [
+    "So Klarna started hiring people again.",
+    "Its promise: there will always be a human if you want."
+   ],
+   "headline": "So they hired|[[humans]] again.",
+   "lt": {
+    "tag": "KLARNA'S PROMISE",
+    "text": "“There will always be a human if you want.”",
+    "d": 2.2
+   },
+   "fx": [
+    {
+     "k": "flash",
+     "d": 0.2,
+     "col": "#fff3d0"
+    }
+   ],
+   "cam": {
+    "from": [
+     1.3,
+     0,
+     40
+    ],
+    "to": [
+     1.0,
+     0,
+     0
+    ],
+    "o": [
+     360,
+     900
+    ]
+   },
+   "sfx": [
+    {
+     "k": "ding",
+     "t": 0.3,
+     "f": 1047
+    },
+    {
+     "k": "beat",
+     "t": 0.6,
+     "n": 4,
+     "gap": 0.6
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "office",
+   "sky": "dusk",
+   "lines": [
+    "For your business, let a WhatsApp bot answer the easy stuff. Hours, prices, where's my order.",
+    "But one tap should reach a real person."
+   ],
+   "headline": "Bot: the [[easy stuff.]]|A person: the rest.",
+   "cast": [
+    {
+     "x": 230,
+     "y": 540,
+     "s": 2.0,
+     "skin": "a",
+     "shirt": "lime",
+     "hair": "afro",
+     "expr": "calm",
+     "expr2": "grin",
+     "expr2_at": 5.6,
+     "glow": "#ffb36b",
+     "d": 0.3
+    }
+   ],
+   "fx": [
+    {
+     "k": "cards",
+     "x": 360,
+     "y": 790,
+     "cards": [
+      [
+       "clock",
+       "Hours",
+       "bot"
+      ],
+      [
+       "tag",
+       "Prices",
+       "bot"
+      ],
+      [
+       "package",
+       "Orders",
+       "bot"
+      ],
+      [
+       "frown",
+       "Refund",
+       "headset"
+      ]
+     ]
+    },
+    {
+     "k": "flash",
+     "d": 5.6,
+     "col": "#fff3d0"
+    }
+   ],
+   "lt": {
+    "tag": "THE TAKEAWAY",
+    "text": "Bot answers. Person resolves.",
+    "d": 5.8
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.16,
+     10,
+     -20
+    ],
+    "o": [
+     300,
+     700
+    ]
+   },
+   "sfx": [
+    {
+     "k": "pop",
+     "t": 0.5
+    },
+    {
+     "k": "pop",
+     "t": 0.75
+    },
+    {
+     "k": "pop",
+     "t": 1.0
+    },
+    {
+     "k": "pop",
+     "t": 1.25
+    },
+    {
+     "k": "ding",
+     "t": 5.6,
+     "f": 1319
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "hall",
+   "sky": "night",
+   "lines": [
+    "So when your customer gets stuck, how fast do they reach a person?"
+   ],
+   "headline": "How fast do they|reach [[a person?]]",
+   "cast": [
+    {
+     "x": 245,
+     "y": 470,
+     "s": 2.3,
+     "skin": "c",
+     "shirt": "teal",
+     "hair": "bun",
+     "expr": "calm",
+     "expr2": "smile",
+     "expr2_at": 2.4,
+     "sil": true,
+     "reveal": 2.2,
+     "glow": "#ffd78a",
+     "enter": "walk",
+     "walk": 2.4,
+     "d": 0.2,
+     "anim": "wave"
+    }
+   ],
+   "fx": [
+    {
+     "k": "flash",
+     "d": 2.2,
+     "col": "#fff3d0"
+    }
+   ],
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     30
+    ],
+    "to": [
+     1.5,
+     0,
+     0
+    ],
+    "o": [
+     360,
+     560
+    ]
+   },
+   "punch": 2.2,
+   "sfx": [
+    {
+     "k": "beat",
+     "t": 0.3,
+     "n": 3,
+     "gap": 0.6
+    },
+    {
+     "k": "ding",
+     "t": 2.3,
+     "f": 1047
+    }
+   ]
+  }
+ ],
+ "caption": "One AI was said to do the work of 700 people. Fifteen months later, the company was hiring humans again.\n\nIn February 2024, Klarna said its AI assistant handled 2.3 million customer chats in its first month, the work of about 700 customer service agents. By May 2025, its CEO said cost had been \"a too predominant evaluation factor\" and the result was \"lower quality\". Klarna started hiring people for customer service again, with a promise that \"there will always be a human if you want.\"\n\nThe lesson for small businesses in Windhoek: a WhatsApp bot is great for the easy questions (opening hours, prices, where's my order), but a stuck customer should reach a real person in one tap.\n\nWhen your customer gets stuck, how fast do they reach you? DM us the word HUMAN and we'll set up a bot that knows when to hand over.\n\n#moodbod #aiautomation #whatsappbusiness #smallbusinessnamibia #windhoek\n\nSources: Entrepreneur (9 May 2025); Gizmodo (11 May 2025, citing Bloomberg); Finextra; HubSpot blog on Klarna's AI assistant."
+}

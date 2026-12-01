@@ -131,7 +131,73 @@ def front_office(sc):
             f"<rect x='182' y='712' width='336' height='216' fill='#1c2a4a'/>"
             + "".join(f"<rect x='200' y='{730+i*34}' width='{[220,170,250,140,200][i]}' height='10' rx='5' fill='#7fb0ff' opacity='.55'/>" for i in range(5)))
 
-SETS = {"city": (set_city, None), "boardroom": (set_boardroom, front_boardroom), "hall": (set_hall, None), "office": (set_office, front_office)}
+
+# --- customer-support floor (rows of desks, ceiling light panels, wall dashboard). sc: staffed (bool), screen (text), screen_sub, lights_off
+def _bust(x, y, s, skin, shirt, expr, hair, d):
+    sk = C.SKIN[skin]; sh = C.SHIRT[shirt]; back, cap = C._hair(hair)
+    g = (f"{back}<path d='M14 110 Q14 62 50 60 Q86 62 86 110Z' fill='{sh}' stroke='{C.INK}' stroke-width='3'/>"
+         f"<rect x='45' y='44' width='10' height='14' fill='{sk}' stroke='{C.INK}' stroke-width='3'/>"
+         f"<circle cx='50' cy='30' r='18' fill='{sk}' stroke='{C.INK}' stroke-width='3'/>{cap}{C.face(expr)}"
+         f"<path d='M31 30 Q31 6 50 6 Q69 6 69 30' fill='none' stroke='#1c2033' stroke-width='4'/><rect x='27' y='24' width='8' height='14' rx='3' fill='#1c2033'/><rect x='65' y='24' width='8' height='14' rx='3' fill='#1c2033'/><path d='M31 36 Q34 46 44 44' fill='none' stroke='#1c2033' stroke-width='3'/>")
+    return (f"<g transform='translate({x},{y}) scale({s})'><g style='opacity:0;animation:fu .45s ease {d:.2f}s both'>"
+            f"<g style='animation:bob 1.9s ease-in-out {d+.4:.2f}s infinite'>{g}</g></g></g>")
+
+def set_callcenter(sc, dur):
+    staffed = sc.get("staffed", False); off = sc.get("lights_off", False)
+    g = f"<rect width='{W}' height='{H}' fill='{'#0a0f1c' if not staffed else '#1a1630'}'/>"
+    # ceiling panels in perspective
+    for row, (y, w, h) in enumerate(((60, 150, 26), (150, 120, 20), (220, 96, 15), (272, 76, 11))):
+        for k in (-1, 0, 1):
+            cx = 360 + k * (w + 60 - row * 12)
+            anim = f"animation:pulse2 {1.1+row*.3:.1f}s steps(2) infinite" if (off and k == 1) else ""
+            col = '#cfe6ff' if not staffed else '#ffe6b0'
+            g += f"<rect x='{cx-w/2:.0f}' y='{y}' width='{w}' height='{h}' rx='3' fill='{col}' opacity='{.25 if off else .85}' style='{anim}'/>"
+    # back wall + dashboard screen
+    g += "<rect x='0' y='300' width='720' height='420' fill='#111a2c'/>" if not staffed else "<rect x='0' y='300' width='720' height='420' fill='#241d3d'/>"
+    sx, sy, sw, sh = 150, sc.get('sy', 430), 420, 230
+    g += f"<rect x='{sx-10}' y='{sy-10}' width='{sw+20}' height='{sh+20}' rx='12' fill='#04070d' stroke='#2a3b55' stroke-width='3'/><rect x='{sx}' y='{sy}' width='{sw}' height='{sh}' fill='#0b1830'/>"
+    g += icon_at(sc.get("screen_icon", "bot"), sx + 24, sy + 26, 64, "#7fe0ff", 2) 
+    g += f"<text x='{sx+104}' y='{sy+82}' font-size='56' font-weight='800' fill='#e8f6ff' font-family='Inter,sans-serif'>{sc.get('screen','')}</text>"
+    g += f"<text x='{sx+26}' y='{sy+140}' font-size='24' font-weight='700' fill='#7fa7c9' font-family='Inter,sans-serif'>{sc.get('screen_sub','')}</text>"
+    g += f"<rect x='{sx+26}' y='{sy+170}' width='{sw-52}' height='18' rx='9' fill='#13243f'/><rect x='{sx+26}' y='{sy+170}' width='{sw-52}' height='18' rx='9' fill='{sc.get('bar_col','#7fe0ff')}' style='transform-box:fill-box;transform-origin:left;animation:grow 2.6s cubic-bezier(.3,.1,.2,1) .4s both'/>"
+    g += f"<circle cx='{sx+sw-28}' cy='{sy+28}' r='8' fill='#ff4a5a' style='animation:pulse2 1s ease-in-out infinite'/>"
+    # floor
+    g += f"<path d='M0 700 L720 700 L720 1280 L0 1280Z' fill='{'#0d1322' if not staffed else '#221a33'}'/>"
+    for i in range(-5, 6): g += f"<path d='M{360+i*40} 700 L{360+i*260} 1280' stroke='#ffffff' stroke-width='1.5' opacity='.05'/>"
+    # rows of desks, back to front
+    r = random.Random(12); skins = "abcde"; shirts = ["blue", "pink", "lime", "cream", "teal", "lav", "white", "camel"]; hairs = ["short", "bun", "long", "afro", "short"]
+    exprs = sc.get("expr", "smile")
+    for row, (y, s, xs) in enumerate(((735, .55, (110, 255, 400, 545)), (830, .78, (60, 260, 460, 660)), (990, 1.08, (90, 380, 670)))):
+        for j, x in enumerate(xs):
+            dw = 170 * s; mon = f"#{'7fe0ff' if not staffed else 'ffd27a'}"
+            if staffed:
+                g += _bust(x - 50 * s, y - 100 * s, s, r.choice(skins), r.choice(shirts), exprs, r.choice(hairs), .3 + row * .25 + j * .12)
+            else:  # empty office chair
+                g += f"<path d='M{x-30*s:.0f} {y-80*s:.0f} q{30*s:.0f} {-22*s:.0f} {60*s:.0f} 0 v{60*s:.0f} h{-60*s:.0f}z' fill='#1b2740' stroke='#2e3f5e' stroke-width='2'/>"
+            # desk top + monitor (seen from behind, glow spills up)
+            g += f"<ellipse cx='{x}' cy='{y-10*s:.0f}' rx='{dw*.55:.0f}' ry='{30*s:.0f}' fill='{mon}' opacity='.10'/>"
+            g += f"<rect x='{x-dw/2:.0f}' y='{y:.0f}' width='{dw:.0f}' height='{16*s:.0f}' rx='3' fill='#2b3550'/><rect x='{x-dw/2+6:.0f}' y='{y+16*s:.0f}' width='{dw-12:.0f}' height='{60*s:.0f}' fill='#161d30'/>"
+            g += f"<rect x='{x+dw*.12:.0f}' y='{y-58*s:.0f}' width='{62*s:.0f}' height='{46*s:.0f}' rx='3' fill='#0e1424' stroke='#3a4868' stroke-width='2'/><rect x='{x+dw*.12+28*s:.0f}' y='{y-12*s:.0f}' width='{6*s:.0f}' height='{12*s:.0f}' fill='#3a4868'/>"
+            if not staffed: g += icon_at("bot", x - 22 * s, y - 52 * s, 30 * s, "#7fe0ff", 2, f"animation:pulse2 {1.4+j*.2:.1f}s ease-in-out infinite")
+    return g
+
+# --- customer at night on the bed, lit by the phone
+def set_bedroom(sc, dur):
+    g = f"<rect width='{W}' height='{H}' fill='#0a0b1d'/>"
+    g += "<clipPath id='bwin'><rect x='390' y='190' width='260' height='340'/></clipPath><g clip-path='url(#bwin)'><rect x='390' y='190' width='260' height='340' fill='url(#sky)'/>" + stars(22, 8) + "<circle cx='560' cy='270' r='30' fill='#fff6df'/>" + skyline(14, 540, 40, 150, "#16143a", dens=.25, x0=380, x1=660, flick=2) + "</g>"
+    g += "<g stroke='#05060f' stroke-width='9' fill='none'><rect x='390' y='190' width='260' height='340'/><path d='M520 190 V530'/></g>"
+    g += "<path d='M380 180 Q420 380 372 560 L340 560 Q380 380 350 180Z' fill='#3a2a5c' opacity='.8'/>"
+    g += "<rect x='0' y='640' width='720' height='640' fill='#0f1026'/>"
+    # bed
+    g += "<rect x='-20' y='860' width='620' height='420' rx='30' fill='#2b2f5a'/><rect x='-20' y='840' width='620' height='60' rx='26' fill='#3d4378'/><rect x='30' y='790' width='200' height='80' rx='34' fill='#e9e6f5' opacity='.85'/>"
+    # bedside lamp off, clock
+    g += "<rect x='600' y='860' width='120' height='300' fill='#1a1838'/><rect x='605' y='820' width='90' height='40' rx='6' fill='#0a0a18'/>"
+    g += f"<text x='650' y='848' text-anchor='middle' font-size='22' font-weight='800' fill='#ff5c6b' font-family='Inter,sans-serif' style='animation:pulse2 1s steps(2) infinite'>{sc.get('clock','02:14')}</text>"
+    # phone glow on the person
+    g += f"<ellipse cx='{sc.get('glow_x',300)}' cy='{sc.get('glow_y',760)}' rx='220' ry='200' fill='#7fc6ff' opacity='.16' style='animation:pulse2 2.2s ease-in-out infinite'/>"
+    return g
+
+SETS = {"city": (set_city, None), "boardroom": (set_boardroom, front_boardroom), "hall": (set_hall, None), "office": (set_office, front_office), "callcenter": (set_callcenter, None), "bedroom": (set_bedroom, None)}
 
 # ---------------------------------------------------------------- fx
 def fx_speed(cx, cy, delay=0, col="#fff", n=44, r0=170, r1=700, seed=2):
@@ -163,14 +229,32 @@ def fx_alert(): return f"<rect width='{W}' height='{H}' fill='#ff2a3d' opacity='
 
 def fx_cards(cards, cx, cy):
     out = ""
-    pos = [(-185,-215,-7),(150,-250,6),(-205,-20,5),(185,-30,-6),(0,-340,-3)]
-    for i, (ic, label) in enumerate(cards):
+    pos = [(-185,-215,-7),(150,-250,6),(-205,-20,5),(185,-30,-6),(0,-340,-3),(0,90,2)]
+    for i, cd in enumerate(cards):
+        ic, label = cd[0], cd[1]; badge = cd[2] if len(cd) > 2 else "lock"; bcol = {"lock": "#e5322d", "bot": "#1c8a4c", "headset": "#7a3fd1"}.get(badge, "#1c2033")
         dx, dy, rot = pos[i % len(pos)]; x = cx + dx - 70; y = cy + dy
         out += (f"<g style='transform-origin:{x+70}px {y}px;transform-box:view-box;animation:fu .5s ease {.4+i*.25}s both'><g style='transform-origin:{x+70}px {y}px;transform-box:view-box;animation:wob {2.2+i*.3:.1f}s ease-in-out infinite'>"
                 f"<path d='M{x+70} {y} L{x+70} -60' stroke='#8d86b8' stroke-width='2' opacity='.6'/>"
                 f"<g transform='rotate({rot} {x+70} {y})'><rect x='{x}' y='{y}' width='140' height='84' rx='16' fill='#ffffff' opacity='.94' stroke='#1c2033' stroke-width='3'/>"
                 f"{icon_at(ic, x+14, y+16, 30, '#1c2033', 2.4)}<text x='{x+52}' y='{y+40}' font-size='22' font-weight='800' fill='#1c2033' font-family='Inter,sans-serif'>{label}</text>"
-                f"<rect x='{x+14}' y='{y+58}' width='84' height='8' rx='4' fill='#d7d9e8'/>{icon_at('lock', x+108, y+52, 22, '#e5322d', 2.6)}</g></g></g>")
+                f"<rect x='{x+14}' y='{y+58}' width='84' height='8' rx='4' fill='#d7d9e8'/>{icon_at(badge, x+108, y+50, 24, bcol, 2.6)}</g></g></g>")
+    return out
+
+
+def fx_bubbles(msgs, x0, y0, w=360):
+    out = ""; y = y0
+    for m in msgs:
+        me = m.get("from") == "me"; txt = m["text"]; lines = []; cur = ""
+        for wd in txt.split():
+            if len(cur) + len(wd) + 1 > int((w - 40) / 14): lines.append(cur); cur = wd
+            else: cur = (cur + " " + wd).strip()
+        lines.append(cur); h = 22 + 32 * len(lines)
+        bw = min(w, max(len(l) for l in lines) * 14 + 40); x = x0 + (w - bw if me else 0)
+        fill = "#1FA855" if me else ("#fff" if not m.get("bad") else "#ffe1e1"); col = "#fff" if me else "#111"
+        t = "".join(f"<tspan x='{x+20}' dy='{0 if i==0 else 32}'>{l}</tspan>" for i, l in enumerate(lines))
+        out += (f"<g style='opacity:0;animation:fu .35s ease {m.get('d',0)}s both'><rect x='{x}' y='{y}' width='{bw}' height='{h}' rx='20' fill='{fill}' stroke='{'#e5322d' if m.get('bad') else '#111'}' stroke-width='3'/>"
+                f"<text x='{x+20}' y='{y+38}' font-size='25' font-weight='700' fill='{col}' font-family='Inter,sans-serif'>{t}</text></g>")
+        y += h + 14
     return out
 
 # ---------------------------------------------------------------- cast
@@ -229,6 +313,7 @@ def render(sc, dur):
         elif k == "text":  # comic SFX word in-world
             fx += (f"<text x='{e['x']}' y='{e['y']}' text-anchor='middle' font-family='Impact,Anton,sans-serif' font-size='{e.get('size',120)}' fill='{e.get('col','#fff')}' stroke='#111' stroke-width='9' paint-order='stroke' stroke-linejoin='round' "
                    f"style='transform-box:fill-box;transform-origin:center;transform:rotate({e.get('rot',-8)}deg);animation:pop .35s ease {d}s both'>{e['text']}</text>")
+        elif k == "bubbles": fx += fx_bubbles(e["msgs"], e.get("x", 300), e.get("y", 420), e.get("w", 380))
         elif k == "flash": fx += f"<rect width='{W}' height='{H}' fill='{e.get('col','#fff')}' opacity='0' style='animation:flash .6s ease-out {d}s both'/>"
     punch = sc.get("punch")
     world = f"{bg}{cast}{front}{fx}"

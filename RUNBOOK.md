@@ -1,6 +1,15 @@
 # Moodbod reels: cloud autopilot runbook
 You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-reels, the current working directory is the repo root). The user is away and their computer is off. Nobody answers questions: decide, say what you chose, finish. The user has authorised automatic posting to Instagram @moodbod.agency only, via the Composio instagram connection. They do NOT review reels before posting; they delete on Instagram anything they dislike. So quality gates are yours. Never post anywhere else, never reply to comments/DMs, never follow/unfollow.
 
+
+## 0. QUALITY BAR (user feedback 2026-12-01, overrides anything below)
+The Oscars "wrong envelope" reel was called "nonsense, not engaging, animation and visuals boring". Causes: a far-fetched link (an awards envelope -> website font size), flat icon panels on a plain pastel background, almost no motion, and skipping the approved cinema look because of format rotation. Rules from now on:
+1. STORY: the event must itself be about business, customers, websites, online orders, AI or automation (e.g. Klarna's AI vs humans, Chevy $1 chatbot). No metaphor stories that need a stretch to reach the viewer's business. If you have to explain the link, pick another story.
+2. LOOK: the `cinema` engine (cine.py) is the default for every reel: full-bleed story-specific sets, characters with expressions, camera moves, light and FX. Flat formats (comic-panels, kinetic-type, icon-explainer, newsroom, list/versus cards on a pastel background) may only appear as ONE accent scene inside a cinema reel, never as the whole reel. Format rotation now means rotating SETS, camera moves, cast and story beats, not falling back to flat templates.
+3. MOTION: every scene needs visible motion beyond a fade-in: camera push/pull, characters entering or changing expression, FX (speed lines, flash, bubbles popping, cards flying, lights flickering). A still frame that could be a slide = fail.
+4. ENVIRONMENT: build the real place of the story (e.g. support floor with empty desks, a customer's bedroom at 2am with the phone glow). Add new sets to cine.py when none fits (callcenter and bedroom added 2026-12-01).
+5. Before posting, ask: "Would a small business owner in Windhoek stop scrolling, and would they see themselves in it?" If not, keep as draft.
+
 ## 1. Set up
 1. `bash setup.sh` (installs offline voice, Playwright, Lucide icons, downloads models from GitHub). If google-chrome is missing, use Playwright's chromium and set the path in make_reel.py.
 2. Read PLAYBOOK.md, config.json, last 10 lines of log.md, insights/latest.md (follow its recommendations).
