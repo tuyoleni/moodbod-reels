@@ -1,0 +1,142 @@
+{
+ "slug": "2026-12-01-oscars-wrong-envelope",
+ "format": "comic-panels",
+ "bg": "lavender",
+ "voice": "af_heart",
+ "cine": true,
+ "scenes": [
+  {
+   "type": "comic",
+   "lines": [
+    "Can you spot why the wrong film was named Best Picture?",
+    "Live TV, February 2017."
+   ],
+   "headline": "The [[wrong film]] was|named Best Picture.",
+   "top": 26,
+   "ph": 250,
+   "panels": [
+    {
+     "icon": "mail-open",
+     "cap": "Feb 26, 2017 · Live",
+     "sfx": "GASP!",
+     "bg": "#ffcf5c",
+     "rot": -1,
+     "isize": 120
+    },
+    {
+     "icon": "mic",
+     "cap": "And the winner is...",
+     "sfx": "WHAT?!",
+     "bg": "#ff9b93",
+     "rot": 1,
+     "shake": true,
+     "isize": 120
+    }
+   ]
+  },
+  {
+   "type": "comic",
+   "lines": [
+    "The presenters got the spare envelope from another category.",
+    "The real winner came out mid-speech."
+   ],
+   "top": 40,
+   "ph": 330,
+   "panels": [
+    {
+     "icon": "mails",
+     "cap": "Spare 'Best Actress' envelope",
+     "sfx": "OOPS",
+     "bg": "#b9e3ff",
+     "rot": 1,
+     "isize": 140
+    },
+    {
+     "icon": "megaphone",
+     "cap": "Stopped mid-speech",
+     "sfx": "HOLD!",
+     "bg": "#ff9b93",
+     "rot": -1,
+     "shake": true,
+     "isize": 140
+    }
+   ]
+  },
+  {
+   "type": "awardcard",
+   "lines": [
+    "Look at the card. The category: tiny, thin italics. The logo: huge."
+   ],
+   "headline": "Can you find the [[category?]]",
+   "winner": "“The Film”",
+   "category": "Best Actress",
+   "cap": "Backstage",
+   "mag_at": 2.6,
+   "h": 560
+  },
+  {
+   "type": "stat",
+   "lines": [
+    "Next year, the category was on the envelope three times. In giant capitals."
+   ],
+   "headline": "The fix: [[bigger words.]]",
+   "to": 3,
+   "suf": "x",
+   "sub": "Category name on the 2018 envelope",
+   "up": true
+  },
+  {
+   "type": "versus",
+   "lines": [
+    "Your website can do the same. Huge logo, but the price and the order button in fine print."
+   ],
+   "headline": "Your site: [[big where it matters?]]",
+   "left": {
+    "title": "Make it big",
+    "icon": "zoom-in",
+    "items": [
+     "What you sell",
+     "The price",
+     "Order on WhatsApp"
+    ]
+   },
+   "right": {
+    "title": "Fine print",
+    "icon": "search",
+    "items": [
+     "Price in tiny grey",
+     "Phone in the footer",
+     "Logo bigger than all"
+    ]
+   }
+  },
+  {
+   "type": "list",
+   "lines": [
+    "Give your phone to a stranger. In three seconds, can they say what you sell, what it costs, and how to order?"
+   ],
+   "headline": "The [[3-second]] test",
+   "items": [
+    "What do you sell?",
+    "What does it cost?",
+    "How do I order?"
+   ]
+  },
+  {
+   "type": "kinetic",
+   "lines": [
+    "So, would they read the right card?"
+   ],
+   "headline": "x",
+   "big": [
+    "Would they",
+    "read the",
+    "[[right card?]]"
+   ],
+   "size": 92,
+   "top": 90,
+   "gap": 0.5
+  }
+ ],
+ "caption": "The wrong film was announced as Best Picture on live TV, and a tiny line of text helped it happen.\n\nAt the Oscars on 26 February 2017, the presenters were handed the spare Best Actress envelope instead of Best Picture. The new card design put the category in small, thin italics, while the logo was the biggest thing on it. The real winner was only revealed in the middle of the acceptance speeches. The next year, the category name was printed in giant capitals on the front of the envelope and on the flap.\n\nYour website has the same job as that card. If the logo is huge but the price, your WhatsApp number or the order button is fine print, customers in Windhoek read the wrong thing and leave.\n\nHand your site to a stranger: can they tell what you sell, what it costs and how to order in three seconds? DM us the word CARD and we'll run the test on your website.\n\n#moodbod #websitedesign #uxdesign #smallbusinessnamibia #windhoek\n\nSources: ABC7 (26 Feb 2017 look-back); TheWrap; Fast Company (27 Feb 2017); Moviefone (5 Mar 2018)."
+}

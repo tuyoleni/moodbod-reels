@@ -164,7 +164,7 @@ def scene_html(sc,dur):
             cap=f"<div style='position:absolute;left:0;top:0;background:#ffe27a;border:2px solid #111;border-width:0 2px 2px 0;padding:6px 12px;font-size:17px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;max-width:78%'>{p['cap']}</div>" if p.get("cap") else ""
             spd=f"<div style='position:absolute;inset:0;{dots}'></div>"
             return f"<div style='position:relative;height:{ph}px;border:4px solid #111;background:{bg};overflow:hidden;{'transform:rotate('+str(p.get('rot',0))+'deg);'}{A('pop',.45,d)}'>{rays}{spd}<div style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;{A('pop',.5,d+.15)};{'animation:pop .5s ease '+str(d+.15)+'s both, jolt .5s linear '+str(d+.7)+'s both' if p.get('shake') else ''}'>{icon(p['icon'],p.get('isize',130),'#111',2.2)}</div>{cap}{sfx}</div>"
-        body=f"<div style='display:flex;flex-direction:column;gap:12px;margin-top:{sc.get('top',10)}px'>{''.join(panel(i,p) for i,p in enumerate(P))}</div>"
+        body=(head(sc["headline"]) if sc.get("headline") else "")+f"<div style='display:flex;flex-direction:column;gap:12px;margin-top:{sc.get('top',10)}px'>{''.join(panel(i,p) for i,p in enumerate(P))}</div>"
     elif t=="promo":
         pre,body=PR.render(sc,dur,sc.get("_tl",[(0,dur)]*len(sc["lines"])))
     elif t=="cinema":
@@ -173,6 +173,16 @@ def scene_html(sc,dur):
         lt=sc.get("lt")
         ltx=f"<div class=lt style='{A('fu',.5,lt.get('d',.8))}'><div style='display:flex;align-items:stretch;background:rgba(10,10,20,.72);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18)'><div style='width:8px;background:{TONE}'></div><div style='padding:12px 16px;color:#fff'><div style='font-size:17px;font-weight:800;letter-spacing:1.4px;opacity:.75'>{lt['tag']}</div><div style='font-size:28px;font-weight:700;line-height:1.1;margin-top:3px'>{lt['text']}</div></div></div></div>" if lt else ""
         body=hd+ltx
+    elif t=="awardcard":
+        # backstage of an awards show: velvet curtain, spotlight, red envelope with gold lettering, winner card with a tiny category line, magnifier reveals it (generic, no real logos)
+        mz=sc.get("mag_at",2.2)
+        curtain="background:repeating-linear-gradient(90deg,#4a0b12 0 22px,#6d1420 22px 34px,#8a1c2a 34px 40px,#5a0e17 40px 56px)"
+        spot=f"<div style='position:absolute;left:50%;top:-40px;width:520px;height:620px;margin-left:-260px;background:radial-gradient(ellipse at 50% 0%,rgba(255,244,205,.55),rgba(255,244,205,.12) 55%,transparent 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);{A('fu',1.2,.1)}'></div>"
+        env=f"<div style='position:absolute;left:18px;top:250px;width:250px;height:165px;background:#7d0f1c;border:2px solid #2a0408;border-radius:6px;transform:rotate(-9deg);box-shadow:0 18px 30px rgba(0,0,0,.5);{A('fu',.6,.2)}'><div style='position:absolute;left:0;right:0;top:0;height:82px;background:linear-gradient(160deg,#8f1422,#6a0c17);clip-path:polygon(0 0,100% 0,50% 100%)'></div><div style='position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#c9a54a;opacity:.8'>{sc.get('envtext','the winner is')}</div></div>"
+        cardh=f"<div style='position:absolute;left:178px;top:70px;width:270px;height:370px;background:#fbf7ee;border:2px solid #c9a54a;border-radius:8px;box-shadow:0 24px 40px rgba(0,0,0,.45);transform:rotate(4deg);text-align:center;color:#111;{A('fu',.7,.6)}'><div style='margin-top:26px;display:flex;justify-content:center'>{icon('star',170,'#c9a54a',1.3)}</div><div style='font-family:Georgia,serif;font-size:20px;letter-spacing:6px;margin-top:8px;color:#8a6d22'>THE AWARDS</div><div style='font-family:Georgia,serif;font-size:24px;font-weight:400;margin-top:22px;line-height:1.2'>{sc.get('winner','“The Film”')}</div><div id=tiny style='position:absolute;left:0;right:0;bottom:20px;font-family:Georgia,serif;font-style:italic;font-weight:300;font-size:11px;color:#9b8a5a'>{sc.get('category','Best Actress')}</div></div>"
+        mag=f"<div style='position:absolute;left:228px;top:336px;width:180px;height:180px;border-radius:50%;border:7px solid #111;background:#fbf7ee;box-shadow:0 14px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;{A('pop',.5,mz)}'><div style='font-family:Georgia,serif;font-style:italic;font-size:36px;line-height:1;color:{RED};text-align:center;font-weight:700'>{sc.get('category','Best Actress')}</div></div><div style='position:absolute;left:385px;top:488px;width:22px;height:90px;background:#111;border-radius:10px;transform:rotate(-40deg);transform-origin:top;{A('pop',.5,mz)}'></div>"
+        lab=f"<div style='position:absolute;left:14px;top:20px;background:#ffe27a;border:2px solid #111;padding:6px 12px;font-size:17px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;{A('pop',.4,.4)}'>{sc.get('cap','Backstage')}</div>" if sc.get("cap",True) else ""
+        body=head(sc["headline"])+f"<div style='position:relative;margin-top:24px;width:487px;height:{sc.get('h',640)}px;border:3px solid #111;border-radius:18px;overflow:hidden;{curtain};{A('fu',.5,.05)}'><div style='position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(0,0,0,.55) 100%)'></div>{spot}<div style='position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#2a1a10,#160d08)'></div>{env}{cardh}{mag}{lab}</div>"
     elif t=="question":
         body=head(sc["headline"])+f"<div class=card style='margin-top:60px;padding:36px;display:flex;gap:22px;align-items:center;{A('pop',.6,.6)}'><div style='width:70px;height:70px;border-radius:50%;background:{LIME};display:flex;align-items:center;justify-content:center;font-size:42px;flex:none'>?</div><div style='font-size:40px;font-weight:600;line-height:1.2'>{sc['q']}</div></div>"
     extra=""
@@ -212,6 +222,8 @@ def mix(v,sr,scenes,total):
             for k in range(10): place(fx,sr,t0+.5+k*.085,tone(500+k*60,.1,sr,.1,30))
             place(fx,sr,t0+1.5,thud(sr,60,.7,.7))
             if bad: place(fx,sr,t0+1.5,buzz(sr,110,.5,.25))
+        if ty=="awardcard":
+            place(fx,sr,t0+.7,pop(sr,520,.22)); place(fx,sr,t0+sc.get("mag_at",2.2),ding(sr,1047,.2))
         if ty=="pills":
             for i in range(len(sc["items"])): place(fx,sr,t0+sc.get("dim",2.2)+i*.15,buzz(sr,160-i*12,.28,.2))
         if ty=="chats":
