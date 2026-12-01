@@ -1,0 +1,11 @@
+{"slug":"2026-12-01-nuggs-for-carter-toon","format":"midcentury-toon","bg":"peach","voice":"af_heart","gap":0.22,
+"voices":{"narrator":{"voice":"af_heart"},"teen":{"voice":"am_puck","speed":1.05},"brand":{"voice":"af_bella","speed":0.95}},
+"scenes":[
+ {"lines":["A teenager asked a burger chain for free nuggets.","It became the most retweeted tweet ever."]},
+ {"lead":0.2,"lines":["April twenty seventeen. He asked Wendy's how many retweets for a year of nuggets.",{"who":"brand","t":"Eighteen million.","show":"18 million.","gap":0.3},{"who":"teen","t":"Consider it done.","gap":0.3}]},
+ {"lines":["By May ninth: three point four million retweets. More than Ellen's Oscar selfie. A new record."]},
+ {"lines":["He never hit eighteen million. Wendy's gave him the nuggets anyway, plus a hundred thousand dollars to an adoption charity."]},
+ {"lines":["One reply did all that.","How long do your customers wait for yours?"]},
+ {"lines":["DM us the word reply."]}
+],
+"caption":"A teenager asked Wendy's how many retweets it would take for a year of free chicken nuggets. Wendy's answered: \"18 million.\" He replied: \"Consider it done.\"\n\nBy 9 May 2017 his tweet had about 3.4 million retweets and passed Ellen DeGeneres' 2014 Oscars selfie as the most retweeted tweet of all time (Guinness World Records). He never reached 18 million, but Wendy's gave him a year of nuggets anyway, plus a $100,000 donation in his name to the Dave Thomas Foundation for Adoption.\n\nOne quick, funny reply turned a customer's question into the biggest ad of the year. How long do your customers in Windhoek wait for a reply on WhatsApp, Instagram or Facebook?\n\nDM us the word REPLY and we'll show you how to answer every message fast, even after hours.\n\n#moodbod #smallbusinessnamibia #windhoek #socialmediamarketing #customerservice\n\nSources: NPR (9 May 2017); Twitter blog, \"#NuggsForCarter is now the most retweeted Tweet of all time\" (May 2017); Guinness World Records (May 2017). Voices are a reenactment with AI voices."}

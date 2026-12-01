@@ -1,0 +1,101 @@
+{
+ "total": 33.81,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 5.539,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A teenager asked a burger chain for free nuggets.",
+     "start": 0.0,
+     "dur": 2.795
+    },
+    {
+     "who": "narrator",
+     "text": "It became the most retweeted tweet ever.",
+     "start": 3.015,
+     "dur": 2.155
+    }
+   ]
+  },
+  {
+   "start": 5.389,
+   "dur": 7.762,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "April twenty seventeen. He asked Wendy's how many retweets for a year of nuggets.",
+     "start": 5.589,
+     "dur": 4.608
+    },
+    {
+     "who": "brand",
+     "text": "18 million.",
+     "start": 10.417,
+     "dur": 0.981
+    },
+    {
+     "who": "teen",
+     "text": "Consider it done.",
+     "start": 11.699,
+     "dur": 1.003
+    }
+   ]
+  },
+  {
+   "start": 13.001,
+   "dur": 6.357,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "By May ninth: three point four million retweets. More than Ellen's Oscar selfie. A new record.",
+     "start": 13.121,
+     "dur": 5.867
+    }
+   ]
+  },
+  {
+   "start": 19.208,
+   "dur": 7.73,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "He never hit eighteen million. Wendy's gave him the nuggets anyway, plus a hundred thousand dollars to an adoption charity.",
+     "start": 19.208,
+     "dur": 7.36
+    }
+   ]
+  },
+  {
+   "start": 26.788,
+   "dur": 4.259,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "One reply did all that.",
+     "start": 26.788,
+     "dur": 1.429
+    },
+    {
+     "who": "narrator",
+     "text": "How long do your customers wait for yours?",
+     "start": 28.437,
+     "dur": 2.24
+    }
+   ]
+  },
+  {
+   "start": 30.897,
+   "dur": 2.913,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "DM us the word reply.",
+     "start": 30.897,
+     "dur": 1.643
+    }
+   ]
+  }
+ ]
+}

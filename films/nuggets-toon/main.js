@@ -1,0 +1,12 @@
+import { textures } from './engine/toon.js';
+const Q = new URLSearchParams(location.search);
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+await Promise.all(['700 80px Oleo', '80px Slab', '500 40px Jost', '600 40px Jost', '700 40px Jost'].map(f => document.fonts.load(f)));
+textures();
+const lines = await (await fetch('lines.json')).json();
+const talk = await (await fetch('talk.json')).json();
+const film = await import('./film.js');
+film.setup(lines, talk);
+window.DUR = film.DUR();
+window.render = async t => { g.setTransform(1, 0, 0, 1, 0, 0); film.renderFilm(g, t, Q); };
+window.READY = true;
