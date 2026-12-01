@@ -115,3 +115,13 @@ Reference: specs/2026-12-01-decoy-option-toon.json (films/decoy-toon).
 - CTA: share to a specific person ("Send this to the friend who…"), then @moodbod.agency follow tag. The DM keyword stays in the caption only.
 - Captions: no hashtags, and no speaker-name labels on the on-screen subtitles.
 - Still give each reel its own objects and world; reuse the engine, not the shots.
+
+## 2l. STORYTELLING LIKE ODDFELLOWS (user, 2026-12-01: "I like this channel, the content style and the storytelling")
+Reference: instagram.com/oddfellowstv (refs: assets/refs/oddfellows_covers.jpg). Only covers and captions could be read; the videos themselves can't be fetched from here.
+- What they do: each reel is a small FILM with a cast and a world that has its own logic. In "Town", little assistant characters live and work inside a town whose buildings are apps (a calendar-house that says DECEMBER, a mail-house). Figma is an abstract "nature system" film. Airbnb.org is a warm memory-like manifesto. The craft carries the engagement (38K likes / 505 comments; 6K / 110; 2K / 99). There are no hard-sell CTAs.
+- Caption shape: (1) a wordplay hook line ("It takes a village. Or in this case, a Town."); (2) the brief or the problem in 1-2 lines; (3) the idea / how we made it feel; (4) a warm thank-you or why it matters. No hashtags.
+- Apply to Moodbod:
+  - Story beats: a character with a want → a world that reacts → a small turn → a warm payoff. Narration is sparse; let the picture tell it.
+  - Recurring cast: give Moodbod a cast of tiny helpers who live inside a Windhoek small business's tools (booking-calendar house, WhatsApp post office, receipt-printer bakery). They solve relatable owner problems (missed bookings, lost orders, late invoices). The same cast returns in each episode, but each episode gets a NEW place in the town (rule 2b still holds).
+  - Look: hand-drawn ink + watercolour storybook (styles: isometric-picture-book, watercolor, urban-sketch, ink-wash). Characters move. Plain paper backgrounds stay inside the safe area.
+  - Alternate this story series with the analytics-led study stories (2h/2j), one each, so we can compare reach and follows.
