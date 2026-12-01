@@ -1,0 +1,101 @@
+{
+ "total": 40.339,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 6.666,
+   "lines": [
+    {
+     "who": "barista",
+     "text": "Small, medium or large?",
+     "start": 0.0,
+     "dur": 1.877
+    },
+    {
+     "who": "customer",
+     "text": "Large, I guess.",
+     "start": 2.127,
+     "dur": 1.28
+    },
+    {
+     "who": "narrator",
+     "text": "You didn't choose that. A useless option did.",
+     "start": 3.777,
+     "dur": 2.539
+    }
+   ]
+  },
+  {
+   "start": 6.516,
+   "dur": 10.099,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A magazine offered three plans. Web only, fifty nine dollars. Print only, a hundred and twenty five. Print and web, also a hundred and twenty five.",
+     "start": 6.516,
+     "dur": 9.749
+    }
+   ]
+  },
+  {
+   "start": 16.465,
+   "dur": 5.683,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A hundred students chose. Eighty four percent took print and web. Nobody took print only.",
+     "start": 16.465,
+     "dur": 5.333
+    }
+   ]
+  },
+  {
+   "start": 21.999,
+   "dur": 5.257,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Then the option nobody wanted was removed. Now sixty eight percent took the cheap one.",
+     "start": 21.999,
+     "dur": 4.907
+    }
+   ]
+  },
+  {
+   "start": 27.105,
+   "dur": 6.025,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "We don't know what anything is worth. We compare. The useless option made the big one look like a steal.",
+     "start": 27.105,
+     "dur": 5.675
+    }
+   ]
+  },
+  {
+   "start": 32.98,
+   "dur": 3.337,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Menus and pricing pages use it every day.",
+     "start": 32.98,
+     "dur": 2.987
+    }
+   ]
+  },
+  {
+   "start": 36.167,
+   "dur": 4.173,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who always picks the middle one.",
+     "start": 36.167,
+     "dur": 2.923
+    }
+   ]
+  }
+ ]
+}

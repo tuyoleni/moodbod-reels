@@ -48,7 +48,7 @@ The visuals must come from the story: icons (Lucide), a real-looking phone threa
 - Safe column: x 88-575 and y 167-1000 at the 720x1280 design scale (Instagram crops ~9% off each side on tall phones and the right-side buttons sit at x>590, so keep a generous LEFT margin and never let text or art touch the edges; make_reel.py QA enforces it); nothing in top 250px / bottom 420px of the final frame. Speech bubbles must not overlap props or signs.
 - Voice af_heart or af_bella, never sped up. No whoosh SFX; other SFX/VFX fine. Real photos only in UI scenes (photos/), never real public figures.
 - `python3 make_reel.py specs/<file>.json --stills` until `QA: OK`, then LOOK at a contact sheet of all stills and fix anything flat, cramped, overlapping or empty. Render in background with nohup (~4 min) and poll. ffprobe: 1080x1920, audio present, 30-45s; view frames at several timestamps incl. the first second.
-- Caption: line 1 adds a hook; body; final line question + "DM us the word X"; max 5 lowercase hashtags; Sources line.
+- Caption: line 1 adds a hook; body; final line question + "DM us the word X"; NO hashtags (user, 2026-12-01: remove the tags from captions); no speaker-name labels on subtitles; Sources line.
 
 ## 4. Publish (all gates must pass, else keep as draft in drafts/ and log the failed gate)
 1. QA OK + visual check + ffprobe OK. 2. Facts confirmed by two searches; caption has Sources. 3. Design rules above satisfied. 4. Fewer than 4 posts in log.md for today (Windhoek date) and INSTAGRAM_GET_IG_USER_CONTENT_PUBLISHING_LIMIT has quota.
@@ -109,3 +109,9 @@ Copy the script shape of the top reels (cafeteria, jam, crosswalk):
 4. ONE line that bridges to apps/websites/business. Never more.
 5. CTA on screen and spoken = an easy one-word answer about the viewer ("Do you always pick the middle one? Comment YES or NO") + "Follow @moodbod.agency for more". The DM keyword (lead) lives in the caption only.
 Reference: specs/2026-12-01-decoy-option-toon.json (films/decoy-toon).
+
+## 2k. Composition learned from HyperSkalers (user reference, 2026-12-01)
+- Look: black void, white wireframe objects (fine grid on faces), faint grid floor fading into fog, slow low-angle camera, one hero object per shot. Labels are small black boxes with a thin white border and white serif text (Instrument Serif); an inverted white box marks the key idea. Template: films/decoy-3d (three.js + 2D overlay).
+- CTA: share to a specific person ("Send this to the friend who…"), then @moodbod.agency follow tag. The DM keyword stays in the caption only.
+- Captions: no hashtags, and no speaker-name labels on the on-screen subtitles.
+- Still give each reel its own objects and world; reuse the engine, not the shots.
