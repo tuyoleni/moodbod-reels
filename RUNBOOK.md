@@ -86,3 +86,14 @@ This overrides the cinema/comic/flat-character guidance in 2b-2d for all new ree
 7. Higgsfield image generation needs a paid plan (free plan has 3 credits and refuses); don't rely on it.
 8. Sound: almost no effects (user, 2026-12-01: "overuse of background effects makes the content cheap"). No pop on scene cuts (scene_pop defaults off), no crowd noise, no dings/whooshes/beats. At most one diegetic sound per reel where the story needs it (e.g. a phone ring when a call starts). Voices carry the reel; music stays a quiet bed.
 9. Visuals: reference photos are for studying what the real place looks like; build your own visuals from them (user: "I said use those images to create your own visuals"), not a slideshow of stock photos.
+
+## 2h. PICK TOPICS FROM ANALYTICS (user, 1 Dec 2026)
+Before choosing a topic, pull INSTAGRAM_GET_IG_USER_MEDIA (ig_user_id me, fields incl. insights.metric(views,reach,saved,shares,ig_reels_avg_watch_time)) and rank by views/likes/saves.
+Snapshot 1 Dec 2026 (391 followers, 52 posts):
+- Winners (1.5-1.9K views, 27-44 likes, most saves): counterintuitive design/behaviour stories with a hidden-design twist
+  (cafeteria food tastes better without changing the recipe; more jam sold less; the crosswalk button that does nothing). ~18-19s avg watch.
+- Middle (200-400): "you already understand X" analogies (restaurant = software, house = cyber security), GTA loading screen.
+- Flat (120-160 views, 0 likes): the outage / company-fail / AI-fail series (WhatsApp outage, CrowdStrike, Southwest, Fyre, Klarna, drive-thru AI...). Stop leaning on these.
+- Carousels/feed posts: 15-80 views. Zero comments on everything -> end on a question people can answer in one word.
+Rule: pick "surprising design that changed behaviour / money" stories that tie to websites, apps and automation, and that a viewer would save or send to a friend.
+Every reel gets its own world and layout built for the story (no shared template: no reused caption cards, badges, sunburst or end card).
