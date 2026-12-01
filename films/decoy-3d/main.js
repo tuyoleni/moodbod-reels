@@ -6,7 +6,9 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { clamp, lerp, seg, ss, eio, eo, back, mulberry } from '/core/lib.js';
 
-const W = 1080, H = 1920, BG = 0x050505;
+const W = 1080, H = 1920, BG = 0x141414, INKC = 0xF4F1EA, LIMEC = 0xD6F25A;
+const CSS = { bg: '#141414', ink: '#F4F1EA', lime: '#D6F25A' };
+const _ci = new THREE.Color(INKC), _cl = new THREE.Color(LIMEC);
 const SAFE = { x0: 132, x1: 862, y0: 250, y1: 1500 };
 await Promise.all(['60px Serif', '500 40px Jost', '600 40px Jost'].map(f => document.fonts.load(f)));
 const LN = await (await fetch('lines.json')).json();
@@ -28,9 +30,9 @@ const scene = new THREE.Scene(); scene.fog = new THREE.Fog(BG, 6, 16);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
 const ov = document.getElementById('ov'), g = ov.getContext('2d');
 
-const grid = new THREE.GridHelper(80, 160, 0x3c3c3c, 0x262626); scene.add(grid);
+const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); scene.add(grid);
 
-const mat = (w = 2.6, o = 1) => { const m = new LineMaterial({ color: 0xffffff, linewidth: w, transparent: true, opacity: o, fog: true }); m.resolution.set(W, H); return m; };
+const mat = (w = 2.6, o = 1) => { const m = new LineMaterial({ color: INKC, linewidth: w, transparent: true, opacity: o, fog: true }); m.resolution.set(W, H); return m; };
 const fillMat = () => new THREE.MeshBasicMaterial({ color: BG, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 function edges(geo, w = 2.6, th = 20) { const lg = new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(geo, th)); return new LineSegments2(lg, mat(w)); }
 function segs(arr, w = 1.3, o = .55) { const lg = new LineSegmentsGeometry(); lg.setPositions(arr); return new LineSegments2(lg, mat(w, o)); }
@@ -39,7 +41,7 @@ function obj(geo, w = 2.6, th = 20) {
   G.add(m, l); G.userData.lines = [l]; G.userData.w = [w]; return G;
 }
 // set brightness/width multipliers on every line in a group
-function look(G, o = 1, wk = 1) { G.traverse(c => { if (c.isLineSegments2) { c.material.opacity = o * (c.userData.base ?? 1); c.material.linewidth = (c.userData.lw ?? (c.userData.lw = c.material.linewidth)) * wk; } }); }
+function look(G, o = 1, wk = 1, acc = 0) { G.traverse(c => { if (c.isLineSegments2) { c.material.color.copy(_ci).lerp(_cl, acc); c.material.opacity = o * (c.userData.base ?? 1); c.material.linewidth = (c.userData.lw ?? (c.userData.lw = c.material.linewidth)) * wk; } }); }
 
 // box with a fine grid on its faces (the "grid tower" look)
 function gridBox(w, h, d, step = .1) {
@@ -158,12 +160,12 @@ function tag(x, y, lines, o = {}) {
   g.save(); g.globalAlpha = a;
   if (o.anchor) { // leader line + dot
     const [ax, ay] = o.anchor;
-    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 2; g.beginPath(); g.moveTo(bx + w / 2, by + h); g.lineTo(ax, ay); g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(ax, ay, 5, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = o.inv ? CSS.lime : 'rgba(244,241,234,.75)'; g.lineWidth = 2; g.beginPath(); g.moveTo(bx + w / 2, by + h); g.lineTo(ax, ay); g.stroke();
+    g.fillStyle = o.inv ? CSS.lime : CSS.ink; g.beginPath(); g.arc(ax, ay, 5, 0, Math.PI * 2); g.fill();
   }
-  g.fillStyle = o.inv ? '#fff' : '#000'; g.fillRect(bx, by, w, h);
-  g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(bx + 1, by + 1, w - 2, h - 2);
-  g.fillStyle = o.inv ? '#000' : '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = o.inv ? CSS.lime : CSS.bg; g.fillRect(bx, by, w, h);
+  g.strokeStyle = o.inv ? CSS.lime : CSS.ink; g.lineWidth = 2; g.strokeRect(bx + 1, by + 1, w - 2, h - 2);
+  g.fillStyle = o.inv ? '#111' : CSS.ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   let yy = by + px * .19;
   if (sub) { g.font = `600 ${px * .5}px Jost`; g.letterSpacing = '3px'; g.globalAlpha = a * .75; g.fillText(sub, bx + w / 2 + 1.5, yy + px * .55); g.letterSpacing = '0px'; g.globalAlpha = a; yy += px * .7; }
   g.font = font; lines.forEach((s, i) => g.fillText(s, bx + w / 2, yy + (i + 1) * lh - px * .2));
@@ -186,18 +188,27 @@ for (const l of LINES) {
   for (const p of parts) { const k = l.text.indexOf(p, c); CHUNKS.push({ who: l.who, sc: l.sc, text: FIX(p), t0: l.start + l.dur * k / N, t1: l.start + l.dur * (k + p.length) / N }); c = k + p.length; }
 }
 const WHO = { barista: 'BARISTA', customer: 'CUSTOMER' };
+const KEY = w => /[$%0-9]/.test(w);
 function subtitles(t) {
   let cur = null; for (const c of CHUNKS) if (t >= c.t0 - .04 && t < c.t1 + .3 && c.sc < 6) cur = c;
   if (!cur) return;
   const u = eo(seg(t, cur.t0 - .04, cur.t0 + .14));
-  const font = '500 46px Jost', ls = wrap(cur.text, font, 700), lh = 58;
+  const font = '500 46px Jost', ls = wrap(cur.text, font, 700), lh = 62;
   const cx = (SAFE.x0 + SAFE.x1) / 2, y1 = 1478, y0 = y1 - ls.length * lh;
-  g.save(); g.globalAlpha = u; g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = font;
-  ls.forEach((s, i) => g.fillText(s, cx, y0 + (i + 1) * lh - 12 + (1 - u) * 10));
+  g.save(); g.globalAlpha = u; g.font = font; g.textAlign = 'left';
+  ls.forEach((ln, i) => {
+    const sp = textW(' ', font), y = y0 + (i + 1) * lh - 14 + (1 - u) * 10; let x = cx - textW(ln, font) / 2;
+    for (const w of ln.split(' ')) {
+      const ww = textW(w, font);
+      if (KEY(w)) { const core = w.replace(/[.,?]$/, ''), cw = textW(core, font); g.fillStyle = CSS.lime; g.beginPath(); g.roundRect(x - 8, y - 40, cw + 16, 54, 8); g.fill(); g.fillStyle = '#111'; g.fillText(core, x, y); if (core !== w) { g.fillStyle = CSS.ink; g.fillText(w.slice(core.length), x + cw, y); } }
+      else { g.fillStyle = CSS.ink; g.fillText(w, x, y); }
+      x += ww + sp;
+    }
+  });
   g.restore();
 }
 function srcNote(t, a) {
-  if (a <= 0) return; g.save(); g.globalAlpha = a * .6; g.fillStyle = '#fff'; g.font = '500 26px Jost'; g.letterSpacing = '2px'; g.textAlign = 'left';
+  if (a <= 0) return; g.save(); g.globalAlpha = a * .6; g.fillStyle = CSS.ink; g.font = '500 26px Jost'; g.letterSpacing = '2px'; g.textAlign = 'left';
   g.fillText('DAN ARIELY · PREDICTABLY IRRATIONAL (2008)', SAFE.x0 + 4, SAFE.y0 + 40); g.restore();
 }
 
@@ -233,7 +244,7 @@ function render(t) {
       let o = i === 2 ? 1 : lerp(1, .35, pick), wk = i === 2 ? lerp(1, 1.5, pick) : 1;
       if (i === 2) c.position.y = .1 * pick;
       if (i === 1) { const d = ss(seg(t, B.decoy, B.decoy + .3)); o = lerp(o, 1, d); wk = lerp(wk, 1.3, d); }
-      look(c, o, wk);
+      look(c, o, wk, i === 2 ? ss(seg(t, B.large, B.large + .4)) : 0);
     });
     const prices = [['Small', '$3.50'], ['Medium', '$4.80'], ['Large', '$5']];
     CUPS.forEach((c, i) => {
@@ -252,7 +263,7 @@ function render(t) {
       c.visible = true; const r = eo(seg(t, B.plans[i] - .1, B.plans[i] + .5));
       c.scale.set(1, Math.max(.001, r), 1); c.visible = r > .02; c.rotation.y = (1 - i) * .18;
       const hl = i === 2 ? ss(seg(t, B.same, B.same + .4)) : 0;
-      look(c, i === 1 ? lerp(1, .55, ss(seg(t, B.same, B.same + .4))) : 1, 1 + hl * .5);
+      look(c, i === 1 ? lerp(1, .55, ss(seg(t, B.same, B.same + .4))) : 1, 1 + hl * .5, hl);
       const [x, y] = projObj(c, 1.3);
       drawTags.push(() => tag(x, y - 16, [PLANS[i][1]], { a: ss(seg(t, B.plans[i] + .15, B.plans[i] + .5)), px: 50, sub: PLANS[i][0].toUpperCase() }));
     });
@@ -324,7 +335,7 @@ function render(t) {
       const [side, t0] = W1[k], d = eo(seg(t, t0, t0 + .5)), base = PANS[side].position;
       const stackY = k === 2 ? .26 : 0;
       w.visible = d > 0; w.position.set(base.x + (k === 2 ? .0 : 0), base.y - .665 + stackY + (1 - d) * 1.4, 0);
-      w.rotation.y = k * .7;
+      w.rotation.y = k * .7; look(w, 1, 1, k === 2 ? ss(seg(t, B.steal, B.steal + .4)) : 0);
     });
     const tA = ss(seg(t, B.compare, B.compare + .4));
     const [lx, ly] = proj(PANS[0].position.x, PANS[0].position.y - .9, 0), [rx, ry] = proj(PANS[1].position.x, PANS[1].position.y - .9, 0);
@@ -342,7 +353,7 @@ function render(t) {
     setCam(0, 1.25, 0, lerp(-10, 8, eio(u)), lerp(-3, 2, u), lerp(10.2, 9.4, eio(u)), 40);
     TOWERS.forEach((T, i) => {
       T.visible = true; const r = eo(seg(t, SC[5] + i * .18, SC[5] + .9 + i * .18));
-      T.scale.set(1, Math.max(.001, r), 1); T.visible = r > .02;
+      T.scale.set(1, Math.max(.001, r), 1); T.visible = r > .02; look(T, 1, 1, i === 2 ? ss(seg(t, SC[5] + 1.5, SC[5] + 1.9)) : 0);
       const [x, y] = projObj(T, T.userData.h * r + .05);
       const a = ss(seg(t, SC[5] + .5 + i * .18, SC[5] + .9 + i * .18));
       drawTags.push(() => tag(x, y - 14, [T.userData.p], { a, px: 48, sub: T.userData.n.toUpperCase() }));
@@ -358,7 +369,7 @@ function render(t) {
     const mid = ss(seg(t, B.middle - .1, B.middle + .3));
     CUPS.forEach((c, i) => {
       c.visible = true; c.scale.setScalar([.62, .8, 1][i]); c.position.set((i - 1) * .95, i === 1 ? .08 * mid : 0, 0); c.rotation.y = t * .25 + i;
-      look(c, i === 1 ? 1 : lerp(1, .3, mid), i === 1 ? lerp(1, 1.6, mid) : 1);
+      look(c, i === 1 ? 1 : lerp(1, .3, mid), i === 1 ? lerp(1, 1.6, mid) : 1, i === 1 ? mid : 0);
     });
     // headline, word by word
     const head = 'Send this to the friend who always picks the middle one.';
@@ -369,7 +380,7 @@ function render(t) {
       const lw = textW(ln, font); let x = (SAFE.x0 + SAFE.x1) / 2 - lw / 2; const y = 400 + li * 96;
       for (const w of ln.split(' ')) {
         const k = head.indexOf(w, words.slice(0, wi).join(' ').length); const tw = tl.start + tl.dur * k / head.length;
-        const a = ss(seg(t, tw - .08, tw + .15)); g.globalAlpha = a; g.font = font; g.fillText(w, x, y + (1 - a) * 8);
+        const a = ss(seg(t, tw - .08, tw + .15)); g.globalAlpha = a; g.font = font; g.fillStyle = k >= head.indexOf('middle') ? CSS.lime : CSS.ink; g.fillText(w, x, y + (1 - a) * 8);
         x += textW(w + ' ', font); wi++;
       }
     });
@@ -384,7 +395,7 @@ function render(t) {
   drawTags.forEach(f => f());
   subtitles(t);
   // quick dip at each hard cut (not between S3 and S4, they are one shot)
-  for (const k of [1, 2, 4, 5, 6]) { const d = 1 - ss(seg(t, SC[k] - .02, SC[k] + .16)); if (t >= SC[k] - .02 && d > 0) { g.fillStyle = `rgba(5,5,5,${d})`; g.fillRect(0, 0, W, H); } }
+  for (const k of [1, 2, 4, 5, 6]) { const d = 1 - ss(seg(t, SC[k] - .02, SC[k] + .16)); if (t >= SC[k] - .02 && d > 0) { g.fillStyle = `rgba(20,20,20,${d})`; g.fillRect(0, 0, W, H); } }
   if (new URLSearchParams(location.search).has('safe')) {
     g.save(); g.strokeStyle = 'rgba(255,0,0,.8)'; g.lineWidth = 3; g.strokeRect(SAFE.x0, SAFE.y0, SAFE.x1 - SAFE.x0, SAFE.y1 - SAFE.y0); g.restore();
   }
