@@ -28,7 +28,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(BG, 1)
 document.getElementById('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(BG, 6, 16);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
-const ov = document.getElementById('ov'), g = ov.getContext('2d');
+const ov = document.getElementById('ov'), G2 = ov.getContext('2d'); let g = G2; let WHIP = 0;
 
 const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); scene.add(grid); // the Moodbod grid-floor background stays
 
@@ -71,6 +71,8 @@ function setCam(tx, ty, tz, az, el, d, fov = 40) {
   // centre the subject on the safe column (x 497 rather than 540)
   const visW = 2 * d * Math.tan(THREE.MathUtils.degToRad(fov) / 2) * (W / H);
   right.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(visW * (540 - (SAFE.x0 + SAFE.x1) / 2) / W);
+  camera.position.add(right); tgt.add(right); camera.lookAt(tgt); camera.updateMatrixWorld();
+  right.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(-WHIP * 3.4); // whip-pan between shots
   camera.position.add(right); tgt.add(right); camera.lookAt(tgt); camera.updateMatrixWorld();
   scene.fog.near = d * .85; scene.fog.far = d * 2.4;
 }
@@ -231,7 +233,7 @@ const CANVAS_P = new THREE.Vector3();
 function dotAt(x, y, z, a = 1, lime = false) { DOT.visible = a > 0; DOT.position.set(x, y, z); DOT.updateMatrixWorld(); const [sx, sy] = proj(x, y, z); return () => halo(sx, sy, 90, a, lime); }
 
 // ------------------------------------------------------------------ render
-function render(t) {
+function renderOne(t, main) {
   const S = shot(t), drawTags = [], glows = [];
   hideAll(); g.clearRect(0, 0, W, H);
   RINGS.visible = false;
@@ -243,7 +245,7 @@ function render(t) {
     HC.visible = true; HC.scale.setScalar(.82); HC.position.set(.72, 1.1, 0); HC.rotation.z = .35 * Math.exp(-t * .8) * Math.cos(t * 5); look(HC, 1, 1, 0);
     HC.userData.A.visible = true; HC.userData.B.visible = false;
     glows.push(dotAt(.72, 1.1 - .16 * .82, .03, 1));
-    headline(['Asking people', 'to save the planet', 'barely works.'], 380, 80, [null, null, 'barely works.'], t);
+    drawTags.push(() => headline(['Asking people', 'to save the planet', 'barely works.'], 380, 80, [null, null, 'barely works.'], t));
   }
 
   if (S === 1) { // one card on a turntable; one sentence swaps
@@ -259,7 +261,7 @@ function render(t) {
     halo(cx, cy + 120, 190 * flash, flash * .7, true);
     drawTags.push(() => tag(cx, cy - 330, ['help the planet'], { a: ss(seg(t, B.one + .1, B.one + .45)) * (1 - sw), px: 44, sub: 'CARD ONE' }));
     drawTags.push(() => tag(cx, cy - 330, ['most guests reuse'], { a: sw, px: 44, sub: 'CARD TWO', inv: true }));
-    srcNote(t, ss(seg(t, SC[1] + .3, SC[1] + .8)));
+    drawTags.push(() => srcNote(t, ss(seg(t, SC[1] + .3, SC[1] + .8))));
   }
 
   if (S === 2) { // two blocks of 20 doors: towels hang on the knobs of guests who reuse
@@ -278,7 +280,8 @@ function render(t) {
       const [px, py] = projObj(R, 1.9);
       drawTags.push(() => tag(px, py - 14, [lab], { a: ss(seg(t, tb + 1.4, tb + 1.8)), px: 60, sub, inv: r === 1 }));
     });
-    srcNote(t, 1);
+    const [bx2, by2] = projObj(ROWS[1], .9); drawTags.push(() => burst(bx2, by2, t, T0[1] + 1.3));
+    drawTags.push(() => srcNote(t, 1));
   }
 
   if (S === 3) { // people copy people like them: pawns turn and follow a leader
@@ -295,7 +298,7 @@ function render(t) {
     glows.push(dotAt(-.4 + sp(seg(t, B.copy + .2, B.copy + 1.2)) * .9, .72, 0, 1, true));
     const [x, y] = projObj(PAWNS[4], .8);
     drawTags.push(() => tag(x, y - 60, ['people like them'], { a: ss(seg(t, B.copy + .9, B.copy + 1.3)), px: 52, inv: true }));
-    srcNote(t, 1 - ss(seg(t, SC[4] - .5, SC[4] - .1)));
+    drawTags.push(() => srcNote(t, 1 - ss(seg(t, SC[4] - .5, SC[4] - .1))));
   }
 
   if (S === 4) { // two restaurants: the busy one wins
@@ -331,6 +334,7 @@ function render(t) {
     const [sx, sy] = projObj(SHOPS[0], 1.6);
     const tx = (a, b, c) => [['real reviews', ss(seg(t, B.real + 1.1, B.real + 1.4)) * (1 - ss(seg(t, B.recent, B.recent + .25)))], ['recent orders', ss(seg(t, B.recent + .5, B.recent + .8)) * (1 - ss(seg(t, B.pop, B.pop + .25)))], ['most popular', ss(seg(t, B.pop + .3, B.pop + .6))]];
     tx().forEach(([txt, a]) => drawTags.push(() => tag(sx, sy - 14, [txt], { a, px: 44, inv: true })));
+    const [bx3, by3] = projObj(SHOPS[0], .7); drawTags.push(() => burst(bx3, by3, t, B.we));
     const wA = ss(seg(t, B.we, B.we + .35));
     drawTags.push(() => tag((SAFE.x0 + SAFE.x1) / 2, 1290, ['built by Moodbod'], { a: wA, px: 56, inv: true }));
   }
@@ -343,7 +347,7 @@ function render(t) {
     const head = 'Send this to the friend whose website has no reviews.';
     const font = '74px Serif', ls = wrap(head, font, 720), words = head.split(' ');
     let wi = 0; const tl = LINES.find(l => l.sc === 6);
-    g.save(); g.textAlign = 'left'; g.font = font;
+    drawTags.push(() => { g.save(); g.textAlign = 'left'; g.font = font; wi = 0;
     ls.forEach((ln, li) => {
       const lw = textW(ln, font); let x = (SAFE.x0 + SAFE.x1) / 2 - lw / 2; const y = 400 + li * 86;
       for (const w of ln.split(' ')) {
@@ -352,7 +356,7 @@ function render(t) {
         x += textW(w + ' ', font); wi++;
       }
     });
-    g.restore();
+    g.restore(); });
     // keyword pill: the viewer types the word (as in the reference's SKILL bar)
     const t0 = tl.start + tl.dur + .1, pa = ss(seg(t, t0, t0 + .4));
     drawTags.push(() => {
@@ -372,13 +376,42 @@ function render(t) {
   }
 
   renderer.render(scene, camera);
-  glows.forEach(f => f());
-  drawTags.forEach(f => f());
-  subtitles(t);
-  for (const k of [1, 2, 3, 4, 5, 6]) { const d = 1 - ss(seg(t, SC[k] - .02, SC[k] + .16)); if (t >= SC[k] - .02 && d > 0) { g.fillStyle = `rgba(20,20,20,${d})`; g.fillRect(0, 0, W, H); } }
-  if (new URLSearchParams(location.search).has('safe')) {
-    g.save(); g.strokeStyle = 'rgba(255,0,0,.8)'; g.lineWidth = 3; g.strokeRect(SAFE.x0, SAFE.y0, SAFE.x1 - SAFE.x0, SAFE.y1 - SAFE.y0); g.restore();
+  return () => {
+    glows.forEach(f => f());
+    drawTags.forEach(f => f());
+    subtitles(t);
+    if (new URLSearchParams(location.search).has('safe')) {
+      g.save(); g.strokeStyle = 'rgba(255,0,0,.8)'; g.lineWidth = 3; g.strokeRect(SAFE.x0, SAFE.y0, SAFE.x1 - SAFE.x0, SAFE.y1 - SAFE.y0); g.restore();
+    }
+  };
+}
+
+// light burst: radial glow + rays at a key reveal (reference punctuation)
+function burst(cx, cy, t, t0) {
+  const u = seg(t, t0, t0 + 1.1); if (u <= 0 || u >= 1) return;
+  const e = eo(u), a = 1 - u; halo(cx, cy, 80 + 330 * e, a * .9, true);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(244,241,234,${a * .8})`; g.lineWidth = 3; g.lineCap = 'round';
+  for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2 + .2, r0 = 30 + 90 * e, r1 = 60 + 360 * e * (k % 2 ? .8 : 1); g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); g.stroke(); }
+  g.restore();
+}
+
+// ------------------------------------------------------------------ temporal motion blur + whip-pan transitions
+const ACC = document.createElement('canvas'); ACC.width = W; ACC.height = H; const accG = ACC.getContext('2d');
+const DUMMY = document.createElement('canvas').getContext('2d');
+function whipAt(t) {
+  let w = 0;
+  for (const c of SC.slice(1)) { if (t < c) w -= ss(seg(t, c - .2, c)) ** 1.5; else w += 1 - eo(seg(t, c, c + .34)); }
+  return w;
+}
+function render(t) {
+  const near = Math.min(...SC.slice(1).map(c => Math.abs(t - c))), N = 6;
+  const sh = .05 + .22 * (1 - clamp(near / .34)); let post = null;
+  for (let k = 0; k < N; k++) {
+    const tk = Math.max(0, t - sh * k / (N - 1)); WHIP = whipAt(tk); g = k === 0 ? G2 : DUMMY;
+    const p = renderOne(tk, k === 0); if (k === 0) post = p;
+    accG.globalAlpha = 1 / (k + 1); if (k === 0) accG.clearRect(0, 0, W, H); accG.drawImage(renderer.domElement, 0, 0);
   }
+  g = G2; G2.globalAlpha = 1; G2.clearRect(0, 0, W, H); G2.drawImage(ACC, 0, 0); post();
 }
 window.render = t => render(t);
 window.READY = true;
