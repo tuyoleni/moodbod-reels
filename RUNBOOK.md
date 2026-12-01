@@ -7,7 +7,7 @@ You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-
 2. Story: a surprising design/behaviour study in a place the viewer has been (2h, 2j), facts verified, no invented names or quotes.
 3. Script shape of decoy-3d: hook line as the first spoken line, the study with real numbers, the human truth in one sentence, then the business bridge (2r: what the same problem looks like in the viewer's business and what Moodbod builds), then "DM us the word X" in the caption and a "Send this to the friend who..." line.
 4. Voice: am_fenrir, speed 1.12, gap 0.16, one spec line per sentence so animation syncs (2n). Length 30-40s. No hashtags, no speaker labels, minimal SFX.
-5. POST AS TRIAL REELS (recipe 2m) so non-followers see them first. Under 4 posts per Windhoek day unless the user says post.
+5. POST AS TRIAL REELS ALWAYS (user, 2026-12-02: "that will be our default posting"). Recipe 2m; do the container create, status poll and publish as separate short workbench cells (one long cell times out at 180s; poll with GET /{cid}?fields=status_code, no params kwarg); never create a second container if a call timed out, check the media list first. Under 4 posts per Windhoek day unless the user says post.
 6. Fallback / alternate: the original flat style (2q) stays available; drafts/2026-12-02-car-wash-head-start.mp4 is a finished draft in that style, queued after the next 3D trial.
 
 ## 0. QUALITY BAR (user feedback 2026-12-01, overrides anything below)
