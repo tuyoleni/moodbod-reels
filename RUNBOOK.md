@@ -166,3 +166,6 @@ The CTA is not "follow for more". The last 3-4 scenes: (1) "Now think about your
 ## 2s. MULTI-VOICE IN THE 3D FORMAT (user, 2026-12-01: "including the multi voices")
 NO BOXED END TAG (user, 2026-12-01: "didn't like the box"): the follow handle is plain serif text with a small FOLLOW FOR MORE caption and a lime underline, never a bordered box. Label tags on objects keep the box.
 The 3D format also uses the voice cast (2f): 1-2 short in-world lines from named roles (owner, customer) at the start and where the viewer's problem appears, narrator elsewhere. Roles: owner bm_george, customer af_jessica, narrator am_fenrir. No speaker labels on subtitles. Reference: specs/2026-12-02-car-wash-head-start-3d.json, films/stamp-3d (objects: car, loyalty cards with stamps, shop counter, clipboard, finish track).
+
+## 2t. DELETING POSTS
+Instagram's API cannot delete media (DELETE /{media-id} returns "Unsupported delete request", tested 2026-12-01). Never try. When the user wants low performers removed, give them the list of permalinks with 0 likes and 0 comments; they delete in the app. Zero-like list on 2026-12-01: DgZ7LOnBgob, DgZvnoFhp9s, DgZUIWeBWJy, DgHobywAn8G, DgHSgO0lJV6, Df-PUyhOB_9 (reels) and DfUjDCOjq5Q, DfTvnxDjukr, DfTtqK8jnq5 (carousels).
