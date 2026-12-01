@@ -50,7 +50,7 @@ function sky(ctx, P, t, starsOn = 1) {
   }
 }
 function groundPlane(ctx, P, gy) {
-  plane(ctx, rect(0, gy, W, H - gy), P.ground, { grain: 0.25 });
+  plane(ctx, rect(-1200, gy, W + 2400, H - gy + 1200), P.ground, { grain: 0.25 });
   ink(ctx, [[70, gy], [W - 70, gy]], 3.2, { breaks: 0.3, seed: 7, taper: false });
 }
 function moon(ctx, x, y, r) {
@@ -98,6 +98,8 @@ function inbox(ctx, x, gy, s, P, o = {}) {
   win(ctx, ellipse(92, -150, 24, 24, 20), o.lit2 || 0, P, 48, LIME);
   shape(ctx, rrect(-54, -96, 108, 18, 6), { fill: o.slotGlow ? LIME : DARK, line: 2.6, seed: 49, grain: 0 });
   shape(ctx, rrect(-64, -60, 128, 40, 8), { fill: OFF, line: 3, seed: 50, grain: 0.1 });
+  if (o.sign) { const k = o.signFlip ?? 1; ctx.save(); ctx.translate(0, -122); ctx.scale(1, Math.max(0.05, Math.abs(k))); ink(ctx, [[-30, -40], [-30, -18]], 2.5, { seed: 51, taper: false }); ink(ctx, [[30, -40], [30, -18]], 2.5, { seed: 52, taper: false });
+    shape(ctx, rrect(-62, -20, 124, 40, 8), { fill: o.sign === 'OPEN' ? LIME : PAL.coral, line: 3, seed: 53, grain: 0 }); text(ctx, o.sign, 0, 9, { font: '600 22px Jost', fill: o.sign === 'OPEN' ? DARK : OFF, align: 'center', track: 3 }); ctx.restore(); }
   text(ctx, 'INBOX', 0, -31, { font: '28px Slab', fill: DARK, align: 'center', track: 3 });
   ctx.restore();
 }
@@ -213,7 +215,7 @@ function priceShop(ctx, x, gy, s, P, o = {}) {
 }
 function town(ctx, t, o = {}) {
   const P = o.day ? DAY : NIGHT, gy = o.gy || 1250;
-  if (o.day) { plane(ctx, rect(0, 0, W, H), OFF, { grain: 0.15 }); } else { sky(ctx, NIGHT, t); moon(ctx, 790, 430, 46); }
+  if (o.noSky) {} else if (o.day) { plane(ctx, rect(0, 0, W, H), OFF, { grain: 0.15 }); } else { sky(ctx, NIGHT, t); moon(ctx, 790, 430, 46); }
   groundPlane(ctx, P, gy);
   inbox(ctx, 260, gy, 0.85, P, { hours: o.hours ?? 23, lit1: o.lit || 0, lit2: o.lit || 0, slotGlow: o.slotGlow });
   priceShop(ctx, 510, gy, 0.85, P, { lit: o.lit || 0, day: o.day });
@@ -243,117 +245,156 @@ function captions(ctx, t, k, light) {
 function cam(ctx, cx, cy, z) { ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); }
 
 // ---------- scenes
-function S1(ctx, t) {   // her room at eleven: she sleeps, the phone goes quiet
-  const z = 1 + 0.9 * Math.pow(seg(t, SC[1] - 1.1, SC[1]), 2);
+const LS = txt => ALL.find(l => l.text.startsWith(txt));
+const L0 = txt => LS(txt).start, L1 = txt => LS(txt).start + LS(txt).dur;
+function wallClock(ctx, x, y, r, hours) { clockFace(ctx, x, y, r, hours); }
+function S1(ctx, t) {   // eleven: the phone goes quiet; she is fast asleep
+  const tq = L0('Every night'), tz = L0('And she was');
+  const z = 1 + 1.4 * Math.pow(seg(t, SC[1] - 1.0, SC[1]), 2);
   ctx.save(); cam(ctx, PHONE_AT[0], PHONE_AT[1], z);
-  room(ctx, t, ROOM.night, false); sleeper(ctx, t); phoneOnStand(ctx, seg(t, SC[1] - 0.9, SC[1] - 0.6));
+  room(ctx, t, ROOM.night, false);
+  wallClock(ctx, 470, 620, 54, 23);
+  sleeper(ctx, t);
+  // the phone is lit with messages, then goes quiet (dark) on "went quiet"
+  const quiet = seg(t, tq + 1.9, tq + 2.4);
+  phoneOnStand(ctx, 1 - quiet, quiet < 1 ? 1 : 0, t);
+  // "fast asleep": a slow, deep breath line over the blanket
   ctx.restore();
-  text(ctx, 'The Night Shift', 497, 360, { font: '76px Serif', fill: OFF, align: 'center', alpha: eo(seg(t, 0.1, 0.7)) * (1 - seg(t, 3.6, 4.2)) });
-  text(ctx, 'EPISODE ONE', 497, 410, { font: '600 24px Jost', fill: LIME, align: 'center', track: 6, alpha: eo(seg(t, 0.3, 0.9)) * (1 - seg(t, 3.6, 4.2)) });
+  text(ctx, 'The Night Shift', 497, 360, { font: '76px Serif', fill: OFF, align: 'center', alpha: eo(seg(t, 0.1, 0.6)) * (1 - seg(t, 2.6, 3.2)) });
+  text(ctx, 'EPISODE ONE', 497, 410, { font: '600 24px Jost', fill: LIME, align: 'center', track: 6, alpha: eo(seg(t, 0.3, 0.8)) * (1 - seg(t, 2.6, 3.2)) });
 }
-function S2(ctx, t) {   // inside the phone: the little town is awake
-  ctx.save(); cam(ctx, 497, 1250, lerp(1.06, 1, eo(seg(t, SC[1], SC[1] + 1.5))));
-  town(ctx, t, { hours: 23 });
-  ctx.restore();
+function S2(ctx, t) {   // inside the phone, a tiny town: it builds itself up as he says it
+  const t0 = L0('But inside');
+  sky(ctx, NIGHT, t, eo(seg(t, t0 + 0.6, t0 + 1.6))); moon(ctx, 790, 430, 46 * eo(seg(t, t0 + 0.8, t0 + 1.3)));
+  groundPlane(ctx, NIGHT, 1250);
+  const pop = (d, f) => { const u = back(seg(t, t0 + d, t0 + d + 0.4), 2); if (u <= 0) return; ctx.save(); ctx.translate(0, 1250); ctx.scale(1, u); ctx.translate(0, -1250); f(); ctx.restore(); };
+  pop(1.3, () => inbox(ctx, 260, 1250, 0.85, NIGHT, { hours: 23, sign: 'CLOSED' }));
+  pop(1.6, () => priceShop(ctx, 510, 1250, 0.85, NIGHT, {}));
+  pop(1.9, () => calendar(ctx, 752, 1250, 0.8, NIGHT, {}));
 }
-function S3(ctx, t) {   // a letter falls into the Inbox; we read it
+function S3(ctx, t) {   // a letter drops in; we read it as she says it
   const s0 = SC[2], l = ALL.find(l => l.sc === 2);
-  ctx.save(); cam(ctx, 300, 1250, 1.12);
-  const u = eio(seg(t, s0 - 0.3, s0 + 0.6));
-  town(ctx, t, { hours: 23, slotGlow: u >= 1 && t < s0 + 1.1 });
+  const u = eio(seg(t, s0 - 0.2, s0 + 0.5));
+  sky(ctx, NIGHT, t); moon(ctx, 790, 430, 46);
+  ctx.save(); cam(ctx, 300, 1200, lerp(1.2, 1.45, eio(seg(t, s0, SC[3]))));
+  town(ctx, t, { hours: 23, noSky: true });
+  inbox(ctx, 260, 1250, 0.85, NIGHT, { hours: 23, sign: 'CLOSED' });
+  const ly = lerp(250, 1250 - 40, u);
+  letter(ctx, 260 + Math.sin(u * 6) * 30 * (1 - u), ly, 0.62, Math.sin(u * 9) * 0.3 * (1 - u), { eyes: u >= 1 });
   ctx.restore();
-  if (u < 1) { const x = lerp(820, 300, u), y = lerp(260, 1250 - 92 * 0.85 * 1.12, u); ctx.save(); ctx.globalAlpha = 0.5; ink(ctx, [[x + 30, y - 30], [x + 160 * (1 - u) + 30, y - 200 * (1 - u) - 30]], 3, { seed: 540, taper: true, color: LIME }); ctx.restore(); letter(ctx, x, y, lerp(0.9, 0.4, u), -0.4); }
-  // the letter, opened, with the customer's words
-  const ou = back(seg(t, s0 + 0.1, s0 + 0.45), 1.6);
+  const ou = back(seg(t, l.start - 0.1, l.start + 0.25), 1.6);
   if (ou > 0) {
     ctx.save(); ctx.translate(497, 330); ctx.scale(ou, ou); ctx.translate(-497, -330); ctx.rotate(-0.015);
     const f = fit(ctx, l.text, '{px}px Serif', 54, 560, 3, 40), lh = f.px * 1.15, h = f.lines.length * lh + 90;
     shape(ctx, rrect(170, 300, 660, h, 10), { fill: OFF, line: 3.6, seed: 541, grain: 0.1 });
     ink(ctx, [[170, 306], [497, 352], [830, 306]], 2.4, { seed: 542, taper: false, color: PAL.paperDD });
     const n = Math.floor(l.text.length * seg(t, l.start, l.start + l.dur * 0.95)); let left = n;
-    f.lines.forEach((s, i) => { text(ctx, s.slice(0, Math.max(0, left)), 215, 300 + 50 + f.px * 0.85 + i * lh, { font: f.font, fill: DARK }); left -= s.length + 1; });
+    f.lines.forEach((s2, i) => { text(ctx, s2.slice(0, Math.max(0, left)), 215, 300 + 50 + f.px * 0.85 + i * lh, { font: f.font, fill: DARK }); left -= s2.length + 1; });
     text(ctx, '11:02 pm', 790, 300 + h - 22, { font: '500 22px Jost', fill: PAL.inkSoft, align: 'right' });
     ctx.restore();
   }
 }
-function S4(ctx, t) {   // the letters wait until morning... and walk away
-  const s0 = SC[3], tw = at('walked away');
-  sky(ctx, NIGHT, t); moon(ctx, 800, 430, 44);
+function S4(ctx, t) {   // knocks, closed, waits and waits, walks away
+  const tk = L0('The letter knocked'), tc = L0('But the Inbox'), tw = L0('It waited'), ta = L0('Then it walked');
+  sky(ctx, NIGHT, t);
+  // the moon crosses the sky while it waits
+  const mv = eio(seg(t, tw, ta + 0.2)); moon(ctx, lerp(300, 800, mv), 520 - Math.sin(mv * Math.PI) * 140, 44);
   groundPlane(ctx, NIGHT, 1250);
-  inbox(ctx, 330, 1250, 1.2, NIGHT, { hours: 23 + 7 * eio(seg(t, s0 + 0.5, tw - 0.3)) });
-  [0, 1, 2].forEach(i => {
-    const sx = 530 + i * 125, go = seg(t, tw - 0.9 + i * 0.35, tw + 1.4 + i * 0.35);
-    const x = sx + eio(go) * 520, y = 1250 - 38 - (go > 0 ? 18 : 0);
-    const wait = Math.sin(t * 1.4 + i) * 2;
-    letter(ctx, x, y + wait - 10, 0.85, go > 0 ? 0 : (i - 1) * 0.08, { walk: go > 0 && go < 1 ? twos(t) * 14 + i : null, eyes: true, look: go > 0 ? 6 : (i === 1 ? -4 : 2) });
-  });
+  const hrs = 23 + 6 * eio(seg(t, tw, ta + 0.2));
+  const sz = 1 + 0.25 * back(seg(t, tc, tc + 0.35), 2) - 0.25 * seg(t, tc + 1.6, tc + 1.9);
+  inbox(ctx, 360, 1250, 1.2, NIGHT, { hours: hrs, sign: 'CLOSED', signFlip: sz });
+  // the letter: knock-knock (two hops into the door), then waits (taps), then walks off right
+  let x = 560, y = 1250 - 50, rot = 0;
+  const kk = [tk + 0.2, tk + 0.7, tk + 1.2];
+  for (const k of kk) { const q = seg(t, k, k + 0.25); x -= Math.sin(q * Math.PI) * 40; rot -= Math.sin(q * Math.PI) * 0.15; }
+  if (t > tw) y -= Math.abs(Math.sin(twos(t) * 6)) * 6;
+  const go = seg(t, ta, ta + 1.6);
+  x += eio(go) * 520;
+  letter(ctx, x, y, 0.95, rot, { walk: go > 0 && go < 1 ? twos(t) * 14 : null, eyes: true, look: go > 0 ? 6 : (t > tc ? -6 : -3) });
+  if (t > tk && t < tc) for (let i = 0; i < 2; i++) { const k = kk[i], a = seg(t, k + 0.1, k + 0.2) * (1 - seg(t, k + 0.35, k + 0.5)); if (a > 0) for (const dy of [-30, 0, 30]) { ctx.save(); ctx.globalAlpha = a; ink(ctx, [[472, y + dy - 10], [452, y + dy * 1.4 - 12]], 4, { seed: 600, taper: false, color: OFF }); ctx.restore(); } }
 }
-function S5(ctx, t) {   // so the town hired a night shift
-  const s0 = SC[4];
+function S5(ctx, t) {   // so the town hired a night shift: CLOSED flips to OPEN, windows light, helpers pop out
+  const s0 = L0('So the town'), tn = s0 + 1.3;
   sky(ctx, NIGHT, t); moon(ctx, 780, 430, 50);
   ctx.save(); cam(ctx, 497, 1250, lerp(1, 1.04, seg(t, s0, SC[5])));
   groundPlane(ctx, NIGHT, 1250);
-  inbox(ctx, 497, 1250, 1.55, NIGHT, { hours: 23, lit1: seg(t, s0 + 0.3, s0 + 0.4), lit2: seg(t, s0 + 0.6, s0 + 0.7) });
+  const fl = seg(t, s0 + 0.5, s0 + 0.9), flip = Math.cos(fl * Math.PI);
+  inbox(ctx, 497, 1250, 1.55, NIGHT, { hours: 23, sign: fl < 0.5 ? 'CLOSED' : 'OPEN', signFlip: flip, lit1: seg(t, tn - 0.2, tn - 0.1), lit2: seg(t, tn, tn + 0.1) });
   const roofY = 1250 - 252 * 1.55;
-  [[-120, 0.8, 0], [0, 1.0, 1], [120, 1.2, 2]].forEach(([dx, d, i]) => {
-    const u = back(seg(t, s0 + d, s0 + d + 0.35), 2.4); if (u <= 0) return;
-    ctx.save(); ctx.translate(497 + dx, roofY); ctx.scale(1, u); helper(ctx, 0, 0, 1.25 * HELP[i].s, t, { cap: HELP[i].cap, ph: i, lantern: i === 1, wave: i === 2 && t > s0 + 1.7, armF: i === 1 ? 0.5 : undefined, look: [i === 0 ? 3 : -3, 0] }); ctx.restore();
+  [[-120, 0, 0], [0, 0.2, 1], [120, 0.4, 2]].forEach(([dx, d, i]) => {
+    const u = back(seg(t, tn + d, tn + d + 0.35), 2.4); if (u <= 0) return;
+    ctx.save(); ctx.translate(497 + dx, roofY); ctx.scale(1, u); helper(ctx, 0, 0, 1.25 * HELP[i].s, t, { cap: HELP[i].cap, ph: i, lantern: i === 1, wave: i === 2 && t > tn + 0.8, armF: i === 1 ? 0.5 : undefined, look: [i === 0 ? 3 : -3, 0], happy: true }); ctx.restore();
   });
   ctx.restore();
 }
-function S6(ctx, t) {   // one opened the letter, one fetched the prices, the smallest ran the booking
-  const t1 = at('One opened'), t2 = at('One fetched'), t3 = at('And the smallest'), tEnd = ALL.find(l => l.sc === 5).start + ALL.find(l => l.sc === 5).dur;
-  const fills = [0, 0, 0, 0, 0, 0, 0, 0, 0]; fills[1] = eo(seg(t, tEnd - 0.5, tEnd - 0.2));
-  town(ctx, t, { hours: 23.5, lit: 1, fill: fills, open: eo(seg(t, t3, t3 + 0.3)), openSet: [0, 1, 4, 5, 8] });
+function S6(ctx, t) {   // next letter at eleven; one opens it; one runs for the prices; the smallest books Saturday
+  const tl = L0('The next letter'), t1 = L0('One helper'), t2 = L0('One ran'), t3 = L0('And the smallest'), tE = L1('And the smallest');
+  const fills = [0, 0, 0, 0, 0, 0, 0, 0, 0]; fills[1] = eo(seg(t, tE - 0.6, tE - 0.3));
+  const K = [[tl, 280, 1.35], [t1 - 0.2, 280, 1.35], [t1 + 0.3, 280, 1.5], [t2 - 0.2, 280, 1.5], [t2 + 0.3, 500, 1.5], [t3 - 0.2, 500, 1.5], [t3 + 0.5, 497, 1.0]];
+  let cx = K[0][1], cz = K[0][2]; for (let i = 1; i < K.length; i++) { const u = eio(seg(t, K[i - 1][0], K[i][0])); if (t >= K[i - 1][0]) { cx = lerp(K[i - 1][1], K[i][1], u); cz = lerp(K[i - 1][2], K[i][2], u); } }
+  ctx.save(); sky(ctx, NIGHT, t); moon(ctx, 790, 430, 46); ctx.translate(497, 1150); ctx.scale(cz, cz); ctx.translate(-cx, -1150);
+  town(ctx, t, { noSky: true, hours: 23, lit: 1, fill: fills, open: eo(seg(t, t3, t3 + 0.3)), openSet: [0, 1, 4, 5, 8] });
+  inbox(ctx, 260, 1250, 0.85, NIGHT, { hours: 23, lit1: 1, lit2: 1, sign: 'OPEN' });
   const gy = 1250;
-  // 1: opens the letter at the Inbox
-  const op = back(seg(t, t1 + 0.1, t1 + 0.4), 1.8);
-  helper(ctx, 170, gy + 30, 0.95 * HELP[0].s, t, { cap: HELP[0].cap, ph: 0, look: [4, -2], happy: t > t1 + 0.4, armF: -0.6 });
-  if (op > 0 && t < t3 + 0.2) { ctx.save(); ctx.translate(200, gy - 210); ctx.scale(op, op); shape(ctx, rrect(-80, -50, 160, 100, 8), { fill: OFF, line: 3.2, seed: 560, grain: 0.05 });
-    for (let i = 0; i < 3; i++) ink(ctx, [[-56, -22 + i * 22], [i === 2 ? 20 : 56, -22 + i * 22]], 3, { seed: 561 + i, taper: false, color: PAL.inkSoft }); ctx.restore(); }
-  // 2: brings the prices out of the shop
-  const ex = eo(seg(t, t2, t2 + 0.6));
-  helper(ctx, 510, gy + 30 - (1 - ex) * 10, 0.95 * HELP[1].s, t, { cap: HELP[1].cap, ph: 1, walk: ex > 0 && ex < 1, happy: ex >= 1, armF: ex > 0 ? -1.2 : undefined });
-  const card = back(seg(t, t2 + 0.4, t2 + 0.7), 2);
-  if (card > 0) { ctx.save(); ctx.translate(560, gy - 420); ctx.scale(card, card); ctx.rotate(0.04);
-    shape(ctx, rrect(-100, -80, 200, 160, 12), { fill: OFF, line: 3.4, seed: 570, grain: 0.05 });
-    text(ctx, 'PRICES', 0, -38, { font: '28px Slab', fill: DARK, align: 'center', track: 2 });
-    ['Braids', 'Cornrows', 'Twists'].forEach((s, i) => { text(ctx, s, -76, 2 + i * 30, { font: '500 22px Jost', fill: DARK }); ink(ctx, [[24, -6 + i * 30], [76, -6 + i * 30]], 3, { seed: 571 + i, taper: false, color: PAL.inkSoft }); });
-    ctx.restore(); }
-  // 3: the smallest runs the booking to the Calendar house
-  const path = spline([[250, gy + 60], [450, gy + 96], [650, gy + 70], [752, gy + 30]], false, 12);
+  // the letter drops in on "came in at eleven"
+  const lu = eio(seg(t, tl + 0.2, tl + 1.0));
+  if (t < t1 + 0.2) letter(ctx, 200 + Math.sin(lu * 6) * 20 * (1 - lu), lerp(260, gy - 120, lu), 0.55, Math.sin(lu * 9) * 0.3 * (1 - lu));
+  // helper 1 catches it and opens it on "opened it"
+  const op = back(seg(t, t1 + 0.4, t1 + 0.7), 1.8);
+  helper(ctx, 175, gy + 30, 0.95 * HELP[0].s, t, { cap: HELP[0].cap, ph: 0, look: [3, -4], happy: op > 0, armF: t > t1 ? -1.0 : undefined,
+    hold: t > t1 && op <= 0 ? (c, hF) => letter(c, hF[0] + 6, hF[1] - 12, 0.4, 0) : null });
+  if (op > 0) { ctx.save(); ctx.translate(300, gy - 250); ctx.scale(op, op); shape(ctx, rrect(-90, -56, 180, 112, 8), { fill: OFF, line: 3.2, seed: 560, grain: 0.05 });
+    text(ctx, 'Saturday?', 0, -12, { font: '30px Serif', fill: DARK, align: 'center' }); text(ctx, 'Braids?', 0, 26, { font: '30px Serif', fill: DARK, align: 'center' }); ctx.restore(); }
+  // helper 2 runs into the price shop and back out with the list on "ran for the prices"
+  const r1 = seg(t, t2, t2 + 0.5), r2 = seg(t, t2 + 0.7, t2 + 1.2);
+  const inside = r1 >= 1 && r2 <= 0;
+  if (!inside) { const x2 = r2 > 0 ? lerp(510, 420, eio(r2)) : lerp(400, 510, eio(r1)); helper(ctx, x2, gy + 30, 0.95 * HELP[1].s, t, { cap: HELP[1].cap, ph: 1, walk: (r1 > 0 && r1 < 1) || (r2 > 0 && r2 < 1), dir: r2 > 0 ? -1 : 1, armF: r2 > 0 ? -1.3 : undefined, happy: r2 >= 1,
+      hold: r2 > 0 ? (c, hF) => { c.save(); c.translate(hF[0], hF[1] - 70); c.scale(-1, 1); shape(c, rrect(-60, -50, 120, 100, 8), { fill: OFF, line: 3, seed: 570, grain: 0 }); text(c, 'PRICES', 0, -18, { font: '20px Slab', fill: DARK, align: 'center' }); for (let i = 0; i < 3; i++) ink(c, [[-40, 6 + i * 14], [40, 6 + i * 14]], 2.4, { seed: 571 + i, taper: false, color: PAL.inkSoft }); c.restore(); } : null }); }
+  // helper 3 (smallest) runs the booking to the Calendar house on "booked her a Saturday slot"
+  const path = spline([[230, gy + 70], [450, gy + 100], [650, gy + 74], [752, gy + 34]], false, 12);
   const pu = eo(seg(t, t3, t3 + 0.5)); if (pu > 0) dashed(ctx, path, 5, 16, 12, 0, LIME, pu);
-  const ru = seg(t, t3 + 0.3, tEnd - 0.5);
-  if (t > t3 - 0.2) {
-    const i = Math.min(path.length - 1, Math.floor(eio(ru) * (path.length - 1))), P = path[i];
-    helper(ctx, P[0], P[1], 0.95 * HELP[2].s, t, { cap: HELP[2].cap, ph: 2, walk: ru > 0 && ru < 1, happy: ru >= 1, wave: ru >= 1, armF: ru < 1 ? -0.4 : undefined,
-      hold: ru < 1 ? (c, hF) => letter(c, hF[0] + 8, hF[1] - 8, 0.36, 0.1) : null });
-  }
+  const ru = seg(t, t3 + 0.2, tE - 0.6);
+  if (t > t3 - 0.3) { const i = Math.min(path.length - 1, Math.floor(eio(ru) * (path.length - 1))), P = path[i];
+    helper(ctx, P[0], P[1], 0.95 * HELP[2].s, t, { cap: HELP[2].cap, ph: 2, walk: ru > 0 && ru < 1, happy: ru >= 1, wave: ru >= 1, armF: ru < 1 ? -0.4 : undefined, hold: ru < 1 ? (c, hF) => letter(c, hF[0] + 8, hF[1] - 8, 0.36, 0.1) : null }); }
   if (fills[1] > 0) { const k = back(fills[1], 2); ctx.save(); ctx.translate(752, gy - 330); ctx.scale(k, k);
     shape(ctx, rrect(-110, -34, 220, 68, 14), { fill: LIME, line: 3.4, seed: 580, grain: 0 }); text(ctx, 'Sat 10:00', 0, 13, { font: '600 36px Jost', fill: DARK, align: 'center' }); ctx.restore(); }
+  ctx.restore();
 }
-function S7(ctx, t) {   // morning: the phone buzzes. Saturday, ten o'clock. Braids. Booked.
-  const s0 = SC[6], tb = at('her phone buzzed'), tk = at('Booked');
+function S7(ctx, t) {   // morning: asleep; the phone buzzes; she sits up; Saturday, ten o'clock; Booked
+  const tb = L0('In the morning'), tbz = tb + 1.0, ts = L0('Saturday. Ten'), tk = L0('Booked');
   room(ctx, t, ROOM.day, true);
-  shape(ctx, rect(300, 940, 40, 330), { fill: ROOM.day.frame, line: 4, seed: 510, grain: 0.3 });
-  shape(ctx, rect(300, 1120, 560, 90), { fill: ROOM.day.frame, line: 4, seed: 511, grain: 0.3 });
-  shape(ctx, rect(320, 1210, 22, 60), { fill: DARK, line: 0, off: [0, 0], grain: 0 }); shape(ctx, rect(828, 1210, 22, 60), { fill: DARK, line: 0, off: [0, 0], grain: 0 });
-  shape(ctx, rrect(345, 990, 150, 82, 34), { fill: OFF, line: 3.6, seed: 512, grain: 0.05 });
-  const up = eo(seg(t, tb + 0.2, tb + 0.9));
-  const pose = { x: 560, y: 1400 - up * 24, s: 1.0, view: 'front', look2: CAST.owner, face: t > tk ? 'happy' : (up > 0.5 ? 'wow' : 'neutral'), blink: blinkAt(t, 0.7), shadow: false, look: [3, 8] };
-  pose.armF = ik(pose, 'F', [72, -282], -1); pose.handF = 'grip';
-  pose.prop = { kind: 'phone', hand: 'F', dx: 8, dy: -34, rot: -0.15, screen: '#EAF6C0' };
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1150); ctx.clip(); drawOwner(ctx, pose, t); ctx.restore();
-  shape(ctx, spline([[300, 1140], [480, 1112], [700, 1118], [860, 1140], [860, 1215], [300, 1215]], true, 6), { fill: PAL.mustard, line: 4, seed: 590, grain: 0.3 });
-  phoneOnStand(ctx, 0);
-  // the notification
-  const nu = back(seg(t, tb, tb + 0.35), 1.8);
+  wallClock(ctx, 470, 620, 54, 7);
+  const awake = t > tbz + 0.5;
+  if (!awake) {
+    shape(ctx, rect(300, 940, 40, 330), { fill: ROOM.day.frame, line: 4, seed: 510, grain: 0.3 });
+    shape(ctx, rect(300, 1120, 560, 90), { fill: ROOM.day.frame, line: 4, seed: 511, grain: 0.3 });
+    shape(ctx, rect(320, 1210, 22, 60), { fill: DARK, line: 0, off: [0, 0], grain: 0 }); shape(ctx, rect(828, 1210, 22, 60), { fill: DARK, line: 0, off: [0, 0], grain: 0 });
+    shape(ctx, rrect(345, 1040, 150, 82, 34), { fill: OFF, line: 3.6, seed: 512, grain: 0.05 });
+    const pose = { x: 845, y: 1050, s: 0.84, view: 'front', look2: CAST.owner, face: t > tbz ? 'wow' : 'neutral', blink: t > tbz + 0.2 ? 0 : 1, shadow: false };
+    ctx.save(); ctx.translate(pose.x, pose.y); ctx.rotate(-Math.PI / 2); ctx.translate(-pose.x, -pose.y); drawOwner(ctx, pose, t); ctx.restore();
+    shape(ctx, spline([[480, 1128], [500, 1010], [640, 985], [800, 1000], [860, 1040], [860, 1128]], true, 6), { fill: PAL.mustard, line: 4, seed: 513, grain: 0.3 });
+    phoneOnStand(ctx, t > tbz ? 1 : 0, t > tbz ? 1 : 0, t);
+  } else {
+    shape(ctx, rect(300, 940, 40, 330), { fill: ROOM.day.frame, line: 4, seed: 510, grain: 0.3 });
+    shape(ctx, rect(300, 1120, 560, 90), { fill: ROOM.day.frame, line: 4, seed: 511, grain: 0.3 });
+    shape(ctx, rect(320, 1210, 22, 60), { fill: DARK, line: 0, off: [0, 0], grain: 0 }); shape(ctx, rect(828, 1210, 22, 60), { fill: DARK, line: 0, off: [0, 0], grain: 0 });
+    shape(ctx, rrect(345, 990, 150, 82, 34), { fill: OFF, line: 3.6, seed: 512, grain: 0.05 });
+    const up = eo(seg(t, tbz + 0.5, tbz + 0.8));
+    const pose = { x: 560, y: 1430 - up * 30, s: 1.0, view: 'front', look2: CAST.owner, face: t > tk ? 'happy' : 'wow', blink: blinkAt(t, 0.7), shadow: false, look: [3, 8] };
+    pose.armF = ik(pose, 'F', [72, -282], -1); pose.handF = 'grip';
+    pose.prop = { kind: 'phone', hand: 'F', dx: 8, dy: -34, rot: -0.15, screen: '#EAF6C0' };
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1150); ctx.clip(); drawOwner(ctx, pose, t); ctx.restore();
+    shape(ctx, spline([[300, 1140], [480, 1112], [700, 1118], [860, 1140], [860, 1215], [300, 1215]], true, 6), { fill: PAL.mustard, line: 4, seed: 590, grain: 0.3 });
+    shape(ctx, rect(150, 1110, 130, 160), { fill: ROOM.day.frame, line: 4, seed: 505, grain: 0.3 });
+  }
+  // the notification arrives on "Saturday. Ten o'clock."
+  const nu = back(seg(t, ts - 0.1, ts + 0.25), 1.8);
   if (nu > 0) { ctx.save(); ctx.translate(497, 400); ctx.scale(nu, nu);
     shape(ctx, rrect(-300, -70, 600, 150, 26), { fill: OFF, line: 3.6, seed: 591, grain: 0.05 });
     shape(ctx, rrect(-270, -40, 90, 90, 20), { fill: LIME, line: 3, seed: 592, grain: 0 });
     ink(ctx, [[-246, 4], [-232, 18], [-206, -10]], 5, { seed: 593, taper: false });
     text(ctx, 'New booking', -150, -6, { font: '600 34px Jost', fill: DARK });
-    text(ctx, 'Saturday 10:00 · Braids', -150, 40, { font: '500 30px Jost', fill: PAL.inkSoft, alpha: seg(t, at('Saturday') - 0.1, at('Saturday') + 0.2) });
+    text(ctx, 'Saturday 10:00 · Braids', -150, 40, { font: '500 30px Jost', fill: PAL.inkSoft });
     ctx.restore(); }
   if (t > tk) { const k = 1 + 0.5 * (1 - eo(clamp(seg(t, tk, tk + 0.25) * 3))); ctx.save(); ctx.translate(690, 640); ctx.rotate(-0.12); ctx.scale(k, k); ctx.globalAlpha = clamp(seg(t, tk, tk + 0.2) * 4);
     ctx.strokeStyle = LIMED; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-120, -50, 240, 92, 12); ctx.stroke(); text(ctx, 'BOOKED', 0, 18, { font: '56px Slab', fill: LIMED, align: 'center' }); ctx.restore(); }

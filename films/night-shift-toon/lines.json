@@ -1,105 +1,159 @@
 {
- "total": 43.686,
+ "total": 49.637,
  "scenes": [
   {
    "start": 0.0,
-   "dur": 6.717,
+   "dur": 5.979,
    "lines": [
     {
      "who": "narrator",
-     "text": "Every night at eleven, her phone went quiet. She'd been braiding hair since seven, and she was fast asleep.",
+     "text": "Every night at eleven, her phone went quiet.",
      "start": 0.0,
-     "dur": 5.867
+     "dur": 2.923
+    },
+    {
+     "who": "narrator",
+     "text": "And she was fast asleep.",
+     "start": 3.523,
+     "dur": 1.707
     }
    ]
   },
   {
-   "start": 6.567,
-   "dur": 3.645,
+   "start": 5.829,
+   "dur": 3.545,
    "lines": [
     {
      "who": "narrator",
-     "text": "But inside her phone, a little town stayed awake.",
-     "start": 6.567,
+     "text": "But inside the phone, there was a tiny town.",
+     "start": 5.829,
      "dur": 2.795
     }
    ]
   },
   {
-   "start": 10.061,
-   "dur": 3.829,
+   "start": 9.224,
+   "dur": 3.857,
    "lines": [
     {
      "who": "customer",
      "text": "Hi! Are you open on Saturday? How much for braids?",
-     "start": 10.181,
-     "dur": 2.859
+     "start": 9.344,
+     "dur": 2.987
     }
    ]
   },
   {
-   "start": 13.74,
-   "dur": 7.541,
+   "start": 12.931,
+   "dur": 9.582,
    "lines": [
     {
      "who": "narrator",
-     "text": "Most nights, letters like this waited at the Inbox until morning. And by morning, a lot of them had walked away.",
-     "start": 13.86,
-     "dur": 6.571
+     "text": "The letter knocked at the Inbox.",
+     "start": 13.051,
+     "dur": 1.899
+    },
+    {
+     "who": "narrator",
+     "text": "But the Inbox was closed for the night.",
+     "start": 15.549,
+     "dur": 2.197
+    },
+    {
+     "who": "narrator",
+     "text": "It waited, and waited.",
+     "start": 18.347,
+     "dur": 1.536
+    },
+    {
+     "who": "narrator",
+     "text": "Then it walked away.",
+     "start": 20.483,
+     "dur": 1.28
     }
    ]
   },
   {
-   "start": 21.131,
-   "dur": 2.834,
+   "start": 22.363,
+   "dur": 2.926,
    "lines": [
     {
      "who": "narrator",
      "text": "So the town hired a night shift.",
-     "start": 21.131,
-     "dur": 1.984
+     "start": 22.363,
+     "dur": 2.176
     }
    ]
   },
   {
-   "start": 23.815,
-   "dur": 7.527,
+   "start": 25.139,
+   "dur": 10.699,
    "lines": [
     {
      "who": "narrator",
-     "text": "One opened the letter. One fetched the prices. And the smallest one ran the booking all the way to the Calendar house.",
-     "start": 23.815,
-     "dur": 6.677
+     "text": "The next letter came in at eleven.",
+     "start": 25.139,
+     "dur": 2.176
+    },
+    {
+     "who": "narrator",
+     "text": "One helper opened it.",
+     "start": 27.915,
+     "dur": 1.643
+    },
+    {
+     "who": "narrator",
+     "text": "One ran for the prices.",
+     "start": 30.157,
+     "dur": 1.664
+    },
+    {
+     "who": "narrator",
+     "text": "And the smallest one booked her a Saturday slot.",
+     "start": 32.421,
+     "dur": 2.667
     }
    ]
   },
   {
-   "start": 31.192,
-   "dur": 5.074,
+   "start": 35.688,
+   "dur": 6.089,
    "lines": [
     {
      "who": "narrator",
-     "text": "In the morning, her phone buzzed. Saturday, ten o'clock. Braids. Booked.",
-     "start": 31.192,
-     "dur": 4.224
+     "text": "In the morning, her phone buzzed.",
+     "start": 35.688,
+     "dur": 1.771
+    },
+    {
+     "who": "narrator",
+     "text": "Saturday. Ten o'clock.",
+     "start": 38.059,
+     "dur": 1.685
+    },
+    {
+     "who": "narrator",
+     "text": "Booked.",
+     "start": 40.344,
+     "dur": 0.683
     }
    ]
   },
   {
-   "start": 36.116,
-   "dur": 7.57,
+   "start": 41.627,
+   "dur": 8.01,
    "lines": [
     {
      "who": "narrator",
      "text": "She never found out who answered.",
-     "start": 36.116,
-     "dur": 1.877
+     "start": 41.627,
+     "dur": 2.005
     },
     {
      "who": "narrator",
      "text": "Send this to someone who still answers messages at midnight.",
-     "start": 38.693,
-     "dur": 3.243
+     "start": 44.232,
+     "dur": 3.755
     }
    ]
   }

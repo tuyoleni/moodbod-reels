@@ -2,14 +2,13 @@
  "slug": "2026-12-02-night-shift-toon",
  "format": "story episode 1 (storyteller narration, town inside the phone, midcentury-toon, Moodbod dark/lime)",
  "bg": "dark",
- "voice": "bf_emma",
- "speed": 0.92,
- "gap": 0.7,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "gap": 0.6,
  "voices": {
   "narrator": {
-   "voice": "bf_emma",
-   "speed": 0.92,
-   "lang": "en-gb"
+   "voice": "am_michael",
+   "speed": 1.0
   },
   "customer": {
    "voice": "af_jessica",
@@ -19,12 +18,13 @@
  "scenes": [
   {
    "lines": [
-    "Every night at eleven, her phone went quiet. She'd been braiding hair since seven, and she was fast asleep."
+    "Every night at eleven, her phone went quiet.",
+    "And she was fast asleep."
    ]
   },
   {
    "lines": [
-    "But inside her phone, a little town stayed awake."
+    "But inside the phone, there was a tiny town."
    ]
   },
   {
@@ -37,7 +37,10 @@
   },
   {
    "lines": [
-    "Most nights, letters like this waited at the Inbox until morning. And by morning, a lot of them had walked away."
+    "The letter knocked at the Inbox.",
+    "But the Inbox was closed for the night.",
+    "It waited, and waited.",
+    "Then it walked away."
    ]
   },
   {
@@ -47,12 +50,17 @@
   },
   {
    "lines": [
-    "One opened the letter. One fetched the prices. And the smallest one ran the booking all the way to the Calendar house."
+    "The next letter came in at eleven.",
+    "One helper opened it.",
+    "One ran for the prices.",
+    "And the smallest one booked her a Saturday slot."
    ]
   },
   {
    "lines": [
-    "In the morning, her phone buzzed. Saturday, ten o'clock. Braids. Booked."
+    "In the morning, her phone buzzed.",
+    "Saturday. Ten o'clock.",
+    "Booked."
    ]
   },
   {
