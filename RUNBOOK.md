@@ -125,3 +125,7 @@ Reference: instagram.com/oddfellowstv (refs: assets/refs/oddfellows_covers.jpg).
   - Recurring cast: give Moodbod a cast of tiny helpers who live inside a Windhoek small business's tools (booking-calendar house, WhatsApp post office, receipt-printer bakery). They solve relatable owner problems (missed bookings, lost orders, late invoices). The same cast returns in each episode, but each episode gets a NEW place in the town (rule 2b still holds).
   - Look: hand-drawn ink + watercolour storybook (styles: isometric-picture-book, watercolor, urban-sketch, ink-wash). Characters move. Plain paper backgrounds stay inside the safe area.
   - Alternate this story series with the analytics-led study stories (2h/2j), one each, so we can compare reach and follows.
+
+## 2m. Theme + trial reels (user, 2026-12-01)
+- The 3D wireframe look uses the Moodbod theme: dark #141414 background, off-white #F4F1EA wireframes and text, lime #D6F25A for the key object, the highlight tags and the numbers in subtitles. The user loved this ("beautiful").
+- Trial reels: to pre-test a reel with non-followers, create the container with proxy_execute POST /30701905539399715/media, body {media_type: REELS, video_url, caption, thumb_offset: 2000, trial_params: {graduation_strategy: "SS_PERFORMANCE"}} (the Composio tool has no trial_params field), poll status_code until FINISHED, then INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH. A trial shows is_shared_to_feed=false.
