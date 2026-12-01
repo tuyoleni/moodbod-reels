@@ -322,3 +322,123 @@ def render(sc, dur):
     if punch: world = f"<g style='transform-box:view-box;transform-origin:360px 640px;animation:punch .35s ease-out {punch}s both'>{world}</g>"
     bars = ("<rect width='720' height='104' fill='#000' style='--o:-104px;animation:bar .7s ease-out both'/><rect y='1176' width='720' height='104' fill='#000' style='--o:104px;animation:bar .7s ease-out both'/>") if sc.get("bars", True) else ""
     return (f"<style>{KEY}{camcss}</style><svg width='720' height='1280' viewBox='0 0 720 1280' style='position:absolute;left:0;top:0'>{defs}{world}{bars}</svg>")
+
+
+# --- fast-food drive-thru lane at night: lit menu board, speaker post, order-confirmation screen, car in the lane (generic, no brand marks)
+# sc: dt_mode "spam" (items keep stacking + qty climbs) | "off" (screen dies, board flickers) | "ok" (order read back, confirm tick)
+#     items: list of row labels; qty_seq: list of [t, "x3"]; off_at: seconds
+def _onoff(t0, t1=None):
+    a = f"animation:show .01s linear {t0:.2f}s forwards" + (f", hide .01s linear {t1:.2f}s forwards" if t1 is not None else "")
+    return f"opacity:0;{a}"
+
+def set_drivethru(sc, dur):
+    mode = sc.get("dt_mode", "spam"); off_at = sc.get("off_at", 1.6)
+    g = f"<rect width='{W}' height='{H}' fill='url(#sky)'/>" + (stars(30, 21) if sc.get("sky") != "day" else "")
+    # restaurant building behind (left), with pickup window glow
+    g += drift(1, "<rect x='-60' y='420' width='330' height='480' fill='#1d1a2e'/><rect x='-60' y='400' width='350' height='34' fill='#2c2742'/>"
+               "<rect x='-60' y='434' width='350' height='14' fill='#ffb84d' opacity='.85'/>"
+               "<rect x='40' y='560' width='150' height='120' rx='6' fill='#ffe3a3' opacity='.9'/><rect x='40' y='560' width='150' height='120' rx='6' fill='none' stroke='#0d0b18' stroke-width='8'/><path d='M115 560 V680' stroke='#0d0b18' stroke-width='6'/>"
+               "<path d='M40 690 L-40 900 L280 900 L200 690Z' fill='#ffe3a3' opacity='.10'/>", dur, -14)
+    # lane + curb
+    g += "<path d='M0 880 L720 860 L720 1280 L0 1280Z' fill='#141320'/><path d='M0 880 L720 860' stroke='#ffd23f' stroke-width='5' stroke-dasharray='40 26' opacity='.55'/>"
+    # menu board on posts (right)
+    bx, by, bw, bh = 330, 300, 330, 420
+    flick = "animation:pulse2 .18s steps(2) infinite" if mode == "off" else ""
+    g += f"<rect x='{bx+60}' y='{by+bh}' width='16' height='200' fill='#0b0a14'/><rect x='{bx+bw-76}' y='{by+bh}' width='16' height='200' fill='#0b0a14'/>"
+    g += f"<rect x='{bx-10}' y='{by-10}' width='{bw+20}' height='{bh+20}' rx='14' fill='#0b0a14'/>"
+    g += f"<g style='{flick}'><rect x='{bx}' y='{by}' width='{bw}' height='{bh}' rx='8' fill='#2a1f18'/><ellipse cx='{bx+bw/2}' cy='{by+bh/2}' rx='{bw*.7}' ry='{bh*.6}' fill='#ffcf7a' opacity='.10'/>"
+    for i in range(3):  # three menu columns of item tiles (food photos implied by warm blocks)
+        for j in range(4):
+            x = bx + 18 + i * 104; y = by + 20 + j * 98
+            g += f"<rect x='{x}' y='{y}' width='92' height='86' rx='8' fill='#3b2b20'/><circle cx='{x+46}' cy='{y+34}' r='22' fill='{['#e9a23b','#c9672e','#f3d36b','#d9452b'][(i+j)%4]}' opacity='.9'/><rect x='{x+12}' y='{y+64}' width='68' height='8' rx='4' fill='#f5e6c8' opacity='.7'/>"
+    g += "</g>"
+    if mode == "off":
+        g += f"<rect x='{bx}' y='{by}' width='{bw}' height='{bh}' rx='8' fill='#05040a' style='{_onoff(off_at)}'/>"
+    # speaker post + order screen (centre, big so it reads) -- drawn in front of board
+    sx, sy, sw, sh = 150, sc.get("sy", 470), 300, 360
+    g += f"<rect x='{sx+sw/2-20}' y='{sy+sh}' width='40' height='240' fill='#1a1826'/>"
+    g += f"<rect x='{sx-12}' y='{sy-12}' width='{sw+24}' height='{sh+24}' rx='22' fill='#0d0c16' stroke='#3a3654' stroke-width='3'/>"
+    g += f"<rect x='{sx}' y='{sy}' width='{sw}' height='{sh}' rx='12' fill='#0f1d2e'/>"
+    g += f"<g opacity='.10'><ellipse cx='{sx+sw/2}' cy='{sy+sh/2}' rx='200' ry='240' fill='#7fd0ff' style='animation:pulse2 2s ease-in-out infinite'/></g>"
+    g += f"<text x='{sx+20}' y='{sy+40}' font-size='22' font-weight='800' letter-spacing='2' fill='#7fa7c9' font-family='Inter,sans-serif'>YOUR ORDER</text>"
+    g += icon_at("mic", sx + sw - 50, sy + 16, 30, "#7fe0ff", 2.2, "animation:pulse2 .8s ease-in-out infinite")
+    items = sc.get("items", [])
+    if mode == "spam":
+        for k, (t, lab) in enumerate(items[:6]):
+            y = sy + 60 + k * 38
+            bad = k >= 2
+            g += (f"<g style='opacity:0;animation:fu .25s ease {t:.2f}s both'><rect x='{sx+14}' y='{y}' width='{sw-28}' height='34' rx='6' fill='{'#3a1420' if bad else '#16304a'}'/>"
+                  f"<text x='{sx+26}' y='{y+24}' font-size='21' font-weight='700' fill='{'#ffb3bd' if bad else '#e8f6ff'}' font-family='Inter,sans-serif'>{lab}</text></g>")
+        # qty badge climbing
+        seq = sc.get("qty_seq", [])
+        for k, (t, q) in enumerate(seq):
+            t1 = seq[k + 1][0] if k + 1 < len(seq) else None
+            g += f"<g style='{_onoff(t, t1)}'><rect x='{sx+sw-130}' y='{sy+sh-66}' width='116' height='52' rx='26' fill='#ff3b4f'/><text x='{sx+sw-72}' y='{sy+sh-30}' text-anchor='middle' font-size='30' font-weight='900' fill='#fff' font-family='Inter,sans-serif'>{q}</text></g>"
+        g += f"<text x='{sx+20}' y='{sy+sh-30}' font-size='22' font-weight='800' fill='#7fa7c9' font-family='Inter,sans-serif'>NUGGETS</text>"
+    elif mode == "off":
+        for k, (t, lab) in enumerate(items[:4]):
+            y = sy + 64 + k * 40
+            g += f"<g style='{_onoff(0, off_at)}'><rect x='{sx+14}' y='{y}' width='{sw-28}' height='34' rx='6' fill='#16304a'/><text x='{sx+26}' y='{y+24}' font-size='21' font-weight='700' fill='#e8f6ff' font-family='Inter,sans-serif'>{lab}</text></g>"
+        g += f"<g style='{_onoff(off_at)}'><rect x='{sx}' y='{sy}' width='{sw}' height='{sh}' rx='12' fill='#030306'/>{icon_at('power-off', sx+sw/2-46, sy+sh/2-80, 92, '#ff4a5a', 2)}<text x='{sx+sw/2}' y='{sy+sh/2+60}' text-anchor='middle' font-size='34' font-weight='900' letter-spacing='3' fill='#ff4a5a' font-family='Inter,sans-serif'>AI OFF</text></g>"
+        g += f"<rect width='{W}' height='{H}' fill='#ff2a3d' style='opacity:0;animation:flash .6s ease-out {off_at:.2f}s both'/>"
+    else:  # ok: read-back + confirm
+        for k, (t, lab) in enumerate(items[:4]):
+            y = sy + 64 + k * 44
+            g += f"<g style='opacity:0;animation:fu .3s ease {t:.2f}s both'><rect x='{sx+14}' y='{y}' width='{sw-28}' height='38' rx='6' fill='#16304a'/><text x='{sx+26}' y='{y+27}' font-size='22' font-weight='700' fill='#e8f6ff' font-family='Inter,sans-serif'>{lab}</text></g>"
+        ct = sc.get("confirm_at", 2.0)
+        g += (f"<g style='opacity:0;animation:pop .45s ease {ct:.2f}s both'><rect x='{sx+14}' y='{sy+sh-86}' width='{sw-28}' height='68' rx='34' fill='#1FA855'/>"
+              f"{icon_at('circle-check', sx+34, sy+sh-74, 44, '#fff', 2.4)}<text x='{sx+90}' y='{sy+sh-41}' font-size='28' font-weight='900' fill='#fff' font-family='Inter,sans-serif'>Correct?  YES</text></g>")
+    return g
+
+def front_drivethru(sc):
+    # car in the lane, side view, window open (people drawn behind show through)
+    cx = sc.get("car_x", -60); cy = sc.get("car_y", 900); col = sc.get("car_col", "#2d6fb0")
+    body = (f"M{cx} {cy+150} Q{cx} {cy+70} {cx+60} {cy+60} L{cx+140} {cy+60} L{cx+210} {cy-20} L{cx+420} {cy-20} L{cx+500} {cy+60} L{cx+560} {cy+70} Q{cx+600} {cy+80} {cx+600} {cy+150} L{cx+600} {cy+190} L{cx} {cy+190}Z"
+            f" M{cx+225} {cy+0} L{cx+410} {cy+0} L{cx+470} {cy+62} L{cx+175} {cy+62}Z")
+    g = (f"<g style='animation:carin 1.1s cubic-bezier(.2,.8,.2,1) both'><path d='{body}' fill='{col}' fill-rule='evenodd' stroke='#0b0a14' stroke-width='5'/>"
+         f"<path d='M{cx+175} {cy+62} L{cx+225} {cy} L{cx+410} {cy} L{cx+470} {cy+62}' fill='none' stroke='#0b0a14' stroke-width='5'/>"
+         f"<rect x='{cx+300}' y='{cy+90}' width='40' height='8' rx='4' fill='#0b0a14' opacity='.6'/>"
+         f"<circle cx='{cx+140}' cy='{cy+190}' r='52' fill='#0b0a14'/><circle cx='{cx+140}' cy='{cy+190}' r='22' fill='#8a8ca3'/>"
+         f"<circle cx='{cx+470}' cy='{cy+190}' r='52' fill='#0b0a14'/><circle cx='{cx+470}' cy='{cy+190}' r='22' fill='#8a8ca3'/>"
+         f"<path d='M{cx+585} {cy+100} l40 -10 l0 30z' fill='#fff3c4' opacity='.9'/><path d='M{cx+620} {cy+90} L{cx+900} {cy+30} L{cx+900} {cy+200} L{cx+620} {cy+120}Z' fill='#fff3c4' opacity='.10'/>"
+         f"<rect x='{cx+560}' y='{cy+150}' width='40' height='20' rx='4' fill='#ff3b4f' opacity='.0'/></g>")
+    return g + "<style>@keyframes carin{from{transform:translateX(-260px)}to{transform:none}}</style>"
+
+# --- fast-food kitchen: stainless wall, heat lamps over the pass, ticket rail with printed orders, fryers
+# sc: tickets: [{"lines":[...], "d":t, "bad":bool}], lamp ("#ff9a3c")
+def set_kitchen(sc, dur):
+    warm = sc.get("sky") == "warm"
+    g = f"<rect width='{W}' height='{H}' fill='{'#2a2233' if warm else '#1a1c24'}'/>"
+    for y in range(120, 760, 48):  # tiled wall
+        for x in range(-20 + (24 if (y // 48) % 2 else 0), 740, 96):
+            g += f"<rect x='{x}' y='{y}' width='92' height='44' rx='3' fill='{'#3a3146' if warm else '#262a36'}'/>"
+    # hood
+    g += "<path d='M-20 60 L740 60 L700 180 L20 180Z' fill='#545a6b'/><rect x='20' y='176' width='680' height='10' fill='#3c4150'/>"
+    # heat lamps glow
+    lc = sc.get("lamp", "#ff9a3c")
+    for lx in (150, 360, 570):
+        g += f"<rect x='{lx-40}' y='186' width='80' height='16' rx='6' fill='#2b2f3b'/><g opacity='.13'><path d='M{lx-36} 202 L{lx-130} 600 L{lx+130} 600 L{lx+36} 202Z' fill='{lc}' style='animation:pulse2 {1.8+lx/600:.1f}s ease-in-out infinite'/></g>"
+    # ticket rail
+    ry = sc.get("rail_y", 430); g += f"<rect x='40' y='{ry-4}' width='640' height='14' rx='4' fill='#b8bfd1'/>"
+    for k, tk in enumerate(sc.get("tickets", [])):
+        x = tk.get("x", 70 + k * 150); d = tk.get("d", .3 + k * .4); bad = tk.get("bad", False)
+        h = 60 + 40 * len(tk["lines"])
+        g += (f"<g style='transform-origin:{x+65}px {ry}px;transform-box:view-box;animation:tkt .5s cubic-bezier(.2,.8,.2,1) {d:.2f}s both'><g style='transform-origin:{x+65}px {ry}px;transform-box:view-box;animation:wob {2+k*.3:.1f}s ease-in-out {d+.5:.2f}s infinite'>"
+              f"<path d='M{x} {ry} h130 v{h} l-13 10 l-13 -10 l-13 10 l-13 -10 l-13 10 l-13 -10 l-13 10 l-13 -10 l-13 10 l-13 -10z' fill='#fbf8ef' stroke='#111' stroke-width='2'/>"
+              f"<text x='{x+12}' y='{ry+32}' font-size='16' font-weight='800' fill='#555' font-family='monospace'>#{482+k}</text>")
+        for j, ln in enumerate(tk["lines"]):
+            g += f"<text x='{x+12}' y='{ry+66+j*40}' font-size='21' font-weight='800' fill='{'#d4202f' if bad and j>0 else '#111'}' font-family='Inter,sans-serif'>{ln}</text>"
+        if bad: g += icon_at("circle-x", x + 84, ry + 6, 38, "#d4202f", 2.6)
+        if tk.get("ok"): g += icon_at("circle-check", x + 84, ry + 6, 38, "#1c8a4c", 2.6)
+        g += "</g></g>"
+    # counter / pass (steel) and fryers below
+    g += "<rect x='-20' y='760' width='760' height='520' fill='#2b2f3b'/><rect x='-20' y='752' width='760' height='16' fill='#c9cfdc'/>"
+    for fx in (60, 260, 460):
+        g += f"<rect x='{fx}' y='820' width='190' height='300' rx='8' fill='#3a3f4d' stroke='#1b1e26' stroke-width='4'/><rect x='{fx+20}' y='800' width='150' height='34' rx='6' fill='#1b1e26'/><rect x='{fx+30}' y='806' width='130' height='18' fill='{lc}' opacity='.5'/>"
+    # steam
+    r = random.Random(31)
+    g += "<g opacity='.12'>" + "".join(f"<circle cx='{r.randint(80,640)}' cy='{r.randint(700,800)}' r='{r.randint(10,24)}' fill='#fff' style='animation:ember {r.uniform(2.5,4):.1f}s ease-out -{r.uniform(0,3):.1f}s infinite'/>" for _ in range(14)) + "</g>"
+    return g + "<style>@keyframes tkt{from{opacity:0;transform:translateY(-120px) rotate(-12deg)}to{opacity:1;transform:none}}</style>"
+
+SETS["drivethru"] = (set_drivethru, front_drivethru)
+SETS["kitchen"] = (set_kitchen, None)

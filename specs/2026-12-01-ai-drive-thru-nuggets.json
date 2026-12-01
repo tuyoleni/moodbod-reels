@@ -1,0 +1,606 @@
+{
+ "slug": "2026-12-01-ai-drive-thru-nuggets",
+ "format": "cinema",
+ "bg": "dark",
+ "voice": "af_bella",
+ "cine": true,
+ "scenes": [
+  {
+   "type": "cinema",
+   "set": "drivethru",
+   "sky": "night",
+   "dt_mode": "spam",
+   "lines": [
+    "Over a hundred drive-thrus. One AI that wouldn't stop adding nuggets.",
+    "The customers begged it to stop. It added more."
+   ],
+   "headline": "It wouldn't stop|adding [[nuggets.]]",
+   "items": [
+    [
+     0.3,
+     "Nuggets"
+    ],
+    [
+     0.9,
+     "Sweet tea"
+    ],
+    [
+     1.6,
+     "+ Nuggets"
+    ],
+    [
+     2.3,
+     "+ Nuggets"
+    ],
+    [
+     3.0,
+     "+ Nuggets"
+    ],
+    [
+     3.6,
+     "+ Nuggets"
+    ],
+    [
+     4.2,
+     "+ Nuggets"
+    ]
+   ],
+   "qty_seq": [
+    [
+     0.3,
+     "x1"
+    ],
+    [
+     1.6,
+     "x2"
+    ],
+    [
+     2.3,
+     "x4"
+    ],
+    [
+     3.0,
+     "x7"
+    ],
+    [
+     3.6,
+     "x11"
+    ],
+    [
+     4.2,
+     "x16"
+    ],
+    [
+     4.8,
+     "x24"
+    ]
+   ],
+   "cast": [
+    {
+     "x": 120,
+     "y": 873,
+     "s": 1.7,
+     "skin": "b",
+     "shirt": "red",
+     "hair": "short",
+     "expr": "grin",
+     "expr2": "shock",
+     "expr2_at": 3.0,
+     "d": 0.6
+    },
+    {
+     "x": 255,
+     "y": 873,
+     "s": 1.7,
+     "skin": "e",
+     "shirt": "lav",
+     "hair": "long",
+     "expr": "smile",
+     "expr2": "shock",
+     "expr2_at": 3.6,
+     "d": 0.7,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    {
+     "k": "text",
+     "text": "STOP!",
+     "x": 480,
+     "y": 900,
+     "size": 96,
+     "col": "#ff4a5a",
+     "d": 2.4,
+     "rot": 8
+    },
+    {
+     "k": "flash",
+     "d": 4.2,
+     "col": "#ff4a5a"
+    }
+   ],
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.18,
+     20,
+     30
+    ],
+    "o": [
+     300,
+     560
+    ]
+   },
+   "sfx": [
+    {
+     "k": "pop",
+     "t": 0.3
+    },
+    {
+     "k": "pop",
+     "t": 1.6,
+     "f": 600
+    },
+    {
+     "k": "pop",
+     "t": 2.3,
+     "f": 680
+    },
+    {
+     "k": "pop",
+     "t": 3.0,
+     "f": 760
+    },
+    {
+     "k": "pop",
+     "t": 3.6,
+     "f": 840
+    },
+    {
+     "k": "pop",
+     "t": 4.2,
+     "f": 920
+    },
+    {
+     "k": "buzz",
+     "t": 4.8,
+     "f": 110,
+     "d": 0.5
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "kitchen",
+   "sky": "alert",
+   "tone": "bad",
+   "lamp": "#ff4a5a",
+   "lines": [
+    "Other clips showed ice cream with ketchup and butter.",
+    "And orders taken from the wrong car."
+   ],
+   "headline": "Ice cream. Ketchup.|[[Butter.]]",
+   "tickets": [
+    {
+     "lines": [
+      "Ice cream",
+      "+ Ketchup",
+      "+ Butter"
+     ],
+     "d": 0.4,
+     "bad": true
+    },
+    {
+     "lines": [
+      "Burger",
+      "+ Butter"
+     ],
+     "d": 1.3,
+     "bad": true
+    },
+    {
+     "lines": [
+      "Lane 2",
+      "order"
+     ],
+     "d": 3.0,
+     "bad": true
+    },
+    {
+     "lines": [
+      "Lane 3",
+      "order"
+     ],
+     "d": 3.5,
+     "bad": true
+    }
+   ],
+   "cast": [
+    {
+     "x": 380,
+     "y": 600,
+     "s": 1.9,
+     "skin": "a",
+     "shirt": "white",
+     "hair": "short",
+     "expr": "calm",
+     "expr2": "shock",
+     "expr2_at": 1.2,
+     "d": 0.2,
+     "sweat": true
+    }
+   ],
+   "fx": [
+    {
+     "k": "alert"
+    },
+    {
+     "k": "text",
+     "text": "EH?!",
+     "x": 220,
+     "y": 700,
+     "size": 110,
+     "col": "#ffd23f",
+     "d": 1.3,
+     "rot": -10
+    }
+   ],
+   "lt": {
+    "tag": "OTHER VIRAL CLIPS",
+    "text": "Wrong items. Wrong car.",
+    "d": 3.4
+   },
+   "cam": {
+    "from": [
+     1.3,
+     0,
+     -40
+    ],
+    "to": [
+     1.0,
+     0,
+     0
+    ],
+    "o": [
+     360,
+     420
+    ]
+   },
+   "punch": 1.3,
+   "sfx": [
+    {
+     "k": "thud",
+     "t": 0.4,
+     "f": 60
+    },
+    {
+     "k": "thud",
+     "t": 1.3,
+     "f": 55
+    },
+    {
+     "k": "buzz",
+     "t": 3.0,
+     "f": 130,
+     "d": 0.3
+    },
+    {
+     "k": "buzz",
+     "t": 3.5,
+     "f": 120,
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "boardroom",
+   "sky": "dusk",
+   "screen": "100+",
+   "lines": [
+    "This was McDonald's, testing voice AI with IBM since 2021.",
+    "In more than one hundred drive-thrus."
+   ],
+   "headline": "A test in|[[100+]] drive-thrus.",
+   "cast": [
+    {
+     "x": 200,
+     "y": 470,
+     "s": 2.0,
+     "skin": "d",
+     "shirt": "suit",
+     "hair": "short",
+     "tie": "#e5322d",
+     "expr": "calm",
+     "expr2": "worried",
+     "expr2_at": 3.2,
+     "d": 0.3,
+     "sil": true,
+     "reveal": 1.0
+    }
+   ],
+   "lt": {
+    "tag": "SINCE 2021",
+    "text": "McDonald's + IBM voice ordering",
+    "d": 1.6
+   },
+   "cam": {
+    "from": [
+     1.0,
+     -20,
+     0
+    ],
+    "to": [
+     1.14,
+     20,
+     -10
+    ],
+    "o": [
+     360,
+     600
+    ]
+   },
+   "sfx": [
+    {
+     "k": "beat",
+     "t": 0.2,
+     "n": 3,
+     "gap": 0.7
+    },
+    {
+     "k": "ding",
+     "t": 3.2,
+     "f": 880
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "drivethru",
+   "sky": "alert",
+   "dt_mode": "off",
+   "off_at": 2.3,
+   "car_x": 200,
+   "car_col": "#6b6f86",
+   "items": [
+    [
+     0,
+     "Nuggets"
+    ],
+    [
+     0,
+     "Fries"
+    ],
+    [
+     0,
+     "Cola"
+    ]
+   ],
+   "lines": [
+    "Then in June 2024, a memo to franchisees.",
+    "Switch it off by the twenty-sixth of July."
+   ],
+   "headline": "Switched off by|[[26 July 2024.]]",
+   "lt": {
+    "tag": "MEMO TO FRANCHISEES",
+    "text": "Test ends at all locations",
+    "d": 3.2
+   },
+   "fx": [
+    {
+     "k": "rain"
+    }
+   ],
+   "cam": {
+    "from": [
+     1.25,
+     30,
+     0
+    ],
+    "to": [
+     1.0,
+     0,
+     0
+    ],
+    "o": [
+     300,
+     560
+    ]
+   },
+   "punch": 2.3,
+   "sfx": [
+    {
+     "k": "beat",
+     "t": 0.2,
+     "n": 3,
+     "gap": 0.6
+    },
+    {
+     "k": "thud",
+     "t": 2.3,
+     "f": 45,
+     "d": 1.1
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "kitchen",
+   "sky": "warm",
+   "lamp": "#ffb36b",
+   "lines": [
+    "If a bot takes orders on your WhatsApp, make it read the order back.",
+    "The customer taps yes before the kitchen starts."
+   ],
+   "headline": "Read it back.|Then [[cook.]]",
+   "tickets": [
+    {
+     "lines": [
+      "2 Burgers",
+      "1 Coke"
+     ],
+     "d": 4.6,
+     "ok": true,
+     "x": 120
+    }
+   ],
+   "cast": [
+    {
+     "x": 395,
+     "y": 560,
+     "s": 1.95,
+     "skin": "c",
+     "shirt": "lime",
+     "hair": "bun",
+     "pose": "phone",
+     "expr": "calm",
+     "expr2": "grin",
+     "expr2_at": 4.5,
+     "d": 0.2,
+     "glow": "#ffb36b"
+    }
+   ],
+   "fx": [
+    {
+     "k": "bubbles",
+     "x": 95,
+     "y": 640,
+     "w": 290,
+     "msgs": [
+      {
+       "from": "bot",
+       "text": "2 burgers, 1 Coke. Correct?",
+       "d": 1.2
+      },
+      {
+       "from": "me",
+       "text": "Yes ✓",
+       "d": 3.4
+      }
+     ]
+    },
+    {
+     "k": "flash",
+     "d": 4.6,
+     "col": "#fff3d0"
+    }
+   ],
+   "lt": {
+    "tag": "FOR YOUR BUSINESS",
+    "text": "Bot reads back. Customer confirms.",
+    "d": 5.2
+   },
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.14,
+     -10,
+     0
+    ],
+    "o": [
+     300,
+     420
+    ]
+   },
+   "sfx": [
+    {
+     "k": "pop",
+     "t": 1.2
+    },
+    {
+     "k": "pop",
+     "t": 3.4,
+     "f": 700
+    },
+    {
+     "k": "ding",
+     "t": 4.6,
+     "f": 1319
+    }
+   ]
+  },
+  {
+   "type": "cinema",
+   "set": "drivethru",
+   "sky": "dusk",
+   "dt_mode": "ok",
+   "confirm_at": 2.0,
+   "car_col": "#d9452b",
+   "items": [
+    [
+     0.4,
+     "2 Burgers"
+    ],
+    [
+     0.8,
+     "1 Coke"
+    ]
+   ],
+   "lines": [
+    "So who checks your bot's orders, before your kitchen does?"
+   ],
+   "headline": "Who checks your|[[bot's orders?]]",
+   "cast": [
+    {
+     "x": 170,
+     "y": 873,
+     "s": 1.7,
+     "skin": "a",
+     "shirt": "teal",
+     "hair": "afro",
+     "expr": "calm",
+     "expr2": "grin",
+     "expr2_at": 2.0,
+     "d": 0.6
+    }
+   ],
+   "fx": [
+    {
+     "k": "flash",
+     "d": 2.0,
+     "col": "#fff3d0"
+    }
+   ],
+   "cam": {
+    "from": [
+     1.0,
+     0,
+     20
+    ],
+    "to": [
+     1.4,
+     0,
+     0
+    ],
+    "o": [
+     300,
+     520
+    ]
+   },
+   "sfx": [
+    {
+     "k": "pop",
+     "t": 0.4
+    },
+    {
+     "k": "pop",
+     "t": 0.8
+    },
+    {
+     "k": "ding",
+     "t": 2.0,
+     "f": 1047
+    }
+   ]
+  }
+ ],
+ "caption": "Customers asked the drive-thru AI to stop. It kept adding nuggets.\n\nFrom 2021, McDonald's tested IBM's voice AI for drive-thru orders in more than 100 US restaurants. Viral clips showed it adding order after order of nuggets, putting ketchup and butter on ice cream, and picking up orders from the wrong car. In June 2024 a memo to franchisees said the test would end at all locations by 26 July 2024.\n\nThe lesson for small businesses in Windhoek: if a bot takes orders on your WhatsApp or website, make it read the order back and let the customer tap \"yes\" before your kitchen starts. That one step catches most mistakes before they cost you food and a customer.\n\nWho checks your bot's orders before your kitchen does? DM us the word CONFIRM and we'll show you how an order read-back works.\n\n#moodbod #aiautomation #whatsappbusiness #smallbusinessnamibia #windhoek\n\nSources: AP via ABC News (June 2024); Al Jazeera (19 June 2024); Deseret News (17 June 2024, citing Restaurant Business); Futurism."
+}
