@@ -1,0 +1,19 @@
+{
+ "slug": "2026-12-02-night-shift-toon",
+ "format": "story episode 1 (Oddfellows-style story series, midcentury-toon, Moodbod dark/lime)",
+ "bg": "dark",
+ "voice": "af_heart",
+ "gap": 0.75,
+ "voices": {"narrator": {"voice": "af_heart"}, "customer": {"voice": "af_jessica", "speed": 1.0}},
+ "scenes": [
+  {"lines": ["Windhoek. Eleven at night. Ndapewa closed her salon at five."]},
+  {"lines": [{"who": "customer", "t": "Hi! Are you open on Saturday? How much for braids?"}]},
+  {"lines": ["The message lands in her inbox. Ndapewa is asleep."]},
+  {"lines": ["By the time she sees it, the customer has booked somewhere else."]},
+  {"lines": ["So what if her shop had a night shift?"]},
+  {"lines": ["Now a message at eleven gets an answer. The prices, the open slots, and a booking."]},
+  {"lines": ["Ndapewa wakes up to three new bookings she never had to answer."]},
+  {"lines": ["Send this to the owner who still answers WhatsApp at midnight."]}
+ ],
+ "caption": "Eleven at night is when your customers finally have time to ask.\n\nEpisode 1 of a little story series about the tiny helpers who keep a small business running after the lights go off. Ndapewa closes her salon at five. Her customers message at eleven, ask the price, ask for Saturday, and if nobody answers, they book wherever replies first.\n\nSo we gave her shop a night shift: a WhatsApp assistant that sends the price list, shows the open slots and books the appointment while she sleeps.\n\nSend this to the owner who still answers WhatsApp at midnight.\n\nWant a night shift for your business in Windhoek? DM us the word NIGHT.\n\nNdapewa and the town are made up for this story; the 11pm messages are not. Voices are AI."
+}

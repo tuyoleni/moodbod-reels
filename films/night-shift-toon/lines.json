@@ -1,0 +1,101 @@
+{
+ "total": 34.703,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.804,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Windhoek. Eleven at night. Ndapewa closed her salon at five.",
+     "start": 0.0,
+     "dur": 3.904
+    }
+   ]
+  },
+  {
+   "start": 4.654,
+   "dur": 4.007,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Hi! Are you open on Saturday? How much for braids?",
+     "start": 4.774,
+     "dur": 2.987
+    }
+   ]
+  },
+  {
+   "start": 8.511,
+   "dur": 4.433,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The message lands in her inbox. Ndapewa is asleep.",
+     "start": 8.631,
+     "dur": 3.413
+    }
+   ]
+  },
+  {
+   "start": 12.794,
+   "dur": 4.1,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "By the time she sees it, the customer has booked somewhere else.",
+     "start": 12.794,
+     "dur": 3.2
+    }
+   ]
+  },
+  {
+   "start": 16.744,
+   "dur": 2.777,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "So what if her shop had a night shift?",
+     "start": 16.744,
+     "dur": 1.877
+    }
+   ]
+  },
+  {
+   "start": 19.371,
+   "dur": 6.105,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Now a message at eleven gets an answer. The prices, the open slots, and a booking.",
+     "start": 19.371,
+     "dur": 5.205
+    }
+   ]
+  },
+  {
+   "start": 25.327,
+   "dur": 4.505,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Ndapewa wakes up to three new bookings she never had to answer.",
+     "start": 25.327,
+     "dur": 3.605
+    }
+   ]
+  },
+  {
+   "start": 29.682,
+   "dur": 5.021,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the owner who still answers WhatsApp at midnight.",
+     "start": 29.682,
+     "dur": 3.221
+    }
+   ]
+  }
+ ]
+}
