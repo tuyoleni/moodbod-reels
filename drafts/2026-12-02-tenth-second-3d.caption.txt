@@ -1,0 +1,11 @@
+A tenth of a second made shoppers spend more.
+
+Google commissioned a study, carried out by 55 and Deloitte, across 37 European and American brands and more than 30 million mobile sessions over 30 days at the end of 2019. Every page in the customer journey was made 0.1 seconds faster on four speed measures, with no redesigns. Retail shoppers spent 9.2% more, travel bookings improved about 10%, and 21.6% more people reached the form submission page on lead-generation sites. These are observed results from 2019 mobile data, not a controlled experiment.
+
+If your website feels slow on a phone, you're paying for it every day.
+
+That's what we build at Moodbod: fast websites and booking pages that load before customers give up.
+
+DM us the word SPEED and we'll show you where to start.
+
+Source: "Milliseconds Make Millions", Deloitte / 55 for Google (2020), summarised at web.dev/case-studies/milliseconds-make-millions.

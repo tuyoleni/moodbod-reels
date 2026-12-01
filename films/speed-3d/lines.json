@@ -1,0 +1,113 @@
+{
+ "total": 40.245,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.961,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Make your website 0.1 seconds faster, and shoppers spend 9% more.",
+     "start": 0.0,
+     "dur": 4.651
+    }
+   ]
+  },
+  {
+   "start": 4.811,
+   "dur": 8.235,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Google and Deloitte tracked 37 brands and 30 million visits.",
+     "start": 4.811,
+     "dur": 3.691
+    },
+    {
+     "who": "narrator",
+     "text": "Every page got just 0.1 seconds faster. Nothing else changed.",
+     "start": 8.661,
+     "dur": 4.075
+    }
+   ]
+  },
+  {
+   "start": 12.896,
+   "dur": 7.179,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Retail shoppers spent 9% more.",
+     "start": 12.896,
+     "dur": 1.899
+    },
+    {
+     "who": "narrator",
+     "text": "Travel bookings rose 10%.",
+     "start": 14.955,
+     "dur": 1.749
+    },
+    {
+     "who": "narrator",
+     "text": "And 22% more people reached the sign-up form.",
+     "start": 16.864,
+     "dur": 2.901
+    }
+   ]
+  },
+  {
+   "start": 19.925,
+   "dur": 6.779,
+   "lines": [
+    {
+     "who": "guest",
+     "text": "Why is this still loading?",
+     "start": 20.045,
+     "dur": 1.643
+    },
+    {
+     "who": "guest",
+     "text": "Forget it. Next one.",
+     "start": 21.848,
+     "dur": 1.429
+    },
+    {
+     "who": "narrator",
+     "text": "Nobody notices a tenth of a second. Wallets do.",
+     "start": 23.557,
+     "dur": 2.837
+    }
+   ]
+  },
+  {
+   "start": 26.555,
+   "dur": 9.643,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "If your website feels slow on a phone, you're paying for it every day.",
+     "start": 26.555,
+     "dur": 3.499
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod: fast websites and booking pages that load before customers give up.",
+     "start": 30.213,
+     "dur": 5.675
+    }
+   ]
+  },
+  {
+   "start": 36.048,
+   "dur": 4.197,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend whose website takes forever to load.",
+     "start": 36.048,
+     "dur": 2.987
+    }
+   ]
+  }
+ ]
+}

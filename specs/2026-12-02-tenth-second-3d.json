@@ -1,0 +1,75 @@
+{
+ "slug": "2026-12-02-tenth-second-3d",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "guest": {
+   "voice": "af_jessica",
+   "speed": 1.08
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "t": "Make your website one tenth of a second faster, and shoppers spend nine percent more.",
+     "show": "Make your website 0.1 seconds faster, and shoppers spend 9% more."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Google and Deloitte tracked thirty seven brands and thirty million visits.",
+     "show": "Google and Deloitte tracked 37 brands and 30 million visits."
+    },
+    {
+     "t": "Every page got just a tenth of a second faster. Nothing else changed.",
+     "show": "Every page got just 0.1 seconds faster. Nothing else changed."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Retail shoppers spent nine percent more.",
+     "show": "Retail shoppers spent 9% more."
+    },
+    {
+     "t": "Travel bookings rose ten percent.",
+     "show": "Travel bookings rose 10%."
+    },
+    {
+     "t": "And twenty two percent more people reached the sign up form.",
+     "show": "And 22% more people reached the sign-up form."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "guest",
+     "t": "Why is this still loading?"
+    },
+    {
+     "who": "guest",
+     "t": "Forget it. Next one."
+    },
+    "Nobody notices a tenth of a second. Wallets do."
+   ]
+  },
+  {
+   "lines": [
+    "If your website feels slow on a phone, you're paying for it every day.",
+    "That's what we build at Moodbod: fast websites and booking pages that load before customers give up."
+   ]
+  },
+  {
+   "lines": [
+    "Send this to the friend whose website takes forever to load."
+   ]
+  }
+ ],
+ "caption": "A tenth of a second made shoppers spend more.\n\nGoogle commissioned a study, carried out by 55 and Deloitte, across 37 European and American brands and more than 30 million mobile sessions over 30 days at the end of 2019. Every page in the customer journey was made 0.1 seconds faster on four speed measures, with no redesigns. Retail shoppers spent 9.2% more, travel bookings improved about 10%, and 21.6% more people reached the form submission page on lead-generation sites. These are observed results from 2019 mobile data, not a controlled experiment.\n\nIf your website feels slow on a phone, you're paying for it every day.\n\nThat's what we build at Moodbod: fast websites and booking pages that load before customers give up.\n\nDM us the word SPEED and we'll show you where to start.\n\nSource: \"Milliseconds Make Millions\", Deloitte / 55 for Google (2020), summarised at web.dev/case-studies/milliseconds-make-millions."
+}
