@@ -49,3 +49,6 @@ Animations must be well defined, relatable, hook-full. Reuse: real study, real n
 
 ## Analysis note 2026-12-02 (data-backed, weak n)
 Instagram API: study stories (jam 1628, cafeteria 1913, crossing button 1534, decoy-3d 1304 views) beat tech-outage character-scenes (median 148, 0 saves/shares). Supports the "study story" rule; outage-explainer topics are not earning reach. Also: many log.md permalinks (24 Nov - 1 Dec) are missing from the API feed; verify they actually published.
+
+## Analysis note 2026-12-03 (data-backed, weak n)
+The "3d wireframe = winning format" label in log.md is not supported: 3D n=5 median 147 views (car-wash 136, reply 156, tenth 122, price 147) vs character-scene 161; only decoy (1379) broke out. Winners share a viewer-is-the-subject everyday hook and 17-19s avg watch, not a look. Dec 1-2 3D posts were batched after midnight local, which confounds this.
