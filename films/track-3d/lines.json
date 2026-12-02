@@ -1,0 +1,125 @@
+{
+ "total": 36.045,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.681,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Your customers aren't impatient. They just can't see what's happening.",
+     "start": 0.0,
+     "dur": 3.371
+    }
+   ]
+  },
+  {
+   "start": 3.531,
+   "dur": 6.358,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "In 2008, Domino's put 5 lights on its website.",
+     "start": 3.531,
+     "dur": 3.648
+    },
+    {
+     "who": "narrator",
+     "text": "Order placed. Prep. Oven. Box. Out the door.",
+     "start": 7.339,
+     "dur": 2.24
+    }
+   ]
+  },
+  {
+   "start": 9.739,
+   "dur": 4.097,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Same pizza. Same oven. Same driver.",
+     "start": 9.739,
+     "dur": 2.176
+    },
+    {
+     "who": "narrator",
+     "text": "But now you could watch it move.",
+     "start": 12.075,
+     "dur": 1.451
+    }
+   ]
+  },
+  {
+   "start": 13.685,
+   "dur": 5.675,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "1 million people used it in under 2 months.",
+     "start": 13.685,
+     "dur": 2.197
+    },
+    {
+     "who": "narrator",
+     "text": "It has now followed 1.8 billion orders.",
+     "start": 16.043,
+     "dur": 3.008
+    }
+   ]
+  },
+  {
+   "start": 19.211,
+   "dur": 2.401,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Waiting feels shorter when you can see the work.",
+     "start": 19.211,
+     "dur": 2.091
+    }
+   ]
+  },
+  {
+   "start": 21.461,
+   "dur": 10.75,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Hi! Is my order ready yet?",
+     "start": 21.581,
+     "dur": 1.899
+    },
+    {
+     "who": "owner",
+     "text": "Sorry, let me check.",
+     "start": 23.76,
+     "dur": 1.451
+    },
+    {
+     "who": "narrator",
+     "text": "Every 'is it ready?' message is a customer who can't see.",
+     "start": 25.491,
+     "dur": 2.624
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod: order pages that show every step.",
+     "start": 28.275,
+     "dur": 3.627
+    }
+   ]
+  },
+  {
+   "start": 32.061,
+   "dur": 3.983,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who answers 'is it ready?' all day.",
+     "start": 32.061,
+     "dur": 2.773
+    }
+   ]
+  }
+ ]
+}

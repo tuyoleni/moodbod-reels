@@ -1,0 +1,40 @@
+{
+ "slug": "2026-12-03-pizza-tracker-3d",
+ "format": "3d wireframe",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "owner": {"voice": "bm_george", "speed": 1.0},
+  "customer": {"voice": "af_jessica", "speed": 1.04, "fx": "phone"}
+ },
+ "scenes": [
+  {"lines": [
+   {"t": "Your customers aren't impatient. They just can't see what's happening.", "show": "Your customers aren't impatient. They just can't see what's happening."}
+  ]},
+  {"lines": [
+   {"t": "In two thousand and eight, Domino's put five lights on its website.", "show": "In 2008, Domino's put 5 lights on its website."},
+   {"t": "Order placed. Prep. Oven. Box. Out the door.", "show": "Order placed. Prep. Oven. Box. Out the door."}
+  ]},
+  {"lines": [
+   {"t": "Same pizza. Same oven. Same driver.", "show": "Same pizza. Same oven. Same driver."},
+   {"t": "But now you could watch it move.", "show": "But now you could watch it move."}
+  ]},
+  {"lines": [
+   {"t": "A million people used it in under two months.", "show": "1 million people used it in under 2 months."},
+   {"t": "It has now followed more than one point eight billion orders.", "show": "It has now followed 1.8 billion orders."}
+  ]},
+  {"lines": [
+   {"t": "Waiting feels shorter when you can see the work.", "show": "Waiting feels shorter when you can see the work."}
+  ]},
+  {"lines": [
+   {"who": "customer", "t": "Hi! Is my order ready yet?", "show": "Hi! Is my order ready yet?"},
+   {"who": "owner", "t": "Sorry, let me check.", "show": "Sorry, let me check."},
+   {"t": "Every 'is it ready' message is a customer who can't see.", "show": "Every 'is it ready?' message is a customer who can't see."},
+   {"t": "That's what we build at Moodbod: order pages that show every step.", "show": "That's what we build at Moodbod: order pages that show every step."}
+  ]},
+  {"lines": [
+   {"t": "Send this to the friend who answers 'is it ready' all day.", "show": "Send this to the friend who answers 'is it ready?' all day."}
+  ]}
+ ]
+}
