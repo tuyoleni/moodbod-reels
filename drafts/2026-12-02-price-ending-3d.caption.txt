@@ -1,0 +1,11 @@
+The price that sold best wasn't the cheapest.
+
+Two researchers sold the same women's clothing item in different versions of a mail order catalog, priced at $44, $49 and $54. Demand was almost identical at $44 and $54, but significantly higher at $49. The effect was stronger for new items than for ones customers had seen before. The authors report that results like this were replicated with other items and catalogs.
+
+If you set your prices by guessing, you're guessing with your own money.
+
+That's what we build at Moodbod: online shops and price pages where you can test a price and see which one actually sells.
+
+DM us the word PRICE and we'll show you how to start.
+
+Source: Anderson & Simester, "Effects of $9 Price Endings on Retail Sales: Evidence from Field Experiments", Quantitative Marketing and Economics (2003); Chicago Booth Review, "Yours for only $19.99" (1999).

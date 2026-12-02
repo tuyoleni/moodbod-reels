@@ -1,0 +1,113 @@
+{
+ "total": 39.178,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.915,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Your price tag might be costing you sales. Not because it's too high.",
+     "start": 0.0,
+     "dur": 3.605
+    }
+   ]
+  },
+  {
+   "start": 3.765,
+   "dur": 7.254,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Two researchers sold the same dress in a catalog.",
+     "start": 3.765,
+     "dur": 4.523
+    },
+    {
+     "who": "narrator",
+     "text": "$44. $49. $54.",
+     "start": 8.448,
+     "dur": 2.261
+    }
+   ]
+  },
+  {
+   "start": 10.869,
+   "dur": 7.03,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "$44 and $54 sold about the same.",
+     "start": 10.869,
+     "dur": 2.496
+    },
+    {
+     "who": "narrator",
+     "text": "$49 sold significantly more.",
+     "start": 13.525,
+     "dur": 1.941
+    },
+    {
+     "who": "narrator",
+     "text": "The higher price beat the cheaper one.",
+     "start": 15.627,
+     "dur": 1.963
+    }
+   ]
+  },
+  {
+   "start": 17.749,
+   "dur": 5.953,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Shoppers don't calculate. They glance.",
+     "start": 17.749,
+     "dur": 1.792
+    },
+    {
+     "who": "narrator",
+     "text": "It worked best on new items.",
+     "start": 19.701,
+     "dur": 3.691
+    }
+   ]
+  },
+  {
+   "start": 23.552,
+   "dur": 11.686,
+   "lines": [
+    {
+     "who": "owner",
+     "text": "Two hundred, or one ninety nine? I'll just guess.",
+     "start": 23.672,
+     "dur": 3.349
+    },
+    {
+     "who": "narrator",
+     "text": "If you guess your prices, you're guessing with your money.",
+     "start": 27.301,
+     "dur": 2.347
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod: shops where you can test a price.",
+     "start": 29.808,
+     "dur": 5.12
+    }
+   ]
+  },
+  {
+   "start": 35.088,
+   "dur": 4.09,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who prices everything by guessing.",
+     "start": 35.088,
+     "dur": 2.88
+    }
+   ]
+  }
+ ]
+}

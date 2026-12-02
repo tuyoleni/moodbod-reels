@@ -1,0 +1,86 @@
+{
+ "slug": "2026-12-02-price-ending-3d",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "owner": {
+   "voice": "bm_george",
+   "speed": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "t": "Your price tag might be costing you sales. Not because it's too high.",
+     "show": "Your price tag might be costing you sales. Not because it's too high."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Two researchers sold the same women's clothing item in a mail order catalog.",
+     "show": "Two researchers sold the same dress in a catalog."
+    },
+    {
+     "t": "Forty four dollars. Forty nine. Fifty four.",
+     "show": "$44. $49. $54."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Forty four and fifty four sold about the same.",
+     "show": "$44 and $54 sold about the same."
+    },
+    {
+     "t": "Forty nine sold significantly more.",
+     "show": "$49 sold significantly more."
+    },
+    {
+     "t": "The higher price outsold the cheaper one.",
+     "show": "The higher price beat the cheaper one."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Shoppers don't calculate. They glance.",
+     "show": "Shoppers don't calculate. They glance."
+    },
+    {
+     "t": "And it worked best on new items, the ones nobody had seen before.",
+     "show": "It worked best on new items."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "owner",
+     "t": "Two hundred, or one ninety nine? I'll just guess."
+    },
+    {
+     "t": "If you guess your prices, you're guessing with your money.",
+     "show": "If you guess your prices, you're guessing with your money."
+    },
+    {
+     "t": "That's what we build at Moodbod: online shops where you can test a price and see which one sells.",
+     "show": "That's what we build at Moodbod: shops where you can test a price."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Send this to the friend who prices everything by guessing.",
+     "show": "Send this to the friend who prices everything by guessing."
+    }
+   ]
+  }
+ ]
+}
