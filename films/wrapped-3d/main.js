@@ -158,22 +158,25 @@ function halo(x, y, r, a = 1, lime = false) {
   g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
 }
 const HEADS = [];
-function pawn(s = 1) { // a person in metres: 1.75 m tall (legs ~45% of height). Head = smooth outline that always faces the camera (see faceCam), never a wire globe.
+// A person in Minecraft proportions (32 px tall: legs 12, body 12, head 8; body 8 wide x 4 deep; arms 4x12x4), in metres for a 1.75 m person.
+// Cube head with two eye squares and a mouth line on the face, so it always reads as a head and shows which way they face.
+const PX = 1.75 / 32;
+function pawn(s = 1) {
   const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
-  I.add(obj(new THREE.BoxGeometry(.2, .3, .11).translate(0, .59, 0), 2.2, 20));
-  I.add(obj(new THREE.BoxGeometry(.21, .05, .12).translate(0, .445, 0), 2, 20));
-  I.add(obj(new THREE.CylinderGeometry(.03, .035, .05, 8).translate(0, .765, 0), 2, 20));
-  const hf = new THREE.Mesh(new THREE.SphereGeometry(.066, 16, 12), fillMat()); hf.scale.y = 1.2; hf.position.y = .84; I.add(hf);
-  const rp = []; for (let k = 0; k < 40; k++) { const a = k / 40 * 6.2832, b = (k + 1) / 40 * 6.2832; rp.push(Math.cos(a) * .066, Math.sin(a) * .08, 0, Math.cos(b) * .066, Math.sin(b) * .08, 0); }
-  const hr = segs(rp, 2.6, 1); hr.userData.base = 1; hr.position.y = .84; I.add(hr); HEADS.push(hr);
-  const limb = (x, y, w, h) => { const P = new THREE.Group(); P.position.set(x, y, 0); P.add(obj(new THREE.BoxGeometry(w, h, w).translate(0, -h / 2, 0), 2, 20)); I.add(P); return P; };
-  G.userData.L = limb(-.055, .44, .075, .44); G.userData.R = limb(.055, .44, .075, .44);
-  G.userData.AL = limb(-.135, .73, .05, .33); G.userData.AR = limb(.135, .73, .05, .33);
-  G.scale.setScalar(s * PK); G.userData.I = I; return G;
+  const box = (w, h, d, x, y, z, lw = 2.2) => { const o = obj(new THREE.BoxGeometry(w * PX, h * PX, d * PX).translate(x * PX, y * PX, z * PX), lw); return o; };
+  I.add(box(8, 12, 4, 0, 18, 0));
+  const head = new THREE.Group(); head.position.y = 24 * PX; I.add(head);
+  head.add(box(8, 8, 8, 0, 4, 0, 2.4));
+  const f = [], z = 4 * PX + .003, sq = (x0, y0, w, h) => f.push(x0, y0, z, x0 + w, y0, z, x0 + w, y0, z, x0 + w, y0 + h, z, x0 + w, y0 + h, z, x0, y0 + h, z, x0, y0 + h, z, x0, y0, z);
+  sq(-3 * PX, 3.6 * PX, 2 * PX, 1.4 * PX); sq(1 * PX, 3.6 * PX, 2 * PX, 1.4 * PX); f.push(-1.5 * PX, 1.8 * PX, z, 1.5 * PX, 1.8 * PX, z);
+  const F = segs(f, 2.2, 1); F.userData.base = 1; head.add(F);
+  const limb = (x, y, w) => { const P = new THREE.Group(); P.position.set(x * PX, y * PX, 0); P.add(obj(new THREE.BoxGeometry(w * PX, 12 * PX, 4 * PX).translate(0, -6 * PX, 0), 2)); I.add(P); return P; };
+  G.userData.L = limb(-2, 12, 4); G.userData.R = limb(2, 12, 4);
+  G.userData.AL = limb(-6, 24, 4); G.userData.AR = limb(6, 24, 4);
+  G.userData.head = head; G.scale.setScalar(s); G.userData.I = I; return G;
 }
-const PK = 1.75 / .935; // model units -> metres
-const _q = new THREE.Quaternion();
-function faceCam() { for (const h of HEADS) { if (!h.parent) continue; h.parent.getWorldQuaternion(_q); h.quaternion.copy(_q.invert()).multiply(camera.quaternion); } }
+const PK = 1;
+function faceCam() {}
 function walkPose(p, ph, amt) { const a = Math.sin(ph) * .6 * amt; p.userData.L.rotation.x = a; p.userData.R.rotation.x = -a; p.userData.AL.rotation.x = -a * .8; p.userData.AR.rotation.x = a * .8; }
 
 
@@ -220,7 +223,7 @@ function house() { // 4 m x 3.2 m house in scene units: walls, gable roof with t
 function phoneR() { // a real phone: 7.5 x 15.5 cm; the share card sits on its screen
   const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(.075, .155, .009), 2.2));
   const C = card(); C.scale.setScalar(.2); C.position.z = .006; G.add(C); G.userData.card = C; return G; }
-function handPos(P, side = 'AR') { P.updateWorldMatrix(true, true); return P.userData[side].localToWorld(new THREE.Vector3(0, -.34, 0)); }
+function handPos(P, side = 'AR') { P.updateWorldMatrix(true, true); return P.userData[side].localToWorld(new THREE.Vector3(0, -11 * PX, 0)); }
 
 const BB = billboard(); scene.add(BB);
 const FLY = Array.from({ length: 12 }, () => { const o = card(); scene.add(o); return o; });
@@ -268,7 +271,7 @@ function renderOne(t, main) {
     place(BB, 0, 0, -1.6); BB.scale.setScalar(2.2); look(BB, 1, 1, 0);
     const xs = [-1.9, -1.15, -.4, .4, 1.15, 1.9];
     PEOPLE.forEach((P, i) => { place(P, xs[i], 0, 1.2, Math.PI + (i - 2.5) * .06); look(P, .95, 1, 0); P.userData.AR.rotation.x = -2.5; P.userData.AR.rotation.z = .15; P.userData.I.rotation.x = -.06;
-      const hp = handPos(P); const ph = PH[i]; place(ph, hp.x, hp.y + .06, hp.z, Math.PI + .2); ph.rotation.x = -.35; look(ph, 1, 1, 0); });
+      const hp = handPos(P); const ph = PH[i]; place(ph, hp.x, hp.y + .2, hp.z, Math.PI + .2); ph.scale.setScalar(2.4); ph.rotation.x = -.35; look(ph, 1, 1, 0); });
     FLY.forEach((C, i) => {
       const t0 = -.5 + i * .36, uu = seg(t, t0, t0 + 1.0); if (t < t0) return;
       const pi = (i * 5) % 6, hp = handPos(PEOPLE[pi]); const s0 = BB.userData.slots[i];
@@ -321,37 +324,37 @@ function renderOne(t, main) {
     const u = seg(t, SC[3], SC[4]), pin = eio(seg(t, B.signs - .1, B.corner + .3));
     const P = PEOPLE[0]; place(P, 0, 0, 0, 0); look(P, 1, 1, 0);
     const up = sp(seg(t, B.every - .05, B.every + .45));
-    P.userData.AR.rotation.x = lerp(-.25, -1.85, up); P.userData.AR.rotation.z = lerp(0, .25, up);
-    P.userData.AL.rotation.x = -.9 * (1 - ss(seg(t, B.noad + .2, B.noad + .5)));
-    const hp = handPos(P), ph = PH[0];
-    place(ph, hp.x - .04 * up, hp.y + .07, hp.z + .02, lerp(.6, 0, up)); ph.rotation.x = lerp(-1.2, -.08, up); look(ph, 1, 1.2, 0);
+    P.userData.AR.rotation.x = lerp(-.1, -.95, up); P.userData.AR.rotation.z = lerp(0, -.3, up);
+    P.userData.AL.rotation.x = up > 0 ? lerp(0, -.95, up) : -.9 * (1 - ss(seg(t, B.noad + .2, B.noad + .5))); P.userData.AL.rotation.z = lerp(0, .3, up);
+    const hp = handPos(P), hq = handPos(P, 'AL'), ph = PH[0]; // an oversized phone (Roblox-style), gripped in both hands once she raises it
+    place(ph, lerp(hp.x + .02, (hp.x + hq.x) / 2, up), lerp(hp.y - .12, hp.y + .02, up), lerp(hp.z + .03, hp.z + .04, up), lerp(-R90, 0, up)); ph.scale.setScalar(3.4); ph.rotation.x = lerp(0, -.1, up); look(ph, 1, 1.2, 0);
     const pc = ph.userData.card; look(pc, .4 + .6 * up, 1, 0); look(pc.userData.corner, 1, 1.5, ss(seg(t, B.corner - .2, B.corner + .2)));
     const hl = handPos(P, 'AL'), ad = ss(seg(t, B.noad + .3, B.noad + 1.1));
     place(ADC, hl.x - .05 - .2 * ad, lerp(hl.y + .05, .01, ad * ad), hl.z + .05 + .25 * ad, .4); ADC.scale.setScalar(.45); ADC.rotation.x = -.4 - 1.17 * ad; ADC.rotation.z = ad * .8; look(ADC, 1 - .6 * ad, 1, 0);
     const cw = new THREE.Vector3(); pc.userData.corner.updateWorldMatrix(true, false); cw.set(.15, -.24, .014).applyMatrix4(pc.matrixWorld);
     const pw = new THREE.Vector3(); ph.getWorldPosition(pw);
     const fx = lerp(lerp(0, pw.x, up * .5), cw.x, pin), fy = lerp(lerp(1.0, pw.y, up * .5), cw.y, pin), fz = lerp(0, cw.z, pin);
-    setCam(fx, fy, fz, lerp(-10, 2, eio(u)) * (1 - pin), lerp(4, 2, pin), lerp(3.9, .5, pin) - .9 * up * (1 - pin), 36);
+    setCam(fx, fy, fz, lerp(-10, 2, eio(u)) * (1 - pin), lerp(4, 2, pin), lerp(4.4, .5, pin) - .6 * up * (1 - pin), 36);
     const [ax, ay] = projObj(ADC, 0), [hx, hy] = projObj(ph, 0), [kx, ky] = proj(cw.x, cw.y, cw.z);
     drawTags.push(() => tag(ax - 40, ay - 170, ['an ad'], { a: ss(seg(t, B.noad, B.noad + .2)) * (1 - ad), px: 50, anchor: [ax, ay - 20] }));
     if (up > .3) glows.push(() => halo(hx, hy, 150, .35 * up * (1 - pin), true));
     drawTags.push(() => burst(hx, hy, t, B.them));
-    drawTags.push(() => tag(hx, hy - 200, ['you'], { a: ss(seg(t, B.them, B.them + .2)) * (1 - ss(seg(t, B.signs, B.signs + .2))), px: 70, inv: true, anchor: [hx, hy - 60] }));
+    drawTags.push(() => tag(hx + 250, hy - 120, ['you'], { a: ss(seg(t, B.them, B.them + .2)) * (1 - ss(seg(t, B.signs, B.signs + .2))), px: 70, inv: true, anchor: [hx + 90, hy - 20] }));
     glows.push(() => halo(kx, ky, 160, ss(seg(t, B.corner - .2, B.corner + .2)) * .8, true));
     drawTags.push(() => tag(kx, ky - 220, ['their name'], { a: ss(seg(t, B.corner, B.corner + .25)), px: 56, inv: true, anchor: [kx, ky - 30] }));
   }
 
   if (S === 4) { // two friends with phones: she turns hers to show him; he hides his behind his back
     const u = seg(t, SC[4], SC[5]);
-    setCam(0, 1.2, 0, lerp(-6, 8, eio(u)), lerp(4, 7, u), lerp(5.0, 4.6, eio(u)), 36);
-    const A = PEOPLE[0], M = PEOPLE[1]; place(A, -.6, 0, 0, R90 - .35); place(M, .6, 0, 0, -R90 + .35); look(A, 1, 1, 0); look(M, 1, 1, 0);
+    setCam(0, 1.15, 0, lerp(-6, 8, eio(u)), lerp(4, 7, u), lerp(8.2, 7.6, eio(u)), 36);
+    const A = PEOPLE[0], M = PEOPLE[1]; place(A, -.85, 0, 0, R90 - .35); place(M, .85, 0, 0, -R90 + .35); look(A, 1, 1, 0); look(M, 1, 1, 0);
     A.userData.AR.rotation.x = -1.05; A.userData.AL.rotation.x = -.1;
     const show = ss(seg(t, B.q + .1, B.q + .6));
-    const ha = handPos(A); place(PH[0], ha.x, ha.y + .06, ha.z, R90 - .35 + Math.PI * .5 + show * Math.PI * .5); PH[0].rotation.x = -.2; look(PH[0], 1, 1.2, 0);
+    const ha = handPos(A); place(PH[0], ha.x, ha.y + .2, ha.z, R90 - .35 + Math.PI * .5 + show * Math.PI * .5); PH[0].scale.setScalar(3); PH[0].rotation.x = -.2; look(PH[0], 1, 1.2, 0);
     const hide = sp(seg(t, B.judge, B.judge + .4));
     M.userData.AR.rotation.x = lerp(-1.05, .5, hide); M.userData.I.rotation.y = -.35 * hide;
-    const hm = handPos(M); place(PH[1], hm.x, hm.y + .06, hm.z, -R90 + .35 - Math.PI * .5); PH[1].rotation.x = -.2; look(PH[1], 1, 1.2, hide);
-    const [ax, ay] = projObj(A, 1.05), [mx, my] = projObj(M, 1.05);
+    const hm = handPos(M); place(PH[1], hm.x, hm.y + .2, hm.z, -R90 + .35 - Math.PI * .5); PH[1].scale.setScalar(3); PH[1].rotation.x = -.2; look(PH[1], 1, 1.2, hide);
+    const [ax, ay] = projObj(A, 1.9), [mx, my] = projObj(M, 1.9);
     drawTags.push(() => tag(ax, ay - 70, ['top song?'], { a: ss(seg(t, B.q, B.q + .2)), px: 46, anchor: [ax, ay] }));
     drawTags.push(() => tag(mx, my - 70, ["don't judge me"], { a: ss(seg(t, B.judge, B.judge + .2)), px: 46, inv: true, anchor: [mx, my] }));
   }
