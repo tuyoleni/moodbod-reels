@@ -1,0 +1,35 @@
+{
+ "slug": "2026-12-03-two-degrees-3d",
+ "format": "3d wireframe",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "friend": {"voice": "af_jessica", "speed": 1.06},
+  "mate": {"voice": "bm_george", "speed": 1.0}
+ },
+ "scenes": [
+  {"lines": [
+   {"t": "Last month, Earth hit a number most climate models expected in twenty thirty four.", "show": "Last month, Earth hit a number most climate models expected in 2034."}
+  ]},
+  {"lines": [
+   {"t": "Two degrees. November ran more than two degrees Celsius hotter than before the factories.", "show": "2 degrees. November ran more than 2°C hotter than before the factories."},
+   {"t": "The first month ever.", "show": "The first month ever."}
+  ]},
+  {"lines": [
+   {"t": "The first one degree month was in nineteen ninety. It took twenty six years to reach one and a half.", "show": "The first 1° month was in 1990. It took 26 years to reach 1.5."},
+   {"t": "Then only ten years to reach two.", "show": "Then only 10 years to reach 2."}
+  ]},
+  {"lines": [
+   {"t": "Parts of the Arctic ran twelve to sixteen degrees above normal.", "show": "Parts of the Arctic ran 12 to 16 degrees above normal."}
+  ]},
+  {"lines": [
+   {"who": "friend", "t": "Is it just me, or is December weird?", "show": "Is it just me, or is December weird?"},
+   {"who": "mate", "t": "It's not just you.", "show": "It's not just you."},
+   {"t": "In Minneapolis, there's still no snow. Usually there's twenty centimetres by now.", "show": "In Minneapolis, there's still no snow. Usually there's 20 cm by now."}
+  ]},
+  {"lines": [
+   {"t": "Send this to the friend who still hasn't taken out their winter coat.", "show": "Send this to the friend who still hasn't taken out their winter coat."}
+  ]}
+ ]
+}

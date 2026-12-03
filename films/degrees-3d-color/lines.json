@@ -1,0 +1,101 @@
+{
+ "total": 35.138,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.726,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Last month, Earth hit a number most climate models expected in 2034.",
+     "start": 0.0,
+     "dur": 4.416
+    }
+   ]
+  },
+  {
+   "start": 4.576,
+   "dur": 6.209,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "2 degrees. November ran more than 2\u00b0C hotter than before the factories.",
+     "start": 4.576,
+     "dur": 4.757
+    },
+    {
+     "who": "narrator",
+     "text": "The first month ever.",
+     "start": 9.493,
+     "dur": 0.981
+    }
+   ]
+  },
+  {
+   "start": 10.635,
+   "dur": 7.425,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The first 1\u00b0 month was in 1990. It took 26 years to reach 1.5.",
+     "start": 10.635,
+     "dur": 5.355
+    },
+    {
+     "who": "narrator",
+     "text": "Then only 10 years to reach 2.",
+     "start": 16.149,
+     "dur": 1.6
+    }
+   ]
+  },
+  {
+   "start": 17.909,
+   "dur": 3.659,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Parts of the Arctic ran 12 to 16 degrees above normal.",
+     "start": 17.909,
+     "dur": 3.349
+    }
+   ]
+  },
+  {
+   "start": 21.419,
+   "dur": 9.289,
+   "lines": [
+    {
+     "who": "friend",
+     "text": "Is it just me, or is December weird?",
+     "start": 21.539,
+     "dur": 2.325
+    },
+    {
+     "who": "mate",
+     "text": "It's not just you.",
+     "start": 24.144,
+     "dur": 1.387
+    },
+    {
+     "who": "narrator",
+     "text": "In Minneapolis, there's still no snow. Usually there's 20 cm by now.",
+     "start": 25.811,
+     "dur": 4.587
+    }
+   ]
+  },
+  {
+   "start": 30.557,
+   "dur": 4.581,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who still hasn't taken out their winter coat.",
+     "start": 30.557,
+     "dur": 3.371
+    }
+   ]
+  }
+ ]
+}

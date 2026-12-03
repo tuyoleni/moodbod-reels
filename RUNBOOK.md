@@ -4,6 +4,11 @@ You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-
 
 ## ALWAYS MOVE FORWARD (user, 2026-12-03: "rebuild for a different story, you don't have to rewrite the same story, you need to be continuous"). Never remake a reel that is already posted. Apply feedback to the NEXT new story. Old posts stay as they are; the user deletes in the app if they want.
 
+## COLOUR VERSION (user, 2026-12-03: "I would also like to have the colored version of this same style" ... "Not the black background.")
+- Same engine, same Minecraft people and outlines, with `const COLOR = true`: shaded Lambert fills in a Minecraft palette (teal/orange shirts, blue pants, skin heads), light paper background #F2EEE6, light grid, dark ink outlines #1E1E1C, white subtitle plate, dark burst rays, darker green (#5F8A00) for highlighted words in the closing line. Never on the black background.
+- Reference: films/degrees-3d-color (vs films/degrees-3d mono). Glass parts need transparent fills so what is inside shows (thermometer mercury).
+- Status: experiment. Build both versions of a story when asked; the user picks which posts.
+
 ## NOTHING COLLIDES WITH THE INSTAGRAM UI: HARD GATE (user, 2026-12-03, screenshot of couch-store-3d: "+320%" tag ran off the right edge, subtitle sat on the props next to the caption: "We can't have the content collide with the ui")
 - Red zones at 1080x1920: top 0-250 (Reels/Friends header), bottom 1500-1920 (username, caption, follow line), right rail x 930-1080 from y 1000 down (like/comment/share/save buttons). tools/look.sh draws them on every pair image.
 - No text, tag, number, subtitle, handle or key subject (the person, the phone, the hero prop) may touch red. Background art may pass behind it.
