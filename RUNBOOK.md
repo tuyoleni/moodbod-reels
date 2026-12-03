@@ -4,6 +4,13 @@ You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-
 
 ## ALWAYS MOVE FORWARD (user, 2026-12-03: "rebuild for a different story, you don't have to rewrite the same story, you need to be continuous"). Never remake a reel that is already posted. Apply feedback to the NEXT new story. Old posts stay as they are; the user deletes in the app if they want.
 
+## NOTHING COLLIDES WITH THE INSTAGRAM UI: HARD GATE (user, 2026-12-03, screenshot of couch-store-3d: "+320%" tag ran off the right edge, subtitle sat on the props next to the caption: "We can't have the content collide with the ui")
+- Red zones at 1080x1920: top 0-250 (Reels/Friends header), bottom 1500-1920 (username, caption, follow line), right rail x 930-1080 from y 1000 down (like/comment/share/save buttons). tools/look.sh draws them on every pair image.
+- No text, tag, number, subtitle, handle or key subject (the person, the phone, the hero prop) may touch red. Background art may pass behind it.
+- No tag may touch a frame edge. tag() shrinks itself to fit the safe column (x 132-862); never pass a sub line wider than that without checking.
+- Engine (couch-3d onward, copy from here): camera.setViewOffset lifts the 3D picture 150 px (LIFT) so subjects sit above the caption block; subtitles end at y 1400 on a dark plate so words never sit on props.
+- Gate: Read every look.sh pair with the zones on; if anything important touches red, reframe and re-check before rendering. Re-check 3 frames from the final mp4 the same way.
+
 ## REALISM CHECK: HARD GATE BEFORE ANY RENDER OR POST (user, 2026-12-03: "you're not even looking at your own visuals... a house with a roof that is opposite, people with heads like disco balls, someone sitting on a chair and the screen is bigger than their whole body. You should look and confirm that things look natural.")
 Checking that text fits is NOT the visual check. Look at what the objects ARE.
 1. Build every scene in metres. People are MINECRAFT-PROPORTION blocky figures (user, 2026-12-03: "learn from Minecraft"): pawn() in films/wrapped-3d/main.js, 32 px = 1.75 m, legs 12 px, body 8x12x4, arms 4x12x4, cube head 8x8x8 with two eye squares and a mouth line. Never a wire-globe head or any sphere with grid lines (the "disco ball"). Props may be exaggerated ROBLOX-style for drama (an oversized phone held in both hands, a giant receipt), as a deliberate choice; everything else keeps real proportions.

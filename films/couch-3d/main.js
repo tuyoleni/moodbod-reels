@@ -27,6 +27,8 @@ renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(BG, 1)
 document.getElementById('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(BG, 6, 16);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
+// lift the whole picture 150 px so subjects sit above Instagram's caption/username block (bottom 420 px)
+const LIFT = 150; camera.setViewOffset(W, H, 0, LIFT, W, H);
 const ov = document.getElementById('ov'), G2 = ov.getContext('2d'); let g = G2; let WHIP = 0;
 
 const grid = new THREE.GridHelper(80, 160, 0x45453f, 0x2e2e2a); scene.add(grid); // the Moodbod grid-floor background stays
@@ -87,6 +89,7 @@ function tag(x, y, lines, o = {}) {
   const px = o.px || 40, font = `${px}px Serif`, sub = o.sub;
   const padX = px * .45, lh = px * 1.08;
   let w = Math.max(...lines.map(s => textW(s, font))) + padX * 2; if (sub) w = Math.max(w, textW(sub, `600 ${px * .5}px Jost`, 3) + padX * 2);
+  if (w > SAFE.x1 - SAFE.x0 && !o.fit) return tag(x, y, lines, { ...o, px: Math.floor(px * (SAFE.x1 - SAFE.x0) / w), fit: 1 }); // safe area: shrink to fit, never spill
   const h = lines.length * lh + px * .38 + (sub ? px * .7 : 0);
   let bx = x - w / 2, by = y - h;
   bx = clamp(bx, SAFE.x0, SAFE.x1 - w); by = Math.max(by, SAFE.y0);
@@ -126,8 +129,9 @@ function subtitles(t) {
   if (!cur) return;
   const u = eo(seg(t, cur.t0 - .04, cur.t0 + .14));
   const font = '500 46px Jost', ls = wrap(cur.text, font, 700), lh = 62;
-  const cx = (SAFE.x0 + SAFE.x1) / 2, y1 = 1478, y0 = y1 - ls.length * lh;
+  const cx = (SAFE.x0 + SAFE.x1) / 2, y1 = 1400, y0 = y1 - ls.length * lh;
   g.save(); g.globalAlpha = u; g.font = font; g.textAlign = 'left';
+  { const pw = Math.max(...ls.map(l => textW(l, font))) + 56; g.fillStyle = 'rgba(17,17,17,.72)'; g.beginPath(); g.roundRect(cx - pw / 2, y0 - 6, pw, ls.length * lh + 22, 14); g.fill(); } // plate so words never sit on props
   ls.forEach((ln, i) => {
     const sp = textW(' ', font), y = y0 + (i + 1) * lh - 14 + (1 - u) * 10; let x = cx - textW(ln, font) / 2;
     for (const w of ln.split(' ')) {
