@@ -1,4 +1,4 @@
-// Two Degrees (COLOUR experiment): November 2026 first month >2°C above pre-industrial (Copernicus via AP, 2 Dec 2026). Minecraft people, Roblox props.
+// Two Degrees: November 2026 first month >2°C above pre-industrial (Copernicus via AP, 2 Dec 2026) -> your business's 2034 -> what Moodbod builds. Minecraft people, Roblox props.
 import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
@@ -258,36 +258,69 @@ function coatRack() { // 1.8 m stand with a puffer coat hanging on it
   coat.add(obj(new THREE.BoxGeometry(.3, .14, .26).translate(0, .0, 0), 1.8)); G.userData.coat = coat; return G;
 }
 
+function phoneR() { const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(.075, .155, .009), 2.2)); const p = []; const w = .03, h = .065, z = .006; p.push(-w, -h, z, w, -h, z, w, -h, z, w, h, z, w, h, z, -w, h, z, -w, h, z, -w, -h, z); G.add(L(p, 1.4, .8)); return G; }
+function calendar() { // Roblox wall-calendar block, 1.4 x 1.7 m, on two feet; pages tear off the front
+  const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(1.4, 1.7, .3).translate(0, 1.15, 0), 2.6));
+  [-.4, .4].forEach(x => G.add(obj(new THREE.TorusGeometry(.09, .025, 6, 12).translate(x, 2.0, 0), 2, 30)));
+  G.add(obj(new THREE.BoxGeometry(1.4, .3, .32).translate(0, 1.85, 0), 2.4)); // header band
+  [-.5, .5].forEach(x => G.add(obj(new THREE.BoxGeometry(.12, .3, .5).translate(x, .15, 0), 2)));
+  const p = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const x = -.55 + c * .22, y = .5 + r * .22; p.push(x, y, .152, x + .14, y, .152); } G.add(L(p, 1.2, .5));
+  return G;
+}
+function page() { return obj(new THREE.BoxGeometry(1.36, 1.3, .01).translate(0, -.65, 0), 2); }
+function counter() { // shop counter 2.2 x 1.0 x 0.6 m with a till and an old desk phone (Roblox-big handset)
+  const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(2.2, 1.0, .6).translate(0, .5, 0), 2.6));
+  G.add(obj(new THREE.BoxGeometry(.4, .25, .35).translate(.65, 1.125, 0), 2.2));
+  const tel = new THREE.Group(); tel.position.set(-.55, 1.0, .05); G.add(tel);
+  tel.add(obj(new THREE.BoxGeometry(.42, .14, .32).translate(0, .07, 0), 2.2));
+  const hs = new THREE.Group(); hs.position.y = .2; tel.add(hs); hs.add(obj(new THREE.BoxGeometry(.5, .08, .1), 2.2)); [-.22, .22].forEach(x => hs.add(obj(new THREE.BoxGeometry(.1, .1, .14).translate(x, -.06, 0), 2)));
+  G.userData.tel = tel; G.userData.hs = hs;
+  return G;
+}
+function shopWall() { const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(5, 2.8, .1).translate(0, 1.4, 0), 2.4)); G.add(obj(new THREE.BoxGeometry(1.6, .5, .05).translate(0, 2.3, .08), 2.2)); G.add(L([-2.4, 1.0, .06, -1.2, 1.0, .06, -2.4, 1.4, .06, -1.2, 1.4, .06, 1.2, 1.0, .06, 2.4, 1.0, .06, 1.2, 1.4, .06, 2.4, 1.4, .06], 1.4, .6)); return G; } // wall with sign board and shelves
+function bigPhone() { // a 2 m phone standing like a shop sign, booking screen on its face
+  const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(1.0, 2.0, .1).translate(0, 1.0, 0), 2.8));
+  const p = [], z = .052; const R = (x0, y0, x1, y1) => p.push(x0, y0, z, x1, y0, z, x1, y0, z, x1, y1, z, x1, y1, z, x0, y1, z, x0, y1, z, x0, y0, z);
+  R(-.42, .1, .42, 1.9); for (let k = 0; k < 4; k++) R(-.34, 1.2 + k * .16 - .64, .34, 1.32 + k * .16 - .64); // slots
+  G.add(L(p, 1.6, .85));
+  const btn = obj(new THREE.BoxGeometry(.6, .2, .04).translate(0, .3, .07), 2.4); G.add(btn); G.userData.btn = btn;
+  const hdr = obj(new THREE.BoxGeometry(.68, .22, .03).translate(0, 1.65, .065), 2); G.add(hdr); G.userData.hdr = hdr;
+  const ticks = []; for (let k = 0; k < 4; k++) { const tk = obj(new THREE.BoxGeometry(.1, .1, .03).translate(.24, .62 + k * .16, .07), 1.8); G.add(tk); ticks.push(tk); } G.userData.ticks = ticks;
+  return G;
+}
+
 const TH = thermo(); scene.add(TH);
 const FAC = factory(); scene.add(FAC);
 const SMK = Array.from({ length: 8 }, () => { const o = smoke(); scene.add(o); return o; });
 const HILL = hill(); scene.add(HILL);
-const FLOES = Array.from({ length: 9 }, (_, i) => { const o = floe(1 + hash(i) * .8, .8 + hash(i + 9) * .6, i); scene.add(o); return o; });
-const HOUSE = bigHouse(); scene.add(HOUSE);
-const SHOV = shovel(); scene.add(SHOV);
-const GHOST = snowGhost(); scene.add(GHOST);
-const SNOW = new THREE.Mesh(new THREE.BoxGeometry(7, .2, 3).translate(0, .1, 1.5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); scene.add(SNOW); // the missing 20 cm, ghosted
-const RACK = coatRack(); scene.add(RACK);
+const CAL = calendar(); scene.add(CAL);
+const PAGES = Array.from({ length: 8 }, () => { const o = page(); scene.add(o); return o; });
+const CNT = counter(); scene.add(CNT);
+const SWALL = shopWall(); scene.add(SWALL);
+const BIGP = bigPhone(); scene.add(BIGP);
+const PH = phoneR(); scene.add(PH);
 const PEOPLE = Array.from({ length: 2 }, () => { const p = pawn(1); scene.add(p); return p; });
-const LAWN = new THREE.Mesh(new THREE.PlaneGeometry(30, 30).rotateX(-R90), new THREE.MeshLambertMaterial({ color: 0x7d8a4c })); LAWN.position.y = -.005; scene.add(LAWN); LAWN.visible = false;
 if (COLOR) {
   [[0x3fa7a0, 0x3b4f9a, 0xe0b48a], [0xe8743b, 0x2f3a5a, 0x8d5a3b]].forEach(([shirt, pants, skin], i) => { const P = PEOPLE[i]; paint(P.userData.I.children[0], shirt); paint(P.userData.head, skin); paint(P.userData.L, pants); paint(P.userData.R, pants); paint(P.userData.AL, shirt); paint(P.userData.AR, shirt); });
   paint(TH, 0xf1ede4); paint(TH.children[1], 0xbfe3f0); paint(TH.userData.M, 0xe53935); paint(TH.userData.bulb, 0xe53935); paint(TH.children[2], 0xe53935);
-  paint(FAC, 0xa4553a); paint(HILL, 0xe07b39); FLOES.forEach(F => paint(F, 0xeaf6fb));
-  paint(HOUSE, 0xd8c3a5); paint(HOUSE.children[1], 0x8c3b2e); paint(HOUSE.children[2], 0x6b4226); paint(HOUSE.children[3], 0x9fd3e8); paint(HOUSE.children[4], 0x9fd3e8);
-  paint(SHOV, 0x9c6b3c); paint(SHOV.children[2], 0x2f6fde); paint(RACK, 0x6b4a2e); paint(RACK.userData.coat, 0xc8e64a);
+  paint(FAC, 0xa4553a); paint(HILL, 0xe07b39);
+  paint(CAL, 0xf7f4ee); paint(CAL.children[3], 0xe53935); PAGES.forEach(P => paint(P, 0xfdfbf7));
+  paint(CNT, 0xb07a4a); paint(CNT.children[1], 0x6d6f73); paint(CNT.userData.tel, 0x2b2b2b);
+  paint(SWALL, 0xe9dcc6); paint(SWALL.children[1], 0x3fa7a0);
+  paint(BIGP, 0x2b2b2b); paint(BIGP.userData.btn, 0xd6f25a); paint(BIGP.userData.hdr, 0x3fa7a0); BIGP.userData.ticks.forEach(k => paint(k, 0xd6f25a)); paint(PH, 0x2b2b2b);
 }
 
 // ------------------------------------------------------------------ beats
 const B = {
   last: at('Last month'), y2034: at('2034'),
-  two: at('2 degrees.'), nov: at('November ran'), fac: at('before the factories'), first: at('The first month ever'),
-  y1990: at('The first 1°'), y26: at('It took 26'), r15: at('reach 1.5'), y10: at('Then only 10'), r2: at('reach 2.'),
-  arc: at('Parts of the Arctic'), a1216: at('12 to 16'),
-  weird: at('Is it just me'), notyou: at("It's not just"), mpls: at('In Minneapolis'), nosnow: at('still no snow'), usual: at('Usually'), cm20: at('20 cm'),
+  two: at('2°C'), nov: at('November ran'), fac: at('before the factories'), first: at('The first month ever'),
+  y26: at('It took 26'), d1: at('1 degree'), r15: at('to 1.5'), y10: at('Then only 10'), r2: at('reach 2.'),
+  fut: at('The future'), early: at('8 years early'),
+  book: at('can I book'), call: at('call us'), cust: at('Your customers'), phones: at('on their phones'),
+  mb: at('Moodbod builds'), web: at('websites'), bk: at('bookings'), auto: at('automations'), there: at('get you there'), wait: at("Don't wait"), w2034: at('your 2034'),
 };
 const shot = t => { let i = 0; for (let k = 0; k < SC.length; k++) if (t >= SC[k] - .02) i = k; return i; };
-function hideAll() { [TH, FAC, ...SMK, HILL, ...FLOES, HOUSE, SHOV, GHOST, SNOW, RACK, ...PEOPLE, DOT, LAWN].forEach(o => { o.visible = false; o.scale.setScalar(1); }); PEOPLE.forEach(p => { ['L', 'R', 'AL', 'AR'].forEach(k => p.userData[k].rotation.set(0, 0, 0)); p.userData.I.rotation.set(0, 0, 0); p.userData.head.rotation.set(0, 0, 0); }); }
+function hideAll() { [TH, FAC, ...SMK, HILL, CAL, ...PAGES, CNT, SWALL, BIGP, PH, ...PEOPLE, DOT].forEach(o => { o.visible = false; o.scale.setScalar(1); }); PEOPLE.forEach(p => { ['L', 'R', 'AL', 'AR'].forEach(k => p.userData[k].rotation.set(0, 0, 0)); p.userData.I.rotation.set(0, 0, 0); p.userData.head.rotation.set(0, 0, 0); }); }
 function headline(lines, y, px, hl, alphas) {
   const font = `${px}px Serif`; g.save(); g.font = font; g.textAlign = 'left';
   lines.forEach((ln, i) => {
@@ -338,13 +371,13 @@ function renderOne(t, main) {
 
   if (S === 2) { // a person walks the warming hill: 26 years of gentle slope, then 10 years of steep climb
     const u = seg(t, SC[2], SC[3]);
-    const wu = clamp(lerp(0, 26 / 36, seg(t, B.y1990, B.r15 + .3)) + lerp(0, 10 / 36, seg(t, B.y10, B.r2 + .5)));
+    const wu = clamp(lerp(0, 26 / 36, seg(t, B.y26, B.r15 + .3)) + lerp(0, 10 / 36, seg(t, B.y10, B.r2 + .5)));
     const [hx, hy, yr] = hillTop(wu);
     setCam(lerp(-1.1, -.7, eio(u)), 2.9, 0, lerp(-8, 8, eio(u)), lerp(8, 11, u), lerp(13.5, 12.8, eio(u)), 40);
     place(HILL, 0, 0, 0); look(HILL, 1, 1, 0);
     const P = PEOPLE[0]; const steep = yr > 2016 ? 1 : 0; place(P, hx, hy, 0, R90); look(P, 1, 1, 0);
     const walking = (wu > 0 && wu < 1 && (t < B.r15 + .3 || t > B.y10)) ? 1 : 0; walkPose(P, t * 9, walking * (1 + steep * .3)); P.userData.I.rotation.x = steep * .25 * walking;
-    [[1990, 1, B.y1990, '1990 · 1°'], [2016, 1.5, B.r15, '2016 · 1.5°'], [2026, 2, B.r2, '2026 · 2°']].forEach(([y, d, tb, txt], i) => {
+    [[1990, 1, B.d1, '1990 · 1°'], [2016, 1.5, B.r15, '2016 · 1.5°'], [2026, 2, B.r2, '2026 · 2°']].forEach(([y, d, tb, txt], i) => {
       const [px, py] = proj(HX(y), HY(d) + .05, .6); drawTags.push(() => tag(px, py + 120, [txt], { a: ss(seg(t, tb, tb + .25)), px: 44, inv: i === 2, anchor: [px, py] }));
     });
     drawTags.push(() => tag(CX, 560, ['26 years'], { a: ss(seg(t, B.y26, B.y26 + .2)) * (1 - ss(seg(t, B.y10 - .2, B.y10))), px: 64 }));
@@ -352,58 +385,57 @@ function renderOne(t, main) {
     if (wu > .99) { const [px, py] = proj(HX(2026), HY(2), 0); drawTags.push(() => burst(px, py, t, B.r2 + .3)); }
   }
 
-  if (S === 3) { // Arctic: ice floes on dark water, thinning; the thermometer reads far above normal
+  if (S === 3) { // a giant calendar reads 2034; pages tear off backwards until it lands on 2026; the person jumps back
     const u = seg(t, SC[3], SC[4]);
-    setCam(0, 1.0, 0, lerp(-12, 10, eio(u)), lerp(16, 20, u), lerp(9.5, 8.6, eio(u)), 40);
-    const melt = ss(seg(t, B.a1216, B.a1216 + 1.6));
-    FLOES.forEach((F, i) => { const r = Math.floor(i / 3), c = i % 3; place(F, (c - 1) * 2.2 + (r % 2) * .6, 0, (r - 1) * 2.0, hash(i) * 3); F.scale.set(1 - melt * (.25 + hash(i + 3) * .35), 1 - melt * .6, 1 - melt * (.25 + hash(i + 5) * .35)); look(F, 1 - r * .1, 1, 0); });
-    place(TH, .2, 0, -2.0, 0); TH.scale.setScalar(.7); look(TH, 1, 1, 0); setTemp(TH, lerp(.4, 3.3, eio(seg(t, B.a1216 - .2, B.a1216 + 1)))); look(TH.userData.M, 1, 1.4, 1); look(TH.userData.bulb, 1, 1.2, 1);
-    drawTags.push(() => tag(CX, 640, ['+12 to +16°C'], { a: ss(seg(t, B.a1216, B.a1216 + .25)), px: 80, inv: true, sub: 'PARTS OF THE ARCTIC · ABOVE NORMAL' }));
-    drawTags.push(() => burst(CX, 560, t, B.a1216 + .5));
+    setCam(-.25, 1.45, 0, lerp(-12, 8, eio(u)), lerp(5, 8, u), lerp(9.2, 8.4, eio(u)), 40);
+    place(CAL, .5, 0, -.3, -.15); look(CAL, 1, 1, 0);
+    PAGES.slice(0, 5).forEach((Pg, i) => { const t0 = B.fut + .15 + i * .13, k = clamp((t - t0) / .7); if (t < t0) return; place(Pg, .5 + k * (1.2 + hash(i) * 1.5) * (i % 2 ? 1 : -.6), 1.81 + k * 1.2 - k * k * 2.2, -.14 + .17 + k * 1.2, -.15 + k * 2 * (hash(i + 2) - .5)); Pg.rotation.x = -k * 2.4; Pg.scale.setScalar(Math.max(.001, 1 - ss(seg(k, .75, 1)))); look(Pg, 1, 1, 0); });
+    const P = PEOPLE[0]; const jump = Math.sin(clamp(seg(t, B.early, B.early + .45)) * Math.PI); place(P, -1.0, jump * .35, -.1, .55); look(P, 1, 1, 0); lookUp(P, .5);
+    P.userData.AR.rotation.z = 1.2 * ss(seg(t, B.early, B.early + .25)); P.userData.AL.rotation.z = -1.2 * ss(seg(t, B.early, B.early + .25));
+    const [cx, cy] = projObj(CAL, 1.2), [, ctop] = projObj(CAL, 2.15);
+    const flip = ss(seg(t, B.early - .05, B.early + .15));
+    drawTags.push(() => tag(CX, ctop - 30, ['2034'], { a: 1 - flip, px: 110 }));
+    drawTags.push(() => tag(CX, ctop - 30, ['2026'], { a: flip, px: 110, inv: true, sub: 'IT ALREADY ARRIVED' }));
+    drawTags.push(() => burst(CX, ctop - 110, t, B.early + .1));
   }
 
-  if (S === 4) { // Minneapolis in December: a house, bare lawn, an unused giant shovel; two friends in T-shirts
+  if (S === 4) { // the business: a customer outside with a big phone asks to book online; the owner behind the counter points at the old desk phone
     const u = seg(t, SC[4], SC[5]);
-    setCam(-.2, 2.2, 1.0, lerp(-10, 8, eio(u)), lerp(6, 9, u), lerp(11.6, 11.0, eio(u)), 40);
-    place(HOUSE, 0, 0, -2.6); look(HOUSE, .9, 1, 0); if (COLOR) LAWN.visible = true;
-    place(SHOV, -2.0, 0, -.45, .3); SHOV.rotation.z = .2; look(SHOV, 1, 1.2, ss(seg(t, B.nosnow, B.nosnow + .3)));
-    const A = PEOPLE[0], M = PEOPLE[1]; place(A, -.6, 0, 1.0, .6); place(M, 1.0, 0, 1.0, -.6); look(A, 1, 1, 0); look(M, 1, 1, 0);
-    const ask = ss(seg(t, B.weird, B.weird + .3)); A.userData.AR.rotation.z = .9 * ask; A.userData.AL.rotation.z = -.9 * ask; // open-hands "what?"
-    const nod = Math.max(0, Math.sin(seg(t, B.notyou, B.notyou + 1) * Math.PI * 3)) * ss(seg(t, B.notyou, B.notyou + .2)) * (1 - ss(seg(t, B.notyou + .9, B.notyou + 1.1)));
-    M.userData.head.rotation.x = .3 * nod;
-    place(GHOST, 0, 0, -.4); look(GHOST, ss(seg(t, B.usual, B.usual + .4)), 1, 1); place(SNOW, 0, 0, -.4); SNOW.material.opacity = .28 * ss(seg(t, B.usual, B.usual + .4));
-    const [ax, ay] = projObj(A, 1.9), [mx, my] = projObj(M, 1.9);
-    drawTags.push(() => tag(ax, ay - 70, ['December?'], { a: ss(seg(t, B.weird, B.weird + .2)) * (1 - ss(seg(t, B.mpls - .2, B.mpls))), px: 46, anchor: [ax, ay] }));
-    drawTags.push(() => tag(mx, my - 70, ['not just you'], { a: ss(seg(t, B.notyou, B.notyou + .2)) * (1 - ss(seg(t, B.mpls - .2, B.mpls))), px: 46, inv: true, anchor: [mx, my] }));
-    drawTags.push(() => tag(CX, 620, ['0 cm of snow'], { a: ss(seg(t, B.nosnow, B.nosnow + .2)), px: 72, inv: true, sub: 'MINNEAPOLIS · 3 DECEMBER' }));
-    drawTags.push(() => tag(CX, 780, ['usually ~20 cm'], { a: ss(seg(t, B.cm20, B.cm20 + .2)), px: 48 }));
+    setCam(-.35, 1.55, 0, lerp(-14, 10, eio(u)), lerp(6, 9, u), lerp(8.8, 8.2, eio(u)), 40);
+    place(SWALL, 0, 0, -1.4); look(SWALL, .9, 1, 0);
+    place(CNT, .45, 0, -.35); look(CNT, 1, 1, 0);
+    const ring = ss(seg(t, B.call, B.call + .15)) * (1 - ss(seg(t, B.cust, B.cust + .3))); CNT.userData.hs.position.y = .2 + Math.abs(Math.sin(t * 40)) * .05 * ring; look(CNT.userData.tel, 1, 1 + ring * .5, ring);
+    const O = PEOPLE[1]; place(O, .45, 0, -.95, 0); look(O, 1, 1, 0); // owner behind the counter
+    const shrug = ss(seg(t, B.call, B.call + .3)); O.userData.AR.rotation.z = .7 * shrug; O.userData.AL.rotation.z = -.7 * shrug;
+    const C = PEOPLE[0]; place(C, -1.15, 0, .55, .6); look(C, 1, 1, 0);
+    C.userData.AR.rotation.x = -1.25; C.userData.AR.rotation.z = -.25; C.userData.head.rotation.x = .15;
+    const hp = handPos(C); place(PH, hp.x, hp.y + .16, hp.z + .04, .6); PH.scale.setScalar(3.0); PH.rotation.x = -.35; look(PH, 1, 1.2, ss(seg(t, B.book, B.book + .3)));
+    const [phx, phy] = projObj(PH, 0); glows.push(() => halo(phx, phy, 110, .5, true));
+    const [cxh, cyh] = projObj(C, 1.9), [oxh, oyh] = projObj(O, 1.9);
+    drawTags.push(() => tag(cxh, cyh - 60, ['book online?'], { a: ss(seg(t, B.book, B.book + .2)) * (1 - ss(seg(t, B.cust - .2, B.cust))), px: 46, inv: true, anchor: [cxh, cyh] }));
+    drawTags.push(() => tag(oxh, oyh - 60, ['call us?'], { a: ss(seg(t, B.call, B.call + .2)) * (1 - ss(seg(t, B.cust - .2, B.cust))), px: 46, anchor: [oxh, oyh] }));
+    drawTags.push(() => tag(CX, 600, ['search · book · pay'], { a: ss(seg(t, B.cust + .4, B.cust + .7)), px: 62, inv: true, sub: 'ON THEIR PHONES' }));
   }
 
-  if (S === 5) { // CTA: a puffer coat still on its rack; the person walks past it in a T-shirt
+  if (S === 5) { // close: a 2 m phone sign stands in the shop; booking slots fill with ticks; owner and customer both happy
     const u = seg(t, SC[5], DUR);
-    setCam(0, 1.75, 0, lerp(-10, 6, eio(u)), lerp(6, 9, u), lerp(7.6, 7.0, eio(u)), 38);
-    place(RACK, .5, 0, -.2, -.2); look(RACK, 1, 1, 0); look(RACK.userData.coat, 1, 1.2, .9);
-    const P = PEOPLE[0]; const wk = clamp(u * 1.6); place(P, lerp(-1.6, -.55, eo(wk)), 0, .2, lerp(R90, .35, ss(seg(wk, .7, 1)))); P.userData.head.rotation.y = .55 * ss(seg(t, SC[5] + 1.6, SC[5] + 2.2)); look(P, 1, 1, 0); walkPose(P, t * 9, 1 - ss(seg(wk, .7, 1)));
-    const [cx, cy] = projObj(RACK.userData.coat, -.5); glows.push(() => halo(cx, cy, 150, .45, true));
-    const head = "Send this to the friend who still hasn't taken out their winter coat.";
-    const font = '68px Serif', ls = wrap(head, font, 720), words = head.split(' ');
-    let wi = 0; const tl = LINES.find(l => l.sc === 5);
-    drawTags.push(() => { g.save(); g.textAlign = 'left'; g.font = font; wi = 0;
-      ls.forEach((ln, li) => {
-        const lw = textW(ln, font); let x = CX - lw / 2; const y = 370 + li * 80;
-        for (const w of ln.split(' ')) {
-          const kk = head.indexOf(w, words.slice(0, wi).join(' ').length); const tw = tl.start + tl.dur * kk / head.length;
-          const a = ss(seg(t, tw - .08, tw + .15)); g.globalAlpha = a; g.font = font; g.fillStyle = kk >= head.indexOf('winter coat') ? '#5F8A00' : CSS.ink; g.fillText(w, x, y + (1 - a) * 8);
-          x += textW(w + ' ', font); wi++;
-        }
-      });
-      g.restore(); });
-    const t0 = tl.start + tl.dur + .1, hA = ss(seg(t, t0 + .3, t0 + .7));
+    setCam(-.1, 2.15, 0, lerp(-10, 6, eio(u)), lerp(4, 7, u), lerp(9.6, 9.0, eio(u)), 38);
+    SWALL.visible = false;
+    place(CNT, .75, 0, -.9, -.2); look(CNT, .8, 1, 0);
+    const up = sp(seg(t, SC[5] + .1, SC[5] + .7)); place(BIGP, -.1, 0, -.3, .12); BIGP.scale.set(1, Math.max(.001, up), 1); look(BIGP, 1, 1, 0);
+    const lit = [B.web, B.bk, B.auto, B.there]; BIGP.userData.ticks.forEach((k, i) => { const a = ss(seg(t, lit[i], lit[i] + .25)); k.visible = a > .02; k.scale.setScalar(Math.max(.001, sp(seg(t, lit[i], lit[i] + .3)))); look(k, 1, 1, 1); });
+    look(BIGP.userData.btn, 1, 1 + .4 * ss(seg(t, B.there, B.there + .3)), ss(seg(t, B.there, B.there + .3)));
+    const O = PEOPLE[1]; place(O, .7, 0, -1.45, -.2); look(O, 1, 1, 0); const wave = ss(seg(t, B.there, B.there + .3)); O.userData.AR.rotation.z = 2.4 * wave + Math.sin(t * 10) * .2 * wave;
+    const C = PEOPLE[0]; place(C, -1.05, 0, .45, .7); look(C, 1, 1, 0); C.userData.AR.rotation.x = -1.3 * ss(seg(t, B.bk, B.bk + .3)); // taps the screen
+    const [bx, by] = projObj(BIGP.userData.btn, .3); glows.push(() => halo(bx, by, 120, .5 * ss(seg(t, B.there, B.there + .3)), true));
+    drawTags.push(() => { g.save(); g.globalAlpha = ss(seg(t, B.mb - .1, B.mb + .2)); g.textAlign = 'center'; g.fillStyle = CSS.ink; g.font = '600 30px Jost'; g.letterSpacing = '5px'; g.fillText('MOODBOD BUILDS', CX, 350); g.restore(); });
+    [['websites', B.web, -240], ['bookings', B.bk, -38], ['automations', B.auto, 202]].forEach(([w, tb, dx]) => drawTags.push(() => tag(CX + dx, 470, [w], { a: ss(seg(t, tb, tb + .2)), px: 42, inv: true })));
+    drawTags.push(() => headline(["Don't wait for", 'your 2034.'], 590, 70, [null, '2034.'], [ss(seg(t, B.wait, B.wait + .2)), ss(seg(t, B.w2034, B.w2034 + .2))]));
+    const tl = LINES.find(l => l.sc === 5), t0 = tl.start + tl.dur, hA = ss(seg(t, t0 + .1, t0 + .5));
     drawTags.push(() => {
-      const font = '54px Serif', h = '@moodbod.agency', w = textW(h, font);
-      g.save(); g.globalAlpha = hA; g.textAlign = 'center'; g.fillStyle = CSS.ink; g.font = '600 24px Jost'; g.letterSpacing = '4px'; g.fillText('FOLLOW FOR MORE', CX, 585); g.letterSpacing = '0px';
-      g.fillStyle = CSS.lime; g.beginPath(); g.roundRect(CX - w / 2 - 16, 604, w + 32, 66, 12); g.fill();
-      g.font = font; g.fillStyle = '#111'; g.fillText(h, CX, 653); g.restore();
+      const font = '50px Serif', h = '@moodbod.agency', w = textW(h, font);
+      g.save(); g.globalAlpha = hA; g.textAlign = 'center'; g.fillStyle = CSS.lime; g.beginPath(); g.roundRect(CX - w / 2 - 16, 740, w + 32, 62, 12); g.fill();
+      g.font = font; g.fillStyle = '#111'; g.fillText(h, CX, 786); g.restore();
     });
   }
 

@@ -1,5 +1,5 @@
 {
- "total": 35.138,
+ "total": 30.999,
  "scenes": [
   {
    "start": 0.0,
@@ -15,85 +15,85 @@
   },
   {
    "start": 4.576,
-   "dur": 6.209,
+   "dur": 5.419,
    "lines": [
     {
      "who": "narrator",
-     "text": "2 degrees. November ran more than 2\u00b0C hotter than before the factories.",
+     "text": "November ran more than 2\u00b0C hotter than before the factories.",
      "start": 4.576,
-     "dur": 4.757
+     "dur": 3.968
     },
     {
      "who": "narrator",
      "text": "The first month ever.",
-     "start": 9.493,
+     "start": 8.704,
      "dur": 0.981
     }
    ]
   },
   {
-   "start": 10.635,
-   "dur": 7.425,
+   "start": 9.845,
+   "dur": 5.483,
    "lines": [
     {
      "who": "narrator",
-     "text": "The first 1\u00b0 month was in 1990. It took 26 years to reach 1.5.",
-     "start": 10.635,
-     "dur": 5.355
+     "text": "It took 26 years to go from 1 degree to 1.5.",
+     "start": 9.845,
+     "dur": 3.413
     },
     {
      "who": "narrator",
      "text": "Then only 10 years to reach 2.",
-     "start": 16.149,
+     "start": 13.419,
      "dur": 1.6
     }
    ]
   },
   {
-   "start": 17.909,
-   "dur": 3.659,
+   "start": 15.179,
+   "dur": 2.059,
    "lines": [
     {
      "who": "narrator",
-     "text": "Parts of the Arctic ran 12 to 16 degrees above normal.",
-     "start": 17.909,
-     "dur": 3.349
+     "text": "The future showed up 8 years early.",
+     "start": 15.179,
+     "dur": 1.749
     }
    ]
   },
   {
-   "start": 21.419,
-   "dur": 9.289,
+   "start": 17.088,
+   "dur": 6.665,
    "lines": [
     {
      "who": "friend",
-     "text": "Is it just me, or is December weird?",
-     "start": 21.539,
-     "dur": 2.325
+     "text": "Hi, can I book online?",
+     "start": 17.208,
+     "dur": 1.685
     },
     {
      "who": "mate",
-     "text": "It's not just you.",
-     "start": 24.144,
-     "dur": 1.387
+     "text": "Uh... call us?",
+     "start": 19.173,
+     "dur": 1.195
     },
     {
      "who": "narrator",
-     "text": "In Minneapolis, there's still no snow. Usually there's 20 cm by now.",
-     "start": 25.811,
-     "dur": 4.587
+     "text": "Your customers already search, book and pay on their phones.",
+     "start": 20.648,
+     "dur": 2.795
     }
    ]
   },
   {
-   "start": 30.557,
-   "dur": 4.581,
+   "start": 23.603,
+   "dur": 7.397,
    "lines": [
     {
      "who": "narrator",
-     "text": "Send this to the friend who still hasn't taken out their winter coat.",
-     "start": 30.557,
-     "dur": 3.371
+     "text": "Moodbod builds the websites, bookings and automations that get you there first. Don't wait for your 2034.",
+     "start": 23.603,
+     "dur": 6.187
     }
    ]
   }
