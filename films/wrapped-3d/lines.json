@@ -1,0 +1,107 @@
+{
+ "total": 26.765,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 5.078,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Yesterday, people all over the world posted an ad for Spotify.",
+     "start": 0.0,
+     "dur": 3.648
+    },
+    {
+     "who": "narrator",
+     "text": "Nobody paid them.",
+     "start": 3.808,
+     "dur": 0.96
+    }
+   ]
+  },
+  {
+   "start": 4.928,
+   "dur": 5.867,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "It's called Wrapped. It dropped on December 2.",
+     "start": 4.928,
+     "dur": 2.389
+    },
+    {
+     "who": "narrator",
+     "text": "Your top songs, your listening age, even an audio twin.",
+     "start": 7.477,
+     "dur": 3.008
+    }
+   ]
+  },
+  {
+   "start": 10.645,
+   "dur": 3.553,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Last year, over 300 million people interacted with it.",
+     "start": 10.645,
+     "dur": 3.243
+    }
+   ]
+  },
+  {
+   "start": 14.048,
+   "dur": 5.387,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Nobody shares an ad.",
+     "start": 14.048,
+     "dur": 1.109
+    },
+    {
+     "who": "narrator",
+     "text": "But everybody shares themselves.",
+     "start": 15.317,
+     "dur": 1.472
+    },
+    {
+     "who": "narrator",
+     "text": "Spotify just signs its name in the corner.",
+     "start": 16.949,
+     "dur": 2.176
+    }
+   ]
+  },
+  {
+   "start": 19.285,
+   "dur": 3.227,
+   "lines": [
+    {
+     "who": "friend",
+     "text": "What's your top song?",
+     "start": 19.405,
+     "dur": 1.216
+    },
+    {
+     "who": "mate",
+     "text": "Don't judge me.",
+     "start": 20.901,
+     "dur": 1.301
+    }
+   ]
+  },
+  {
+   "start": 22.363,
+   "dur": 4.402,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who posted their Wrapped before breakfast.",
+     "start": 22.483,
+     "dur": 3.072
+    }
+   ]
+  }
+ ]
+}

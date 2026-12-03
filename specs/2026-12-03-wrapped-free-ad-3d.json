@@ -1,0 +1,36 @@
+{
+ "slug": "2026-12-03-wrapped-free-ad-3d",
+ "format": "3d wireframe",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "friend": {"voice": "af_jessica", "speed": 1.06},
+  "mate": {"voice": "bm_george", "speed": 1.02}
+ },
+ "scenes": [
+  {"lines": [
+   {"t": "Yesterday, people all over the world posted an ad for Spotify.", "show": "Yesterday, people all over the world posted an ad for Spotify."},
+   {"t": "Nobody paid them.", "show": "Nobody paid them."}
+  ]},
+  {"lines": [
+   {"t": "It's called Wrapped. It dropped on December second.", "show": "It's called Wrapped. It dropped on December 2."},
+   {"t": "Your top songs, your listening age, even an audio twin.", "show": "Your top songs, your listening age, even an audio twin."}
+  ]},
+  {"lines": [
+   {"t": "Last year, over three hundred million people interacted with it.", "show": "Last year, over 300 million people interacted with it."}
+  ]},
+  {"lines": [
+   {"t": "Nobody shares an ad.", "show": "Nobody shares an ad."},
+   {"t": "But everybody shares themselves.", "show": "But everybody shares themselves."},
+   {"t": "Spotify just signs its name in the corner.", "show": "Spotify just signs its name in the corner."}
+  ]},
+  {"lines": [
+   {"who": "friend", "t": "What's your top song?", "show": "What's your top song?"},
+   {"who": "mate", "t": "Don't judge me.", "show": "Don't judge me."}
+  ]},
+  {"lines": [
+   {"t": "Send this to the friend who posted their Wrapped before breakfast.", "show": "Send this to the friend who posted their Wrapped before breakfast."}
+  ]}
+ ]
+}
