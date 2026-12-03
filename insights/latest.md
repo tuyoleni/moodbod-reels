@@ -1,35 +1,42 @@
-# Moodbod insights 2026-12-03 (Instagram API, lifetime, 46 items / 35 reels, 390 followers)
-Reel median 162 views (171 since 17 Nov), avg watch 11.3s. Same caveat as yesterday: 13 log.md permalinks from 24 Nov - 1 Dec (prime-day, blockbuster, fyre, tropicana, pokemon, hubspot, jcrew, chevy, oscars, klarna, nuggets, salon, 300m) are NOT in the API feed; verify they published. The 4 new 3D reels are <24h old trial reels, posted 00:09-01:14 and 08:26 local: numbers will still rise.
+# Moodbod insights 2026-12-04 (Instagram API, lifetime, 390 followers, media_count 42)
+Reel median 168 views (n=41 reels; 180 since 17 Nov, n=35). 6 reels from 3 Dec are <20h old (trial reels): numbers still rising. Still missing from the API feed: the 13 log.md permalinks of 24 Nov - 1 Dec (prime-day ... 300m-button); verify they published.
 
-## Formats (logged + matched)
-- 3d wireframe (n=5): median 147 views, 0 saves, 0 shares, 11.3s watch. Decoy 1379 / 6 saves / 18.5s; car-wash 136, reply-clock 156, tenth-second 122, price-ending 147. Without decoy it is ~0.9x median.
-- character-scene (n=5): median 161 views, 0 saves, 0 shares, 11.6s watch (120-250).
-- Verdict: no format difference. The 3D look did NOT carry the decoy result; the topic/hook did. Best single format result is still study-story (any look); worst is outage explainer character-scene. Weak (<10 each, new reels immature).
-- Use more: study story where the viewer is the subject ("you didn't choose that"), not "a business did X". Keep 3D only if the next one is posted at a good slot.
+## Formats (log.md last column, matched)
+- 3d wireframe (all variants, n=11): median 156 views, 2 breakouts: decoy 1381 (6 saves, 18.5s) and wrapped-free-ad 1358 (5 shares = account record, 1 save, 39 likes, 12.3s). Rest 122-358.
+- 3d news-hook sub-type (n=4): wrapped 1358, two-degrees-color 294, ask-the-bot-color 156 (10h old), couch-store 136. Median 225.
+- character-scene (n=5): median 161 (120-250), 0 saves/shares. Worst format; stop outage explainers.
+- Pre-log study stories (18 Nov flat look): cafeteria 1913, jam 1628, crossing button 1535. Still the best results on the account.
+- Verdict: best = study story / news story where the VIEWER personally did the thing (picked the middle size, posted their Wrapped, pressed the button); look is secondary. Worst = character-scene outage explainer. Use more: 3D colour with a viewer-did-it hook. Weak n (<10 per sub-type).
 
-## Top 3 by views (x account median 162)
-1. Cafeteria food taste (18 Nov) 1913 views (11.8x), 4 saves, 2 shares, 44 likes, 18.8s watch
-2. Jam 24 vs 6 (18 Nov) 1628 (10x), 5 saves, 27 likes
-3. Crossing button (18 Nov) 1535 (9.5x), 37 likes; decoy-3d 1379 (8.5x), 6 saves is #4
-## Bottom 3 (reels, since 17 Nov)
-1. IKEA-effect flat-pack box (21 Nov) 10 views, 3.0s watch
-2. "You can fix one thing this week" (20 Nov) 62 views, 1.7s watch
-3. tenth-second-3d (1 Dec, 01:14 local, trial) 122 views; healthcare-gov 120
-Pattern: all 4 winners hook on an everyday thing the viewer did (button, jam, cafeteria, menu size) and hold 17-19s watch. Losers are business/tech lessons, 2-11s watch.
+## Top 3 by views (x median 168)
+1. Cafeteria food taste (18 Nov) 1913 (11.4x), 4 saves, 2 shares, 18.8s
+2. Jam 24 vs 6 (18 Nov) 1628 (9.7x), 5 saves, 17.7s
+3. Crossing button (18 Nov) 1535 (9.1x); then decoy-3d 1381 (8.2x) and wrapped-free-ad-3d 1358 (8.1x, 5 shares, in <24h)
+## Bottom 3 (since 17 Nov)
+1. IKEA-effect flat-pack (21 Nov) 10 views, 3.0s watch
+2. "You can fix one thing this week" (20 Nov) 62, 1.7s
+3. Healthcare.gov (21 Nov) 120, 7.1s; tenth-second-3d 122; couch-store-3d 136 (news but nobody watching did it)
+
+## Patterns
+- Hook: winners name something the viewer did ("You didn't choose that", "Yesterday, people posted an ad for Spotify"). Couch-store ($17.5M/min, US shoppers) and climate had news but no personal act: 136 / 294.
+- Shares: wrapped (no DM word, send-to-a-friend CTA, no selling) got 5 shares, more than any DM-keyword reel.
+- Watch: breakouts 12-19s avg; everything else 10-13s.
+- Slot: wrapped 08:45 and first-glance 08:28 local beat the midnight batch (122-156) and 13:15-14:02 posts; morning is NOT a dead slot (yesterday's advice to drop 08:07 is withdrawn).
+- Colour vs mono: only colour versions posted; untested.
 
 ## Do more / stop
-- More: everyday-life psychology the viewer has personally done; aim watch time >17s; 1-2 posts/day at afternoon slots.
-- Stop: 3 posts within an hour after midnight (dec 1-2 batch all ~120-156); outage/tech explainers; "a business owner should..." framing in the first 3s.
+- More: news-of-the-week people personally took part in, 1 reel per slot, send-to-a-friend CTA, no pitch in first 10s.
+- Stop: 4-6 posts per Windhoek day (3 Dec: 6 posts; later ones 136-156); news where the viewer is a bystander; character-scene outages.
 
 ## 5 topic ideas (real, widely recalled, not in log.md)
-1. Domino's Pizza Tracker (2008): watching progress makes waiting feel shorter
-2. Costco $1.50 hot dog, unchanged since 1985: the loss-leader anchor
-3. Amazon 1-Click (patented 1999): removing one step
-4. Zappos rep's 10h29m customer call (2012): service as marketing
-5. Disney posting longer queue times than real: beating expectations
+1. Elevator "close door" buttons that do nothing (NYT 2016) - sibling of the crossing-button winner
+2. Why milk sits at the back of the supermarket
+3. Menus without "$" signs: diners spent more (Cornell hotel school, 2009)
+4. Netflix "Are you still watching?" / autoplay next episode
+5. IKEA's one-way maze: you came for a lamp
 
-## Best slots (Windhoek = UTC+2)
-Winners went out 11:42, 16:08, 18:19, 19:34 local. Midnight-1am and before 08:00 underperform. Keep 12:00 / 15:37 / 20:19; drop 08:07 to test.
+## Best slots (Windhoek UTC+2)
+Breakouts: 11:42, 16:08, 18:19, 19:34, 19:34 (decoy), 08:45 (wrapped). Avoid 22:00-02:00. Keep 08:07 / 12:00 / 15:37 / 20:19, max 3 posts/day.
 
 ## Experiment for tomorrow
-One reel only, at ~16:00 local: an everyday-behaviour study story (Domino's tracker) in the 3D look. Compare to decoy 1379 at 48h. Change only slot vs the Dec 2 3D batch.
+Elevator close-button study story in 3D colour at 08:07, send-to-a-friend CTA, no DM word. Compare to crossing button (1535) and wrapped (1358) at 24h. Only one variable vs wrapped: study vs news.

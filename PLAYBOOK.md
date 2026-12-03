@@ -52,3 +52,6 @@ Instagram API: study stories (jam 1628, cafeteria 1913, crossing button 1534, de
 
 ## Analysis note 2026-12-03 (data-backed, weak n)
 The "3d wireframe = winning format" label in log.md is not supported: 3D n=5 median 147 views (car-wash 136, reply 156, tenth 122, price 147) vs character-scene 161; only decoy (1379) broke out. Winners share a viewer-is-the-subject everyday hook and 17-19s avg watch, not a look. Dec 1-2 3D posts were batched after midnight local, which confounds this.
+
+## Analysis note 2026-12-04 (data-backed, weak n)
+Caption rule "single CTA as a DM keyword" is not what earns shares: wrapped-free-ad-3d (no DM word, send-to-a-friend CTA, no selling) got 5 shares in <24h, the account record; DM-keyword reels average ~0 shares. Second 3D breakout (1358 views) confirms the lever is a hook about something the viewer personally did, not the look; news where the viewer is a bystander (couch-store 136) flopped. Morning slot 08:28-08:45 performed above median.
