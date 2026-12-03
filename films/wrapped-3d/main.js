@@ -1,4 +1,4 @@
-// Wrapped: free ads (Spotify Wrapped 2026, 2 Dec) — decoy-3d format.
+// Wrapped: free ads (Spotify Wrapped 2026, 2 Dec) — decoy-3d format, metric scale.
 import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
@@ -157,16 +157,23 @@ function halo(x, y, r, a = 1, lime = false) {
   gr.addColorStop(0, `rgba(${c},.85)`); gr.addColorStop(.25, `rgba(${c},.25)`); gr.addColorStop(1, `rgba(${c},0)`);
   g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
 }
-function pawn(s = 1) { // a person: head, torso, two arms, two legs (limbs swing when walking)
+const HEADS = [];
+function pawn(s = 1) { // a person in metres: 1.75 m tall (legs ~45% of height). Head = smooth outline that always faces the camera (see faceCam), never a wire globe.
   const G = new THREE.Group(), I = new THREE.Group(); G.add(I);
-  I.add(obj(new THREE.BoxGeometry(.17, .3, .1).translate(0, .43, 0), 2.2, 20));
-  I.add(obj(new THREE.CylinderGeometry(.04, .04, .08, 8).translate(0, .62, 0), 2, 20)); // neck
-  { const hd = obj(new THREE.SphereGeometry(.115, 14, 10).translate(0, .75, 0), 2.4, 1); hd.userData.head = 1; I.add(hd); } // clearly visible head
+  I.add(obj(new THREE.BoxGeometry(.2, .3, .11).translate(0, .59, 0), 2.2, 20));
+  I.add(obj(new THREE.BoxGeometry(.21, .05, .12).translate(0, .445, 0), 2, 20));
+  I.add(obj(new THREE.CylinderGeometry(.03, .035, .05, 8).translate(0, .765, 0), 2, 20));
+  const hf = new THREE.Mesh(new THREE.SphereGeometry(.066, 16, 12), fillMat()); hf.scale.y = 1.2; hf.position.y = .84; I.add(hf);
+  const rp = []; for (let k = 0; k < 40; k++) { const a = k / 40 * 6.2832, b = (k + 1) / 40 * 6.2832; rp.push(Math.cos(a) * .066, Math.sin(a) * .08, 0, Math.cos(b) * .066, Math.sin(b) * .08, 0); }
+  const hr = segs(rp, 2.6, 1); hr.userData.base = 1; hr.position.y = .84; I.add(hr); HEADS.push(hr);
   const limb = (x, y, w, h) => { const P = new THREE.Group(); P.position.set(x, y, 0); P.add(obj(new THREE.BoxGeometry(w, h, w).translate(0, -h / 2, 0), 2, 20)); I.add(P); return P; };
-  G.userData.L = limb(-.04, .28, .06, .28); G.userData.R = limb(.04, .28, .06, .28);
-  G.userData.AL = limb(-.11, .54, .045, .24); G.userData.AR = limb(.11, .54, .045, .24);
-  G.scale.setScalar(s * .8); G.userData.I = I; return G;
+  G.userData.L = limb(-.055, .44, .075, .44); G.userData.R = limb(.055, .44, .075, .44);
+  G.userData.AL = limb(-.135, .73, .05, .33); G.userData.AR = limb(.135, .73, .05, .33);
+  G.scale.setScalar(s * PK); G.userData.I = I; return G;
 }
+const PK = 1.75 / .935; // model units -> metres
+const _q = new THREE.Quaternion();
+function faceCam() { for (const h of HEADS) { if (!h.parent) continue; h.parent.getWorldQuaternion(_q); h.quaternion.copy(_q.invert()).multiply(camera.quaternion); } }
 function walkPose(p, ph, amt) { const a = Math.sin(ph) * .6 * amt; p.userData.L.rotation.x = a; p.userData.R.rotation.x = -a; p.userData.AL.rotation.x = -a * .8; p.userData.AR.rotation.x = a * .8; }
 
 
@@ -180,7 +187,7 @@ function card(portrait = true) { // a share card: frame, a portrait (head + shou
   if (portrait) p.push(...ringXY(.15, 18, 0, -.1, .012, .25, Math.PI - .25)); else p.push(-.12, .1, .012, .12, .1, .012);
   [-.15, -.19].forEach((y, i) => p.push(-.14, y, .012, i ? .04 : .12, y, .012));
   const L = segs(p, 1.6, .9); L.userData.base = .9; G.add(L);
-  const c = obj(new THREE.SphereGeometry(.024, 8, 6).translate(.15, -.24, .014), 1.6, 1); G.add(c); G.userData.corner = c;
+  const c = new THREE.Group(); const cr = segs(ringXY(.024, 20, .15, -.24, .014), 2, 1); cr.userData.base = 1; c.add(cr); G.add(c); G.userData.corner = c; // flat round mark, not a globe
   return G;
 }
 function billboard() { // two posts, a big frame, 12 slots
@@ -204,7 +211,16 @@ function giftBox() { // box with ribbon, lid on top with a bow
   [-1, 1].forEach(s2 => { const b = obj(new THREE.TorusGeometry(.13, .03, 6, 16).translate(0, 0, 0), 2, 20); b.position.set(.13 * s2, .3, 0); b.rotation.set(0, R90 * .4 * s2, .6 * s2); lid.add(b); });
   G.userData.lid = lid; return G;
 }
-function house() { const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(.4, .32, .36).translate(0, .16, 0), 1.8)); const roof = obj(new THREE.CylinderGeometry(.26, .26, .42, 3).rotateZ(R90).rotateX(R90 * 0).translate(0, .4, 0), 1.8, 20); roof.rotation.y = R90; G.add(roof); const w = obj(new THREE.BoxGeometry(.1, .1, .01).translate(0, .17, .185), 1.4); G.add(w); G.userData.win = w; return G; }
+function house() { // 4 m x 3.2 m house in scene units: walls, gable roof with the ridge UP, a door, a window
+  const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(.4, .3, .36).translate(0, .15, 0), 1.8));
+  const sh = new THREE.Shape(); sh.moveTo(-.23, 0); sh.lineTo(.23, 0); sh.lineTo(0, .17); sh.lineTo(-.23, 0);
+  G.add(obj(new THREE.ExtrudeGeometry(sh, { depth: .4, bevelEnabled: false }).translate(0, .3, -.2), 1.8, 20));
+  G.add(obj(new THREE.BoxGeometry(.08, .16, .01).translate(-.1, .08, .185), 1.4));
+  const w = obj(new THREE.BoxGeometry(.1, .08, .01).translate(.08, .17, .185), 1.4); G.add(w); G.userData.win = w; return G; }
+function phoneR() { // a real phone: 7.5 x 15.5 cm; the share card sits on its screen
+  const G = new THREE.Group(); G.add(obj(new THREE.BoxGeometry(.075, .155, .009), 2.2));
+  const C = card(); C.scale.setScalar(.2); C.position.z = .006; G.add(C); G.userData.card = C; return G; }
+function handPos(P, side = 'AR') { P.updateWorldMatrix(true, true); return P.userData[side].localToWorld(new THREE.Vector3(0, -.34, 0)); }
 
 const BB = billboard(); scene.add(BB);
 const FLY = Array.from({ length: 12 }, () => { const o = card(); scene.add(o); return o; });
@@ -212,7 +228,8 @@ const GIFT = giftBox(); scene.add(GIFT);
 const TOWN = Array.from({ length: 30 }, () => { const o = house(); scene.add(o); return o; });
 const TC = Array.from({ length: 30 }, () => { const o = card(); scene.add(o); return o; });
 const HERO = card(); scene.add(HERO); const ADC = card(false); scene.add(ADC);
-const PEOPLE = Array.from({ length: 6 }, () => { const p = pawn(1.5); scene.add(p); return p; });
+const PH = Array.from({ length: 8 }, () => { const o = phoneR(); scene.add(o); return o; });
+const PEOPLE = Array.from({ length: 6 }, () => { const p = pawn(1); scene.add(p); return p; });
 
 // ------------------------------------------------------------------ beats
 const B = {
@@ -223,7 +240,7 @@ const B = {
   q: at("What's your top"), judge: at("Don't judge"),
 };
 const shot = t => { let i = 0; for (let k = 0; k < SC.length; k++) if (t >= SC[k] - .02) i = k; return i; };
-function hideAll() { [BB, ...FLY, GIFT, ...TOWN, ...TC, HERO, ADC, ...PEOPLE, DOT].forEach(o => { o.visible = false; o.scale.setScalar(1); }); PEOPLE.forEach(p => { p.scale.setScalar(1.2); ['L', 'R', 'AL', 'AR'].forEach(k => p.userData[k].rotation.set(0, 0, 0)); p.userData.I.rotation.set(0, 0, 0); }); GIFT.userData.lid.position.set(0, .75, 0); GIFT.userData.lid.rotation.set(0, 0, 0); }
+function hideAll() { [BB, ...FLY, GIFT, ...TOWN, ...TC, HERO, ADC, ...PH, ...PEOPLE, DOT].forEach(o => { o.visible = false; o.scale.setScalar(1); }); PEOPLE.forEach(p => { p.scale.setScalar(PK); ['L', 'R', 'AL', 'AR'].forEach(k => p.userData[k].rotation.set(0, 0, 0)); p.userData.I.rotation.set(0, 0, 0); }); GIFT.userData.lid.position.set(0, .75, 0); GIFT.userData.lid.rotation.set(0, 0, 0); }
 function headline(lines, y, px, hl, alphas) {
   const font = `${px}px Serif`; g.save(); g.font = font; g.textAlign = 'left';
   lines.forEach((ln, i) => {
@@ -245,22 +262,23 @@ function renderOne(t, main) {
   const S = shot(t), drawTags = [], glows = [];
   hideAll(); g.clearRect(0, 0, W, H); RINGS.visible = false;
 
-  if (S === 0) { // a crowd sends cards up onto a billboard, one by one; the board fills itself for free
+  if (S === 0) { // a crowd (1.75 m people) holds up phones; each sends a poster up onto a 6 m billboard
     const u = seg(t, 0, SC[1]);
-    setCam(0, 1.85, 0, lerp(-12, 8, eio(u)), lerp(4, 7, u), lerp(9.0, 8.2, eio(u)), 38);
-    place(BB, 0, 0, -1.0); look(BB, 1, 1, 0);
-    const xs = [-1.5, -.9, -.3, .3, .9, 1.5];
-    PEOPLE.forEach((P, i) => { place(P, xs[i], 0, 1.0, Math.PI + (i - 2.5) * .05); look(P, .9, 1, 0); });
+    setCam(0, 4.1, 0, lerp(-12, 8, eio(u)), lerp(5, 9, u), lerp(16.5, 15.6, eio(u)), 38);
+    place(BB, 0, 0, -1.6); BB.scale.setScalar(2.2); look(BB, 1, 1, 0);
+    const xs = [-1.9, -1.15, -.4, .4, 1.15, 1.9];
+    PEOPLE.forEach((P, i) => { place(P, xs[i], 0, 1.2, Math.PI + (i - 2.5) * .06); look(P, .95, 1, 0); P.userData.AR.rotation.x = -2.5; P.userData.AR.rotation.z = .15; P.userData.I.rotation.x = -.06;
+      const hp = handPos(P); const ph = PH[i]; place(ph, hp.x, hp.y + .06, hp.z, Math.PI + .2); ph.rotation.x = -.35; look(ph, 1, 1, 0); });
     FLY.forEach((C, i) => {
-      const t0 = -.5 + i * .36, uu = seg(t, t0, t0 + .9); if (t < t0) return;
-      const pi = (i * 5) % 6, P = PEOPLE[pi]; const k = 1 - Math.abs(clamp((t - t0) / .45) * 2 - 1); holdUp(P, Math.max(P.userData.AR.rotation.x / -2.6, k));
-      const s = BB.userData.slots[i]; const from = V3(xs[pi] + .1, 1.25, 1.0), to = V3(s[0], s[1] - 1.0 + 1.0, -1.0 + .1);
-      const pos = arc(from, V3(s[0], s[1], -.92), eio(uu), .5); place(C, pos.x, pos.y, pos.z, (1 - eo(uu)) * 2.5); C.rotation.x = (1 - uu) * -.6;
-      C.scale.setScalar(.9 + .1 * sp(seg(t, t0 + .85, t0 + 1.2))); look(C, 1, 1, uu > .99 ? .0 : 0);
+      const t0 = -.5 + i * .36, uu = seg(t, t0, t0 + 1.0); if (t < t0) return;
+      const pi = (i * 5) % 6, hp = handPos(PEOPLE[pi]); const s0 = BB.userData.slots[i];
+      const to = V3(s0[0] * 2.2, s0[1] * 2.2, -1.6 + .2);
+      const pos = arc(V3(hp.x, hp.y + .1, hp.z), to, eio(uu), .8); place(C, pos.x, pos.y, pos.z, (1 - eo(uu)) * 2.5); C.rotation.x = (1 - uu) * -.6;
+      C.scale.setScalar(lerp(.25, 2.0, eo(uu))); look(C, 1, 1, 0);
     });
     const nb = ss(seg(t, B.nobody, B.nobody + .25));
     if (nb > 0) look(BB, 1, 1.2, nb);
-    const [bx, by] = proj(0, 2.05, -1.0);
+    const [bx, by] = proj(0, 4.5, -1.6);
     glows.push(() => halo(bx, by, 300, nb * .5, true));
     drawTags.push(() => burst(bx, by, t, B.nobody + .05));
     drawTags.push(() => headline(['Yesterday, people', 'posted an ad for Spotify.', 'Nobody paid them.'], 370, 62, [null, 'an ad', 'Nobody paid them.'], [1, 1, nb]));
@@ -271,7 +289,7 @@ function renderOne(t, main) {
     setCam(0, 1.0, 0, lerp(14, -10, eio(u)), lerp(14, 10, u), lerp(7.4, 6.9, eio(u)), 36);
     place(GIFT, 0, 0, 0, .5); look(GIFT, 1, 1, 0);
     const pop = sp(seg(t, B.wrapped + .1, B.wrapped + .55)); const L = GIFT.userData.lid;
-    const fall = eio(seg(t, B.wrapped + .5, B.wrapped + 1.2)); L.position.set(lerp(-.4 * pop, -1.05, fall), lerp(.75 + 1.0 * pop, .6, fall), lerp(.1 * pop, -.5, fall)); L.rotation.set(0, 0, lerp(.7 * pop, 1.4, fall));
+    const fall = eio(seg(t, B.wrapped + .5, B.wrapped + 1.2)); L.position.set(lerp(-.4 * pop, -1.45, fall), lerp(.75 + 1.0 * pop, 0, fall), lerp(.1 * pop, .3, fall)); L.rotation.set(0, lerp(0, .35, fall), lerp(.7 * pop, 0, fall)); // lid lands flat on the floor
     const [gx, gy] = proj(0, .9, 0);
     drawTags.push(() => burst(gx, gy, t, B.wrapped + .3));
     const ks = [[B.top, -.95, 'top songs'], [B.age, 0, 'listening age'], [B.twin, .95, 'audio twin']];
@@ -292,49 +310,56 @@ function renderOne(t, main) {
       const r = Math.floor(i / 6), c = i % 6; const x = (c - 2.5) * .95 + (r % 2) * .2, z = -r * .95 + 1.2; place(Hh, x, 0, z, (hash(i) - .5) * .5); look(Hh, 1 - r * .1, 1, 0);
       const t0 = SC[2] + .2 + (c * .12 + r * .22), ph = ((t - t0) % 1.8 + 1.8) % 1.8; const on = t > t0;
       look(Hh.userData.win, 1, 1, on ? ss(clamp(1 - ph)) : 0);
-      const C = TC[i]; if (on) { const k = clamp(ph / 1.6); place(C, x, .4 + k * 2.4, z, k * 4); C.scale.setScalar(Math.max(.001, sp(clamp(ph * 3)) * (1 - ss(seg(k, .75, 1))))); look(C, 1, 1, (i % 7 === 0) ? 1 : 0); }
+      const C = TC[i]; if (on) { const k = clamp(ph / 1.6); place(C, x, .4 + k * 2.4, z, k * 4); C.scale.setScalar(Math.max(.001, .4 * sp(clamp(ph * 3)) * (1 - ss(seg(k, .75, 1))))); look(C, 1, 1, (i % 7 === 0) ? 1 : 0); }
     });
     drawTags.push(() => tag(CX, 640, ['300,000,000+'], { a: ss(seg(t, B.mil, B.mil + .3)), px: 80, inv: true, sub: 'INTERACTED WITH WRAPPED · 2025' }));
     drawTags.push(() => burst(CX, 560, t, B.mil + .25));
     drawTags.push(() => srcNote(t, 1, 'SPOTIFY NEWSROOM'));
   }
 
-  if (S === 3) { // an ad card falls ignored; a card with your own face goes up; push in on the tiny name in the corner
+  if (S === 3) { // a person drops a paper flyer (an ad) without looking; raises her phone with her own card; push in on the tiny name in the corner
     const u = seg(t, SC[3], SC[4]), pin = eio(seg(t, B.signs - .1, B.corner + .3));
-    const P = PEOPLE[0]; place(P, 0, 0, 0, 0); P.scale.setScalar(1.6); look(P, 1, 1, 0);
-    const up = sp(seg(t, B.every - .05, B.every + .45)); holdUp(P, up * .62); P.userData.AL.rotation.x = -1.6 * up;
-    const ad = ss(seg(t, B.noad + .3, B.noad + 1.0));
-    place(ADC, .9, 1.0 - 1.0 * ad, .4, .3); ADC.rotation.z = ad * 1.3; ADC.rotation.x = -ad * 1.2; ADC.scale.setScalar(1.6); look(ADC, 1 - .7 * ad, 1, 0);
-    place(HERO, 0, lerp(.6, 1.0, up), .35, 0); HERO.scale.setScalar(Math.max(.001, 1.6 * up)); look(HERO, 1, 1.2, 0); look(HERO.userData.corner, 1, 1.5, ss(seg(t, B.corner - .2, B.corner + .2)));
-    const cw = new THREE.Vector3(); HERO.userData.corner.updateWorldMatrix(true, false); cw.set(.15, -.24, .014).applyMatrix4(HERO.matrixWorld);
-    setCam(lerp(0, cw.x, pin), lerp(1.0, cw.y, pin), lerp(0, cw.z, pin), lerp(-10, 4, eio(u)), lerp(6, 3, pin), lerp(5.6, 1.3, pin), 36);
-    const [ax, ay] = projObj(ADC, 0), [hx, hy] = projObj(HERO, .1), [kx, ky] = proj(cw.x, cw.y, cw.z);
-    drawTags.push(() => tag(ax, ay - 160, ['ad'], { a: ss(seg(t, B.noad, B.noad + .2)) * (1 - ad), px: 54, anchor: [ax, ay - 40] }));
-    if (up > .3) glows.push(() => halo(hx, hy, 200, .35 * up * (1 - pin), true));
+    const P = PEOPLE[0]; place(P, 0, 0, 0, 0); look(P, 1, 1, 0);
+    const up = sp(seg(t, B.every - .05, B.every + .45));
+    P.userData.AR.rotation.x = lerp(-.25, -1.85, up); P.userData.AR.rotation.z = lerp(0, .25, up);
+    P.userData.AL.rotation.x = -.9 * (1 - ss(seg(t, B.noad + .2, B.noad + .5)));
+    const hp = handPos(P), ph = PH[0];
+    place(ph, hp.x - .04 * up, hp.y + .07, hp.z + .02, lerp(.6, 0, up)); ph.rotation.x = lerp(-1.2, -.08, up); look(ph, 1, 1.2, 0);
+    const pc = ph.userData.card; look(pc, .4 + .6 * up, 1, 0); look(pc.userData.corner, 1, 1.5, ss(seg(t, B.corner - .2, B.corner + .2)));
+    const hl = handPos(P, 'AL'), ad = ss(seg(t, B.noad + .3, B.noad + 1.1));
+    place(ADC, hl.x - .05 - .2 * ad, lerp(hl.y + .05, .01, ad * ad), hl.z + .05 + .25 * ad, .4); ADC.scale.setScalar(.45); ADC.rotation.x = -.4 - 1.17 * ad; ADC.rotation.z = ad * .8; look(ADC, 1 - .6 * ad, 1, 0);
+    const cw = new THREE.Vector3(); pc.userData.corner.updateWorldMatrix(true, false); cw.set(.15, -.24, .014).applyMatrix4(pc.matrixWorld);
+    const pw = new THREE.Vector3(); ph.getWorldPosition(pw);
+    const fx = lerp(lerp(0, pw.x, up * .5), cw.x, pin), fy = lerp(lerp(1.0, pw.y, up * .5), cw.y, pin), fz = lerp(0, cw.z, pin);
+    setCam(fx, fy, fz, lerp(-10, 2, eio(u)) * (1 - pin), lerp(4, 2, pin), lerp(3.9, .5, pin) - .9 * up * (1 - pin), 36);
+    const [ax, ay] = projObj(ADC, 0), [hx, hy] = projObj(ph, 0), [kx, ky] = proj(cw.x, cw.y, cw.z);
+    drawTags.push(() => tag(ax - 40, ay - 170, ['an ad'], { a: ss(seg(t, B.noad, B.noad + .2)) * (1 - ad), px: 50, anchor: [ax, ay - 20] }));
+    if (up > .3) glows.push(() => halo(hx, hy, 150, .35 * up * (1 - pin), true));
     drawTags.push(() => burst(hx, hy, t, B.them));
-    drawTags.push(() => tag(CX, 600, ['you'], { a: ss(seg(t, B.them, B.them + .2)) * (1 - ss(seg(t, B.signs, B.signs + .2))), px: 70, inv: true }));
+    drawTags.push(() => tag(hx, hy - 200, ['you'], { a: ss(seg(t, B.them, B.them + .2)) * (1 - ss(seg(t, B.signs, B.signs + .2))), px: 70, inv: true, anchor: [hx, hy - 60] }));
     glows.push(() => halo(kx, ky, 160, ss(seg(t, B.corner - .2, B.corner + .2)) * .8, true));
     drawTags.push(() => tag(kx, ky - 220, ['their name'], { a: ss(seg(t, B.corner, B.corner + .25)), px: 56, inv: true, anchor: [kx, ky - 30] }));
   }
 
-  if (S === 4) { // two friends compare cards; one flips hers to show, the other hides his
+  if (S === 4) { // two friends with phones: she turns hers to show him; he hides his behind his back
     const u = seg(t, SC[4], SC[5]);
-    setCam(0, 1.0, 0, lerp(-6, 8, eio(u)), lerp(6, 9, u), lerp(5.4, 5.0, eio(u)), 36);
-    const A = PEOPLE[0], M = PEOPLE[1]; place(A, -.65, 0, 0, R90 - .3); place(M, .65, 0, 0, -R90 + .3); A.scale.setScalar(1.5); M.scale.setScalar(1.5); look(A, 1, 1, 0); look(M, 1, 1, 0);
-    holdUp(A, .55); A.userData.AL.rotation.x = -.3;
-    place(TC[1], -.3, 1.0, .15, R90 - .3 + Math.PI * ss(seg(t, B.q + .1, B.q + .6))); TC[1].scale.setScalar(1.2); look(TC[1], 1, 1, 0);
+    setCam(0, 1.2, 0, lerp(-6, 8, eio(u)), lerp(4, 7, u), lerp(5.0, 4.6, eio(u)), 36);
+    const A = PEOPLE[0], M = PEOPLE[1]; place(A, -.6, 0, 0, R90 - .35); place(M, .6, 0, 0, -R90 + .35); look(A, 1, 1, 0); look(M, 1, 1, 0);
+    A.userData.AR.rotation.x = -1.05; A.userData.AL.rotation.x = -.1;
+    const show = ss(seg(t, B.q + .1, B.q + .6));
+    const ha = handPos(A); place(PH[0], ha.x, ha.y + .06, ha.z, R90 - .35 + Math.PI * .5 + show * Math.PI * .5); PH[0].rotation.x = -.2; look(PH[0], 1, 1.2, 0);
     const hide = sp(seg(t, B.judge, B.judge + .4));
-    M.userData.AR.rotation.x = lerp(-1.4, .6, hide); M.userData.AL.rotation.x = lerp(-1.4, .6, hide); M.userData.I.rotation.y = -.5 * hide;
-    place(TC[2], lerp(.32, .85, hide), lerp(1.0, .65, hide), lerp(.12, -.25, hide), -R90 + .3 + Math.PI); TC[2].scale.setScalar(1.2); look(TC[2], 1, 1, hide);
-    const [ax, ay] = projObj(A, 1.35), [mx, my] = projObj(M, 1.35);
-    drawTags.push(() => tag(ax, ay - 60, ['top song?'], { a: ss(seg(t, B.q, B.q + .2)), px: 46, anchor: [ax, ay] }));
-    drawTags.push(() => tag(mx, my - 60, ["don't judge me"], { a: ss(seg(t, B.judge, B.judge + .2)), px: 46, inv: true, anchor: [mx, my] }));
+    M.userData.AR.rotation.x = lerp(-1.05, .5, hide); M.userData.I.rotation.y = -.35 * hide;
+    const hm = handPos(M); place(PH[1], hm.x, hm.y + .06, hm.z, -R90 + .35 - Math.PI * .5); PH[1].rotation.x = -.2; look(PH[1], 1, 1.2, hide);
+    const [ax, ay] = projObj(A, 1.05), [mx, my] = projObj(M, 1.05);
+    drawTags.push(() => tag(ax, ay - 70, ['top song?'], { a: ss(seg(t, B.q, B.q + .2)), px: 46, anchor: [ax, ay] }));
+    drawTags.push(() => tag(mx, my - 70, ["don't judge me"], { a: ss(seg(t, B.judge, B.judge + .2)), px: 46, inv: true, anchor: [mx, my] }));
   }
 
   if (S === 5) { // CTA: the open gift box keeps sending cards up
     const u = seg(t, SC[5], DUR);
     setCam(0, 2.55, 0, lerp(-8, 6, eio(u)), lerp(4, 7, u), lerp(8.4, 7.8, eio(u)), 34);
-    place(GIFT, 0, 0, 0, .5); look(GIFT, .9, 1, 0); GIFT.userData.lid.position.set(-1.05, .6, -.5); GIFT.userData.lid.rotation.set(0, 0, 1.4);
+    place(GIFT, 0, 0, 0, .5); look(GIFT, .9, 1, 0); GIFT.userData.lid.position.set(-1.45, 0, .3); GIFT.userData.lid.rotation.set(0, .35, 0);
     FLY.forEach((C, i) => { const ph = ((t - SC[5]) * .7 + i / 12) % 1; place(C, Math.sin(i * 2.4) * .3 * (1 + ph * 3), .5 + ph * 1.7, Math.cos(i * 2.4) * .2, ph * 6 + i); C.scale.setScalar(Math.max(.001, (1 - ss(seg(ph, .7, 1))) * sp(clamp(ph * 5)))); look(C, 1, 1, i % 4 === 0 ? 1 : 0); });
     const head = 'Send this to the friend who posted their Wrapped before breakfast.';
     const font = '72px Serif', ls = wrap(head, font, 720), words = head.split(' ');
@@ -358,7 +383,7 @@ function renderOne(t, main) {
     });
   }
 
-  renderer.render(scene, camera);
+  faceCam(); renderer.render(scene, camera);
   return () => {
     glows.forEach(f => f());
     drawTags.forEach(f => f());
