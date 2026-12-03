@@ -9,6 +9,12 @@ You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-
 - Reference: films/degrees-3d-color (vs films/degrees-3d mono). Glass parts need transparent fills so what is inside shows (thermometer mercury).
 - Status: experiment. Build both versions of a story when asked; the user picks which posts.
 
+## VOICES: HARD GATE (user, 2026-12-03, on two-degrees-3d: "what did I say about using this mhhh ammm those filler expressive... text to voice doesn't know how to handle those and another issue is the secondary voices don't even sound natural")
+- NO FILLERS, EVER: no "uh", "um", "hmm", "mm-hmm", "mhm", "ah", "erm", no "Uh..." openers. make_reel.py tts() now refuses to build if a spoken line has one (FILLER BANNED). Hesitation is written with real words: "Sorry, no.", "One sec.", "Let me check."
+- Cast only the best-sounding Kokoro voices. Narrator af_heart (best voice). Second voices: bf_emma (British female) and am_michael (American male); af_bella if a second American female is needed. BANNED for speech: af_jessica, bm_george, bm_lewis, am_fenrir as a side voice (they sounded robotic). Speed 1.0 for every voice: no speed-ups (1.06/1.12 made them sound fake).
+- Side-voice lines are full, plain sentences of 4-9 words that a real person would say at a counter or on the phone. No one- or two-word fragments, no trailing "..." (the TTS reads them flat).
+- Rebuilt two-degrees-3d with these rules (shop line now "Hi! Can I book online?" / "Sorry, no. You'll have to call us.").
+
 ## NOTHING COLLIDES WITH THE INSTAGRAM UI: HARD GATE (user, 2026-12-03, screenshot of couch-store-3d: "+320%" tag ran off the right edge, subtitle sat on the props next to the caption: "We can't have the content collide with the ui")
 - Red zones at 1080x1920: top 0-250 (Reels/Friends header), bottom 1500-1920 (username, caption, follow line), right rail x 930-1080 from y 1000 down (like/comment/share/save buttons). tools/look.sh draws them on every pair image.
 - No text, tag, number, subtitle, handle or key subject (the person, the phone, the hero prop) may touch red. Background art may pass behind it.
@@ -196,7 +202,7 @@ The CTA is not "follow for more". The last 3-4 scenes: (1) "Now think about your
 
 ## 2s. MULTI-VOICE IN THE 3D FORMAT (user, 2026-12-01: "including the multi voices")
 NO BOXED END TAG (user, 2026-12-01: "didn't like the box"): the follow handle is serif text on a solid lime highlighted background (dark text) with a small FOLLOW FOR MORE caption above; never a bordered box, never an underline. Label tags on objects keep the box.
-The 3D format also uses the voice cast (2f): 1-2 short in-world lines from named roles (owner, customer) at the start and where the viewer's problem appears, narrator elsewhere. Roles: owner bm_george, customer af_jessica, narrator am_fenrir. No speaker labels on subtitles. Reference: specs/2026-12-02-car-wash-head-start-3d.json, films/stamp-3d (objects: car, loyalty cards with stamps, shop counter, clipboard, finish track).
+The 3D format also uses the voice cast (2f): 1-2 short in-world lines from named roles (owner, customer) at the start and where the viewer's problem appears, narrator elsewhere. Roles: see VOICES (top of file): narrator af_heart, customer bf_emma, owner am_michael, all at speed 1.0. No speaker labels on subtitles. Reference: specs/2026-12-02-car-wash-head-start-3d.json, films/stamp-3d (objects: car, loyalty cards with stamps, shop counter, clipboard, finish track).
 
 ## 2t. DELETING POSTS
 Instagram's API cannot delete media (DELETE /{media-id} returns "Unsupported delete request", tested 2026-12-01). Never try. When the user wants low performers removed, give them the list of permalinks with 0 likes and 0 comments; they delete in the app. Zero-like list on 2026-12-01: DgZ7LOnBgob, DgZvnoFhp9s, DgZUIWeBWJy, DgHobywAn8G, DgHSgO0lJV6, Df-PUyhOB_9 (reels) and DfUjDCOjq5Q, DfTvnxDjukr, DfTtqK8jnq5 (carousels).

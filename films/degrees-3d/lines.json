@@ -1,99 +1,99 @@
 {
- "total": 30.999,
+ "total": 34.263,
  "scenes": [
   {
    "start": 0.0,
-   "dur": 4.726,
+   "dur": 5.003,
    "lines": [
     {
      "who": "narrator",
      "text": "Last month, Earth hit a number most climate models expected in 2034.",
      "start": 0.0,
-     "dur": 4.416
+     "dur": 4.693
     }
    ]
   },
   {
-   "start": 4.576,
-   "dur": 5.419,
+   "start": 4.853,
+   "dur": 6.102,
    "lines": [
     {
      "who": "narrator",
      "text": "November ran more than 2\u00b0C hotter than before the factories.",
-     "start": 4.576,
-     "dur": 3.968
+     "start": 4.853,
+     "dur": 4.395
     },
     {
      "who": "narrator",
      "text": "The first month ever.",
-     "start": 8.704,
-     "dur": 0.981
+     "start": 9.408,
+     "dur": 1.237
     }
    ]
   },
   {
-   "start": 9.845,
-   "dur": 5.483,
+   "start": 10.805,
+   "dur": 5.825,
    "lines": [
     {
      "who": "narrator",
      "text": "It took 26 years to go from 1 degree to 1.5.",
-     "start": 9.845,
-     "dur": 3.413
+     "start": 10.805,
+     "dur": 3.52
     },
     {
      "who": "narrator",
      "text": "Then only 10 years to reach 2.",
-     "start": 13.419,
-     "dur": 1.6
+     "start": 14.485,
+     "dur": 1.835
     }
    ]
   },
   {
-   "start": 15.179,
-   "dur": 2.059,
+   "start": 16.48,
+   "dur": 2.251,
    "lines": [
     {
      "who": "narrator",
      "text": "The future showed up 8 years early.",
-     "start": 15.179,
-     "dur": 1.749
+     "start": 16.48,
+     "dur": 1.941
     }
    ]
   },
   {
-   "start": 17.088,
-   "dur": 6.665,
+   "start": 18.581,
+   "dur": 8.03,
    "lines": [
     {
      "who": "friend",
-     "text": "Hi, can I book online?",
-     "start": 17.208,
-     "dur": 1.685
+     "text": "Hi! Can I book online?",
+     "start": 18.701,
+     "dur": 1.621
     },
     {
      "who": "mate",
-     "text": "Uh... call us?",
-     "start": 19.173,
-     "dur": 1.195
+     "text": "Sorry, no. You'll have to call us.",
+     "start": 20.603,
+     "dur": 2.24
     },
     {
      "who": "narrator",
      "text": "Your customers already search, book and pay on their phones.",
-     "start": 20.648,
-     "dur": 2.795
+     "start": 23.123,
+     "dur": 3.179
     }
    ]
   },
   {
-   "start": 23.603,
-   "dur": 7.397,
+   "start": 26.461,
+   "dur": 7.802,
    "lines": [
     {
      "who": "narrator",
      "text": "Moodbod builds the websites, bookings and automations that get you there first. Don't wait for your 2034.",
-     "start": 23.603,
-     "dur": 6.187
+     "start": 26.461,
+     "dur": 6.592
     }
    ]
   }

@@ -50,6 +50,12 @@ def tts():
     k=Kokoro(os.path.join(HERE,"models","kokoro-v1.0.onnx"),os.path.join(HERE,"models","voices-v1.0.bin"))
     roles={"narrator":{"voice":spec.get("voice","af_heart"),"speed":spec.get("speed",1.0)}}; roles.update(spec.get("voices",{}))
     sr=24000; segs=[]; t=0.0; GAP=spec.get('gap',0.28); scenes=[]; prev=None
+    import re as _re
+    FILL=_re.compile(r"\b(u+h+|u+m+|e+r+m+|a+h+m*|m+h+m*|h+m+|mm+-?hm+|mhm+|m{2,})\b",_re.I)
+    for sc in spec["scenes"]:
+        for ln in sc["lines"]:
+            _t=ln if isinstance(ln,str) else ln["t"]
+            if FILL.search(_t): raise SystemExit(f"FILLER BANNED (user 2026-12-01/03): {_t!r} -> use real words")
     for sc in spec["scenes"]:
         st=t; tl=[]; t+=sc.get("lead",0)
         for ln in sc["lines"]:

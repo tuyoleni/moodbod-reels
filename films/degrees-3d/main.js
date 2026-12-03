@@ -316,7 +316,7 @@ const B = {
   two: at('2°C'), nov: at('November ran'), fac: at('before the factories'), first: at('The first month ever'),
   y26: at('It took 26'), d1: at('1 degree'), r15: at('to 1.5'), y10: at('Then only 10'), r2: at('reach 2.'),
   fut: at('The future'), early: at('8 years early'),
-  book: at('can I book'), call: at('call us'), cust: at('Your customers'), phones: at('on their phones'),
+  book: at('I book'), call: at('call us'), cust: at('Your customers'), phones: at('on their phones'),
   mb: at('Moodbod builds'), web: at('websites'), bk: at('bookings'), auto: at('automations'), there: at('get you there'), wait: at("Don't wait"), w2034: at('your 2034'),
 };
 const shot = t => { let i = 0; for (let k = 0; k < SC.length; k++) if (t >= SC[k] - .02) i = k; return i; };
