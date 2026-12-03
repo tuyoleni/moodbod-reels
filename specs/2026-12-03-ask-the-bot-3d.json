@@ -1,0 +1,33 @@
+{
+ "slug": "2026-12-03-ask-the-bot-3d",
+ "format": "3d wireframe",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "friend": {"voice": "af_jessica", "speed": 1.06},
+  "mate": {"voice": "bm_george", "speed": 1.0}
+ },
+ "scenes": [
+  {"lines": [
+   {"t": "This Black Friday, more shoppers than ever asked a chatbot where to buy.", "show": "This Black Friday, more shoppers than ever asked a chatbot where to buy."}
+  ]},
+  {"lines": [
+   {"t": "On Thanksgiving, traffic from AI to US shops jumped one hundred and sixty three percent.", "show": "On Thanksgiving, traffic from AI to US shops jumped 163%."}
+  ]},
+  {"lines": [
+   {"t": "And they buy. Earlier this year, shoppers sent by AI converted forty two percent better than everyone else.", "show": "And they buy. Earlier this year, shoppers sent by AI converted 42% better than everyone else."}
+  ]},
+  {"lines": [
+   {"t": "But Adobe checked what AI can actually read. About a third of product pages, it can't properly see.", "show": "But Adobe checked what AI can actually read. About a third of product pages, it can't properly see."}
+  ]},
+  {"lines": [
+   {"who": "friend", "t": "Where can I order a birthday cake near me?", "show": "Where can I order a birthday cake near me?"},
+   {"who": "mate", "t": "Here are three bakeries nearby.", "show": "Here are three bakeries nearby."},
+   {"t": "If AI can't read your website, it can't recommend you.", "show": "If AI can't read your website, it can't recommend you."}
+  ]},
+  {"lines": [
+   {"t": "Moodbod builds websites that people and AI can both read. So next time someone asks, it's you.", "show": "Moodbod builds websites that people and AI can both read. So next time someone asks, it's you."}
+  ]}
+ ]
+}
