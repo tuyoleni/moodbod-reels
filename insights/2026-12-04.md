@@ -36,7 +36,7 @@ Reel median 168 views (n=41 reels; 180 since 17 Nov, n=35). 6 reels from 3 Dec a
 5. IKEA's one-way maze: you came for a lamp
 
 ## Best slots (Windhoek UTC+2)
-Breakouts: 11:42, 16:08, 18:19, 19:34, 19:34 (decoy), 08:45 (wrapped). Avoid 22:00-02:00. Keep 08:07 / 12:00 / 15:37 / 20:19, max 3 posts/day.
+Breakouts: 11:42, 16:08, 18:19, 19:34 (decoy), 08:45 (wrapped). Avoid 22:00-02:00. Keep 08:07 / 12:00 / 15:37 / 20:19, max 3 posts/day.
 
 ## Experiment for tomorrow
 Elevator close-button study story in 3D colour at 08:07, send-to-a-friend CTA, no DM word. Compare to crossing button (1535) and wrapped (1358) at 24h. Only one variable vs wrapped: study vs news.
