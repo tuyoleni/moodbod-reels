@@ -1,86 +1,86 @@
 {
- "total": 36.738,
+ "total": 38.039,
  "scenes": [
   {
    "start": 0.0,
-   "dur": 4.086,
+   "dur": 4.342,
    "lines": [
     {
      "who": "narrator",
      "text": "This Black Friday, more shoppers than ever asked a chatbot where to buy.",
      "start": 0.0,
-     "dur": 3.776
+     "dur": 4.032
     }
    ]
   },
   {
-   "start": 3.936,
-   "dur": 5.729,
+   "start": 4.192,
+   "dur": 5.921,
    "lines": [
     {
      "who": "narrator",
      "text": "On Thanksgiving, traffic from AI to US shops jumped 163%.",
-     "start": 3.936,
-     "dur": 5.419
+     "start": 4.192,
+     "dur": 5.611
     }
    ]
   },
   {
-   "start": 9.515,
-   "dur": 6.027,
+   "start": 9.963,
+   "dur": 6.39,
    "lines": [
     {
      "who": "narrator",
      "text": "And they buy. Earlier this year, shoppers sent by AI converted 42% better than everyone else.",
-     "start": 9.515,
-     "dur": 5.717
+     "start": 9.963,
+     "dur": 6.08
     }
    ]
   },
   {
-   "start": 15.392,
-   "dur": 6.198,
+   "start": 16.203,
+   "dur": 6.561,
    "lines": [
     {
      "who": "narrator",
      "text": "But Adobe checked what AI can actually read. About a third of product pages, it can't properly see.",
-     "start": 15.392,
-     "dur": 5.888
+     "start": 16.203,
+     "dur": 6.251
     }
    ]
   },
   {
-   "start": 21.44,
-   "dur": 8.265,
+   "start": 22.613,
+   "dur": 8.393,
    "lines": [
     {
      "who": "friend",
      "text": "Where can I order a birthday cake near me?",
-     "start": 21.56,
-     "dur": 2.261
+     "start": 22.733,
+     "dur": 2.219
     },
     {
      "who": "mate",
      "text": "Here are three bakeries nearby.",
-     "start": 24.101,
-     "dur": 2.347
+     "start": 25.232,
+     "dur": 2.112
     },
     {
      "who": "narrator",
      "text": "If AI can't read your website, it can't recommend you.",
-     "start": 26.728,
-     "dur": 2.667
+     "start": 27.624,
+     "dur": 3.072
     }
    ]
   },
   {
-   "start": 29.555,
+   "start": 30.856,
    "dur": 7.183,
    "lines": [
     {
      "who": "narrator",
      "text": "Moodbod builds websites that people and AI can both read. So next time someone asks, it's you.",
-     "start": 29.555,
+     "start": 30.856,
      "dur": 5.973
     }
    ]
