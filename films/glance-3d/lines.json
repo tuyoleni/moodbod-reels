@@ -1,0 +1,113 @@
+{
+ "total": 35.469,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.169,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Your website gets judged in 1/20 of a second.",
+     "start": 0.0,
+     "dur": 2.859
+    }
+   ]
+  },
+  {
+   "start": 3.019,
+   "dur": 7.894,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "In 2006, researchers in Ottawa flashed web pages at people.",
+     "start": 3.019,
+     "dur": 4.416
+    },
+    {
+     "who": "narrator",
+     "text": "Some for half a second. Some for just 50 milliseconds.",
+     "start": 7.595,
+     "dur": 3.008
+    }
+   ]
+  },
+  {
+   "start": 10.763,
+   "dur": 3.937,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "People rated how much they liked each page, from 1 to 100.",
+     "start": 10.763,
+     "dur": 3.627
+    }
+   ]
+  },
+  {
+   "start": 14.549,
+   "dur": 3.638,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The 50 ms scores closely matched the half-second ones.",
+     "start": 14.549,
+     "dur": 3.328
+    }
+   ]
+  },
+  {
+   "start": 18.037,
+   "dur": 3.019,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "We decide if we like something before we've read a word.",
+     "start": 18.037,
+     "dur": 2.709
+    }
+   ]
+  },
+  {
+   "start": 20.907,
+   "dur": 9.662,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "This looks old. Next.",
+     "start": 21.027,
+     "dur": 1.536
+    },
+    {
+     "who": "owner",
+     "text": "But we have the best prices in town!",
+     "start": 22.843,
+     "dur": 2.24
+    },
+    {
+     "who": "narrator",
+     "text": "She never got that far.",
+     "start": 25.363,
+     "dur": 1.152
+    },
+    {
+     "who": "narrator",
+     "text": "That's what we build at Moodbod: websites that win the first glance.",
+     "start": 26.675,
+     "dur": 3.584
+    }
+   ]
+  },
+  {
+   "start": 30.419,
+   "dur": 5.05,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Send this to the friend whose website still looks like 2010.",
+     "start": 30.419,
+     "dur": 3.84
+    }
+   ]
+  }
+ ]
+}

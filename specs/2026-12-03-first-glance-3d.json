@@ -1,0 +1,38 @@
+{
+ "slug": "2026-12-03-first-glance-3d",
+ "format": "3d wireframe",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "owner": {"voice": "bm_george", "speed": 1.04},
+  "customer": {"voice": "af_jessica", "speed": 1.04}
+ },
+ "scenes": [
+  {"lines": [
+   {"t": "Your website gets judged in one twentieth of a second.", "show": "Your website gets judged in 1/20 of a second."}
+  ]},
+  {"lines": [
+   {"t": "In two thousand and six, researchers in Ottawa flashed web pages at people.", "show": "In 2006, researchers in Ottawa flashed web pages at people."},
+   {"t": "Some for half a second. Some for just fifty milliseconds.", "show": "Some for half a second. Some for just 50 milliseconds."}
+  ]},
+  {"lines": [
+   {"t": "People rated how much they liked each page, from one to a hundred.", "show": "People rated how much they liked each page, from 1 to 100."}
+  ]},
+  {"lines": [
+   {"t": "The fifty millisecond scores closely matched the half second ones.", "show": "The 50 ms scores closely matched the half-second ones."}
+  ]},
+  {"lines": [
+   {"t": "We decide if we like something before we've read a word.", "show": "We decide if we like something before we've read a word."}
+  ]},
+  {"lines": [
+   {"who": "customer", "t": "This looks old. Next.", "show": "This looks old. Next."},
+   {"who": "owner", "t": "But we have the best prices in town!", "show": "But we have the best prices in town!"},
+   {"t": "She never got that far.", "show": "She never got that far."},
+   {"t": "That's what we build at Moodbod: websites that win the first glance.", "show": "That's what we build at Moodbod: websites that win the first glance."}
+  ]},
+  {"lines": [
+   {"t": "Send this to the friend whose website still looks like two thousand and ten.", "show": "Send this to the friend whose website still looks like 2010."}
+  ]}
+ ]
+}
