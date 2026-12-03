@@ -1,0 +1,35 @@
+{
+ "slug": "2026-12-03-couch-store-3d",
+ "format": "3d wireframe",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "gap": 0.16,
+ "voices": {
+  "friend": {"voice": "af_jessica", "speed": 1.06},
+  "mate": {"voice": "bm_george", "speed": 1.0}
+ },
+ "scenes": [
+  {"lines": [
+   {"t": "On Monday night, Americans spent seventeen and a half million dollars.", "show": "On Monday night, Americans spent $17.5 million."},
+   {"t": "Every minute.", "show": "Every minute."}
+  ]},
+  {"lines": [
+   {"t": "It was Cyber Monday. Fifteen point six billion dollars online. A new record.", "show": "It was Cyber Monday. $15.6 billion online. A new record."}
+  ]},
+  {"lines": [
+   {"t": "The rush wasn't at lunch. It was eight to ten at night.", "show": "The rush wasn't at lunch. It was 8 to 10 at night."},
+   {"t": "And fifty nine percent of it came from phones.", "show": "And 59% of it came from phones."}
+  ]},
+  {"lines": [
+   {"t": "The biggest store in the world is a couch after dinner.", "show": "The biggest store in the world is a couch after dinner."}
+  ]},
+  {"lines": [
+   {"who": "friend", "t": "What did you get on sale?", "show": "What did you get on sale?"},
+   {"who": "mate", "t": "Toothpaste. A lot of toothpaste.", "show": "Toothpaste. A lot of toothpaste."},
+   {"t": "Hygiene products jumped three hundred and twenty percent.", "show": "Hygiene products jumped 320%."}
+  ]},
+  {"lines": [
+   {"t": "Send this to the friend who does all their shopping in bed.", "show": "Send this to the friend who does all their shopping in bed."}
+  ]}
+ ]
+}
