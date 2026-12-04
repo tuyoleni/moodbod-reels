@@ -1,0 +1,107 @@
+{
+ "total": 38.082,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 4.043,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "That elevator close button you keep pressing? It probably does nothing.",
+     "start": 0.0,
+     "dur": 3.733
+    }
+   ]
+  },
+  {
+   "start": 3.893,
+   "dur": 6.326,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The New York Times reported it in 2016. Most American elevators switched it off years ago.",
+     "start": 3.893,
+     "dur": 6.016
+    }
+   ]
+  },
+  {
+   "start": 10.069,
+   "dur": 4.577,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A 1990 law says the doors must stay open long enough for a wheelchair.",
+     "start": 10.069,
+     "dur": 4.267
+    }
+   ]
+  },
+  {
+   "start": 14.496,
+   "dur": 3.915,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Only firefighters and repair crews, with a key, can still use it.",
+     "start": 14.496,
+     "dur": 3.605
+    }
+   ]
+  },
+  {
+   "start": 18.261,
+   "dur": 4.257,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "So why keep it? Pressing it feels like control, and that lowers stress.",
+     "start": 18.261,
+     "dur": 3.947
+    }
+   ]
+  },
+  {
+   "start": 22.368,
+   "dur": 8.542,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "I filled in the form on your website.",
+     "start": 22.488,
+     "dur": 2.027
+    },
+    {
+     "who": "owner",
+     "text": "Sorry, which form? Nobody checks that inbox.",
+     "start": 24.795,
+     "dur": 3.285
+    },
+    {
+     "who": "narrator",
+     "text": "Plenty of websites have a close button too.",
+     "start": 28.36,
+     "dur": 2.24
+    }
+   ]
+  },
+  {
+   "start": 30.76,
+   "dur": 7.322,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Moodbod builds websites where every button does something.",
+     "start": 30.76,
+     "dur": 3.093
+    },
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who smashes the close button.",
+     "start": 34.013,
+     "dur": 2.859
+    }
+   ]
+  }
+ ]
+}

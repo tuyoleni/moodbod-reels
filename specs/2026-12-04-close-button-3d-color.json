@@ -1,0 +1,82 @@
+{
+ "slug": "2026-12-04-close-button-3d-color",
+ "format": "3d colour minecraft, study story",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.16,
+ "voices": {
+  "customer": {
+   "voice": "bf_emma",
+   "speed": 1.0
+  },
+  "owner": {
+   "voice": "am_michael",
+   "speed": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "t": "That elevator close button you keep pressing? It probably does nothing."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "The New York Times reported it in twenty sixteen. Most American elevators switched it off years ago.",
+     "show": "The New York Times reported it in 2016. Most American elevators switched it off years ago."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "A nineteen ninety law says the doors must stay open long enough for a wheelchair.",
+     "show": "A 1990 law says the doors must stay open long enough for a wheelchair."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Only firefighters and repair crews, with a key, can still use it."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "So why keep it? Pressing it feels like control, and that lowers stress."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "customer",
+     "t": "I filled in the form on your website."
+    },
+    {
+     "who": "owner",
+     "t": "Sorry, which form? Nobody checks that inbox."
+    },
+    {
+     "t": "Plenty of websites have a close button too."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Moodbod builds websites where every button does something."
+    },
+    {
+     "t": "Send this to the friend who smashes the close button."
+    }
+   ]
+  }
+ ],
+ "caption": "That button you jab while the elevator doors are closing? It's probably not connected to anything.\n\nIn 2016 the New York Times reported that in most American elevators, the door close button stopped working for passengers years ago. Since the Americans with Disabilities Act of 1990, doors must stay open long enough for someone in a wheelchair or on crutches to get in. Only firefighters and repair crews, with a key, can still use it. The head of the National Elevator Industry put it simply: riders can't make the doors close any faster.\n\nSo why keep it? Pressing it feels like control, and psychologists say that feeling alone lowers stress.\n\nA lot of business websites have their own close button: a contact form nobody reads, a \"book now\" that only says call us. Moodbod builds websites, bookings and automations where every button actually does something.\n\nBe honest: do you still press it? YES or NO\n\nSources: The New York Times via Quartz (qz.com/822873) and CBS Boston (31 Oct 2016)."
+}
