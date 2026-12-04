@@ -1,0 +1,86 @@
+{
+ "slug": "2026-12-04-no-dollar-sign-3d-color",
+ "format": "3d colour minecraft, study story",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.16,
+ "voices": {
+  "customer": {
+   "voice": "bf_emma",
+   "speed": 1.0
+  },
+  "owner": {
+   "voice": "am_michael",
+   "speed": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "t": "That menu with no dollar signs? It gets you to spend more."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Cornell researchers tested it on two hundred and one diners at a restaurant in New York.",
+     "show": "Cornell researchers tested it on 201 diners at a restaurant in New York."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Same food, same prices. Only the menu changed."
+    },
+    {
+     "t": "Twenty dollars in words, twenty with a dollar sign, or just twenty.",
+     "show": "Twenty dollars in words, $20 with the sign, or just 20."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "With no dollar sign, diners spent about eight percent more.",
+     "show": "With no dollar sign, diners spent about 8% more."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "The researchers say the sign reminds you that you're paying. Take it away, and it hurts less."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "customer",
+     "t": "Hi! Is your menu online anywhere?"
+    },
+    {
+     "who": "owner",
+     "t": "Only a blurry photo on Facebook, sorry."
+    },
+    {
+     "t": "Online, your menu is the first thing people see."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Moodbod builds websites and online menus, designed right down to the dollar sign."
+    },
+    {
+     "t": "Send this to the friend who never checks the prices."
+    }
+   ]
+  }
+ ],
+ "caption": "Ever noticed the nicer restaurants write \"24\" instead of \"$24\"? That's not just style.\n\nCornell researchers (Yang, Kimes and Sessarego) gave 201 diners at a restaurant run by the Culinary Institute of America one of three menus. Same food, same prices. The only difference was how the price was written: \"twenty dollars\" in words, \"$20\" with the sign, or just \"20\".\n\nDiners with the no-sign menu spent about $5.55 more each, roughly 8% more. Spelling it out in words made no difference compared with the dollar sign. The researchers' explanation: any mention of money reminds you of the \"pain of paying\".\n\nSmall details on a menu change what people do. Online, your menu is often the first thing a customer sees, and too many are still a blurry photo. Moodbod builds websites and online menus for small businesses that are designed down to the last detail.\n\nBe honest: do you check the prices before you order? YES or NO\n\nSources: Cornell Chronicle, \"Diners spend more when menus don't use dollar signs\" (Dec 2009); Phys.org (9 Dec 2009); Yang, Kimes & Sessarego, International Journal of Hospitality Management 28(1)."
+}

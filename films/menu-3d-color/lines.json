@@ -1,0 +1,113 @@
+{
+ "total": 42.53,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.702,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "That menu with no dollar signs? It gets you to spend more.",
+     "start": 0.0,
+     "dur": 3.392
+    }
+   ]
+  },
+  {
+   "start": 3.552,
+   "dur": 5.643,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Cornell researchers tested it on 201 diners at a restaurant in New York.",
+     "start": 3.552,
+     "dur": 5.333
+    }
+   ]
+  },
+  {
+   "start": 9.045,
+   "dur": 7.425,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Same food, same prices. Only the menu changed.",
+     "start": 9.045,
+     "dur": 3.285
+    },
+    {
+     "who": "narrator",
+     "text": "Twenty dollars in words, $20 with the sign, or just 20.",
+     "start": 12.491,
+     "dur": 3.669
+    }
+   ]
+  },
+  {
+   "start": 16.32,
+   "dur": 3.638,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "With no dollar sign, diners spent about 8% more.",
+     "start": 16.32,
+     "dur": 3.328
+    }
+   ]
+  },
+  {
+   "start": 19.808,
+   "dur": 5.345,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The researchers say the sign reminds you that you're paying. Take it away, and it hurts less.",
+     "start": 19.808,
+     "dur": 5.035
+    }
+   ]
+  },
+  {
+   "start": 25.003,
+   "dur": 8.649,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Hi! Is your menu online anywhere?",
+     "start": 25.123,
+     "dur": 2.091
+    },
+    {
+     "who": "owner",
+     "text": "Only a blurry photo on Facebook, sorry.",
+     "start": 27.493,
+     "dur": 2.752
+    },
+    {
+     "who": "narrator",
+     "text": "Online, your menu is the first thing people see.",
+     "start": 30.525,
+     "dur": 2.816
+    }
+   ]
+  },
+  {
+   "start": 33.501,
+   "dur": 9.029,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Moodbod builds websites and online menus, designed right down to the dollar sign.",
+     "start": 33.501,
+     "dur": 4.843
+    },
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who never checks the prices.",
+     "start": 38.504,
+     "dur": 2.816
+    }
+   ]
+  }
+ ]
+}
