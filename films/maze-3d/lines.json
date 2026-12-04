@@ -1,0 +1,113 @@
+{
+ "total": 39.671,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.766,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "You went to IKEA for one lamp. You came out with a full trolley.",
+     "start": 0.0,
+     "dur": 3.456
+    }
+   ]
+  },
+  {
+   "start": 3.616,
+   "dur": 4.875,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "That's not bad luck. The store is one long path that winds past every room.",
+     "start": 3.616,
+     "dur": 4.565
+    }
+   ]
+  },
+  {
+   "start": 8.341,
+   "dur": 8.107,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "An architecture professor at University College London studied it.",
+     "start": 8.341,
+     "dur": 3.947
+    },
+    {
+     "who": "narrator",
+     "text": "He says about 60% of what people buy there wasn't planned.",
+     "start": 12.448,
+     "dur": 3.691
+    }
+   ]
+  },
+  {
+   "start": 16.299,
+   "dur": 5.11,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The path is so confusing, you grab things when you see them. You can't find your way back.",
+     "start": 16.299,
+     "dur": 4.8
+    }
+   ]
+  },
+  {
+   "start": 21.259,
+   "dur": 1.974,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The path decides what you buy.",
+     "start": 21.259,
+     "dur": 1.664
+    }
+   ]
+  },
+  {
+   "start": 23.083,
+   "dur": 8.435,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Hi! Where do I book on your website?",
+     "start": 23.203,
+     "dur": 1.92
+    },
+    {
+     "who": "owner",
+     "text": "Somewhere on the contact page, I think.",
+     "start": 25.403,
+     "dur": 2.261
+    },
+    {
+     "who": "narrator",
+     "text": "Online, a lost customer doesn't wander. They leave.",
+     "start": 27.944,
+     "dur": 3.264
+    }
+   ]
+  },
+  {
+   "start": 31.368,
+   "dur": 8.303,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Moodbod builds websites with one clear path, straight to the book button.",
+     "start": 31.368,
+     "dur": 4.096
+    },
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who only went in for a lamp.",
+     "start": 35.624,
+     "dur": 2.837
+    }
+   ]
+  }
+ ]
+}

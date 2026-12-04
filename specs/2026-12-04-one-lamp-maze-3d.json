@@ -1,0 +1,84 @@
+{
+ "slug": "2026-12-04-one-lamp-maze-3d",
+ "format": "3d mono minecraft (dark Moodbod theme), study story",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.16,
+ "voices": {
+  "customer": {
+   "voice": "bf_emma",
+   "speed": 1.0
+  },
+  "owner": {
+   "voice": "am_michael",
+   "speed": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "t": "You went to IKEA for one lamp. You came out with a full trolley."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "That's not bad luck. The store is one long path that winds past every room."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "An architecture professor at University College London studied it."
+    },
+    {
+     "t": "He says about sixty percent of what people buy there wasn't planned.",
+     "show": "He says about 60% of what people buy there wasn't planned."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "The path is so confusing, you grab things when you see them. You can't find your way back."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "The path decides what you buy."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "customer",
+     "t": "Hi! Where do I book on your website?"
+    },
+    {
+     "who": "owner",
+     "t": "Somewhere on the contact page, I think."
+    },
+    {
+     "t": "Online, a lost customer doesn't wander. They leave."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Moodbod builds websites with one clear path, straight to the book button."
+    },
+    {
+     "t": "Send this to the friend who only went in for a lamp."
+    }
+   ]
+  }
+ ],
+ "caption": "You know that feeling of being lost in IKEA? It's not an accident.\n\nThe store is one long, winding path that leads you past every room, from sofas to shelves to tables. In 2011, Alan Penn, an architecture professor at University College London who studied the layout, said about 60% of what people buy there is unplanned. The path is confusing enough that you grab things when you see them, because you know you won't find your way back. (IKEA says its showrooms are there to give ideas, and that there are shortcuts for people in a hurry.)\n\nThe path decides what you buy. Online it works the other way: when a customer can't find how to book or order on your website, they don't wander, they leave. Moodbod builds websites with one clear path, straight to the book or order button.\n\nBe honest: did you ever leave IKEA with only what was on your list? YES or NO\n\nSources: RetailWire, \"Prof Calls IKEA Layout Tortuous\" (27 Jan 2011, citing The Telegraph and Daily Mail); TIME NewsFeed, \"How IKEA Seduces Its Customers: By Trapping Them\" (2011); The Hustle, \"How Ikea tricks you into buying more stuff\" (2024)."
+}
