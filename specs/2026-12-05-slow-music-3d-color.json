@@ -1,0 +1,84 @@
+{
+ "slug": "2026-12-05-slow-music-3d-color",
+ "format": "3d colour minecraft, study story",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.16,
+ "voices": {
+  "customer": {
+   "voice": "bf_emma",
+   "speed": 1.0
+  },
+  "owner": {
+   "voice": "am_michael",
+   "speed": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "lines": [
+    {
+     "t": "That slow music in the supermarket? It's there on purpose."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "In nineteen eighty-two, a marketing professor tested it in one supermarket for nine weeks.",
+     "show": "In 1982, a marketing professor tested it in one supermarket for 9 weeks."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Some days the music was fast. Some days it was slow. Some days there was none."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "On slow days, shoppers walked slower."
+    },
+    {
+     "t": "And sales were about thirty-eight percent higher than on fast days.",
+     "show": "And sales were about 38% higher than on fast days."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "The strange part? Few shoppers even remembered hearing the music."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "who": "customer",
+     "t": "Your website kept throwing pop-ups at me."
+    },
+    {
+     "who": "owner",
+     "t": "Sorry, I didn't even know that."
+    },
+    {
+     "t": "Online, your website sets the pace. Rush people, and they leave."
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "t": "Moodbod builds calm, clear websites, so customers slow down and find more."
+    },
+    {
+     "t": "Send this to the friend who takes forever in the supermarket."
+    }
+   ]
+  }
+ ]
+}

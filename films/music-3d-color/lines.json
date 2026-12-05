@@ -1,0 +1,113 @@
+{
+ "total": 41.698,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.659,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "That slow music in the supermarket? It's there on purpose.",
+     "start": 0.0,
+     "dur": 3.349
+    }
+   ]
+  },
+  {
+   "start": 3.509,
+   "dur": 5.515,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "In 1982, a marketing professor tested it in one supermarket for 9 weeks.",
+     "start": 3.509,
+     "dur": 5.205
+    }
+   ]
+  },
+  {
+   "start": 8.875,
+   "dur": 4.705,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Some days the music was fast. Some days it was slow. Some days there was none.",
+     "start": 8.875,
+     "dur": 4.395
+    }
+   ]
+  },
+  {
+   "start": 13.429,
+   "dur": 6.251,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "On slow days, shoppers walked slower.",
+     "start": 13.429,
+     "dur": 2.283
+    },
+    {
+     "who": "narrator",
+     "text": "And sales were about 38% higher than on fast days.",
+     "start": 15.872,
+     "dur": 3.499
+    }
+   ]
+  },
+  {
+   "start": 19.531,
+   "dur": 4.107,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The strange part? Few shoppers even remembered hearing the music.",
+     "start": 19.531,
+     "dur": 3.797
+    }
+   ]
+  },
+  {
+   "start": 23.488,
+   "dur": 8.99,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Your website kept throwing pop-ups at me.",
+     "start": 23.608,
+     "dur": 2.304
+    },
+    {
+     "who": "owner",
+     "text": "Sorry, I didn't even know that.",
+     "start": 26.192,
+     "dur": 1.963
+    },
+    {
+     "who": "narrator",
+     "text": "Online, your website sets the pace. Rush people, and they leave.",
+     "start": 28.435,
+     "dur": 3.733
+    }
+   ]
+  },
+  {
+   "start": 32.328,
+   "dur": 9.37,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Moodbod builds calm, clear websites, so customers slow down and find more.",
+     "start": 32.328,
+     "dur": 4.693
+    },
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who takes forever in the supermarket.",
+     "start": 37.181,
+     "dur": 3.307
+    }
+   ]
+  }
+ ]
+}
