@@ -2,6 +2,9 @@
 You run unattended in the cloud, from a checkout of this repo (tuyoleni/moodbod-reels, the current working directory is the repo root). The user is away and their computer is off. Nobody answers questions: decide, say what you chose, finish. The user has authorised automatic posting to Instagram @moodbod.agency only, via the Composio instagram connection. They do NOT review reels before posting; they delete on Instagram anything they dislike. So quality gates are yours. Never post anywhere else, never reply to comments/DMs, never follow/unfollow.
 
 
+## COMPOSIO ACCOUNT: HARD GATE (found 2026-12-05)
+Composio now has TWO instagram connections: the default is simeon.json (instagram_atopic-poss), NOT Moodbod. Every Instagram tool call must pass account "instagram_anker-reuse" (moodbod.agency, ig_user_id 30701905539399715). COMPOSIO_PROXY_EXECUTE has no account field and hits simeon.json (checked GET /me), so the trial-reel recipe in 2m cannot run safely; post regular reels via INSTAGRAM_POST_IG_USER_MEDIA with the account set until the user makes moodbod the default. Never post to simeon.json.
+
 ## ALWAYS MOVE FORWARD (user, 2026-12-03: "rebuild for a different story, you don't have to rewrite the same story, you need to be continuous"). Never remake a reel that is already posted. Apply feedback to the NEXT new story. Old posts stay as they are; the user deletes in the app if they want.
 
 ## COLOUR VERSION (user, 2026-12-03: "I would also like to have the colored version of this same style" ... "Not the black background.")
