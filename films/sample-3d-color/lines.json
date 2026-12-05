@@ -1,0 +1,107 @@
+{
+ "total": 41.911,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.681,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "That free sample you grabbed at the store? It isn't really free.",
+     "start": 0.0,
+     "dur": 3.371
+    }
+   ]
+  },
+  {
+   "start": 3.531,
+   "dur": 3.382,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "The company that runs Costco's samples shared the numbers.",
+     "start": 3.531,
+     "dur": 3.072
+    }
+   ]
+  },
+  {
+   "start": 6.763,
+   "dur": 7.681,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "After a free taste, frozen pizza sales jumped 600%.",
+     "start": 6.763,
+     "dur": 4.053
+    },
+    {
+     "who": "narrator",
+     "text": "Beer samples lifted sales by 71%.",
+     "start": 10.976,
+     "dur": 3.157
+    }
+   ]
+  },
+  {
+   "start": 14.293,
+   "dur": 7.531,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "A university study found the effect lasts for weeks. Shelf displays fade after two.",
+     "start": 14.293,
+     "dur": 5.355
+    },
+    {
+     "who": "narrator",
+     "text": "Once we taste it, we trust it.",
+     "start": 19.808,
+     "dur": 1.707
+    }
+   ]
+  },
+  {
+   "start": 21.675,
+   "dur": 9.865,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Can I see photos of your tables first?",
+     "start": 21.795,
+     "dur": 2.283
+    },
+    {
+     "who": "owner",
+     "text": "Sorry, no. You'll have to visit the workshop.",
+     "start": 24.357,
+     "dur": 2.816
+    },
+    {
+     "who": "narrator",
+     "text": "Online, nobody can taste first. If they can't see it, they leave.",
+     "start": 27.453,
+     "dur": 3.776
+    }
+   ]
+  },
+  {
+   "start": 31.389,
+   "dur": 10.522,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Moodbod builds websites that give a free sample: real photos, prices, a quote in one tap.",
+     "start": 31.389,
+     "dur": 6.016
+    },
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who does a full lap of the samples.",
+     "start": 37.565,
+     "dur": 3.136
+    }
+   ]
+  }
+ ]
+}

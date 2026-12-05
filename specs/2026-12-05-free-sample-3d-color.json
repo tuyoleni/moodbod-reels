@@ -1,0 +1,32 @@
+{
+ "slug": "2026-12-05-free-sample-3d-color",
+ "format": "3d colour minecraft, study story",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.16,
+ "voices": {
+  "customer": {"voice": "bf_emma", "speed": 1.0},
+  "owner": {"voice": "am_michael", "speed": 1.0}
+ },
+ "scenes": [
+  {"lines": [{"t": "That free sample you grabbed at the store? It isn't really free."}]},
+  {"lines": [{"t": "The company that runs Costco's samples shared the numbers."}]},
+  {"lines": [
+    {"t": "After a free taste, frozen pizza sales jumped six hundred percent.", "show": "After a free taste, frozen pizza sales jumped 600%."},
+    {"t": "Beer samples lifted sales by seventy-one percent.", "show": "Beer samples lifted sales by 71%."}
+  ]},
+  {"lines": [
+    {"t": "A university study found the effect lasts for weeks. Shelf displays fade after two."},
+    {"t": "Once we taste it, we trust it."}
+  ]},
+  {"lines": [
+    {"who": "customer", "t": "Can I see photos of your tables first?"},
+    {"who": "owner", "t": "Sorry, no. You'll have to visit the workshop."},
+    {"t": "Online, nobody can taste first. If they can't see it, they leave."}
+  ]},
+  {"lines": [
+    {"t": "Moodbod builds websites that give a free sample: real photos, prices, a quote in one tap."},
+    {"t": "Send this to the friend who does a full lap of the samples."}
+  ]}
+ ]
+}
