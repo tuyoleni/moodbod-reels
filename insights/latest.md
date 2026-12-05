@@ -1,41 +1,43 @@
-# Moodbod insights 2026-12-05 (Instagram API, lifetime, 390 followers, media_count 43)
-Reel median 175 views (n=44 reels; 187 since 17 Nov, n=38). The IKEA one-lamp-maze-3d reel is only ~3.5h old (179 so far). The no-dollar-sign reel is <12h old and still climbing. Still missing from the API feed: the log.md permalinks from 24 Nov to 1 Dec (prime-day ... 300m-button).
+# Moodbod insights 2026-12-06 (Instagram API, lifetime, 390 followers, media_count 47)
+Reel median 180 views (n=47 reels; 208 since 17 Nov, n=41). Wine-label (posted 15:54 on 5 Dec) is ~8h old at 413. Log.md permalinks from 24 Nov to 1 Dec (prime-day ... 300m-button) are still missing from the API feed.
 
 ## Formats (log.md last column, matched)
-- 3D (all variants, n=14): median 204 views. 3 breakouts: wrapped 1392 (5 shares), decoy 1382 (6 saves, 18.5s) and NEW no-dollar-sign-3d-color 1225 (20 likes, 16.2s, posted 12:28). Rest 122-368.
-- 3D colour + study story (n=2): no-dollar-sign 1225, close-button 228 (14.9s). 3D mono + study (n=1): one-lamp-maze 179 (11.7s, too young to judge).
-- character-scene (n=5): median 161 (120-250), 0 saves/shares. Still the worst format.
-- Best format: 3D colour study story with a viewer-did-it hook. Worst: character-scene outage explainer. Use more: 3D colour study stories at midday. n is small (<10 per sub-type), so change one thing at a time.
+- 3D, all variants (n=17): median 243. Five breakouts: free-sample 1489, wrapped 1399, decoy 1383, IKEA one-lamp 1239, no-dollar-sign 1232.
+- 3D study story since 4 Dec (n=6): median 823. Hit rate 3/6, and every hit was posted at 12:28 or 20:36.
+- 3D colour (n=5, median 413) vs 3D mono (n=1, IKEA 1239, up from 179 at 3.5h). Mono did as well as colour, so the colour is not what lifts a reel.
+- 3D news (n=4): median 245. Only wrapped broke out, and that is the one where the viewer took part.
+- character-scene (n=5): median 162, 0 saves and 0 shares. Still the worst format.
+- Best: 3D study story with a hook about something the viewer did. Worst: character-scene outage explainers. Use more: 3D study stories about food, shopping or money, posted at 12:00 or 20:19.
 
-## Top 3 by views (x median 175)
-1. Cafeteria (18 Nov) 1913 (10.9x), 4 saves, 18.8s
-2. Jam 24 vs 6 (18 Nov) 1628 (9.3x), 5 saves, 17.7s
-3. Crossing button (18 Nov) 1535 (8.8x). Recent: wrapped 1392 (8.0x), decoy 1382 (7.9x), no-dollar-sign 1225 (7.0x, in <12h)
+## Top 3 by views (x median 180)
+1. Cafeteria (18 Nov) 1913 (10.6x), 4 saves, 18.8s
+2. Jam 24 vs 6 (18 Nov) 1628 (9.0x), 5 saves, 17.7s
+3. Crossing button (18 Nov) 1535 (8.5x). Recent: free-sample (5 Dec, 12:28) 1489 (8.3x) in ~14h, 27 likes, 5 shares (ties the record), 19.5s watch, the best watch time of any 3D reel
 ## Bottom 3 (since 17 Nov)
-1. IKEA-effect flat-pack (21 Nov) 10 views, 3.0s
+1. IKEA-effect flat-pack (21 Nov) 10 views, 2.9s
 2. "You can fix one thing" (20 Nov) 62, 1.7s
-3. Healthcare.gov 120 / tenth-second-3d 122 / CrowdStrike 134
+3. Healthcare.gov 120 / tenth-second-3d 122 / CrowdStrike 135
 
 ## Patterns
-- Hook: all 3 recent breakouts start from something the viewer has seen or done ("You didn't choose that", Wrapped, "That menu with no dollar signs?"). Close-button had the same kind of hook but stalled at 228, so a sibling of an old winner is not enough on its own. Food, money and shopping beat buildings and tech.
-- Watch time: breakouts average 12-19s and the rest 10-15s. The no-dollar-sign reel held 16.2s.
-- Shares stay near 0 everywhere except wrapped (5). Saves stay near 0 except decoy (6) and jam (5).
-- Slot: breakouts landed at 12:28, 08:45, 19:34, 16:08 and 11:42 local. The 08:26 close-button post got only 228. Late-night batches stay at 122-156.
-- Cadence: 4 Dec had 3 posts and 1 breakout. That beats 3 Dec (6 posts, 1 breakout). Keep the cap at 3.
+- Slot is now the clearest signal. Five 3D posts went out at 08:2x and got 229, 243, 232, 147 and 1399. Only wrapped (08:45) broke out. The 3D study posts at 12:28, 12:28 and 20:36 got 1232, 1489 and 1239.
+- The supermarket-music experiment went out at 08:27, not 12:00 as planned, and got 232 views with a strong 17.5s watch. The topic was not the problem. Free-sample used the same topic family at 12:28 and got 1489.
+- Hook: every breakout opens with something the viewer did ("That free bite at the end of the aisle", "lost in IKEA", "You didn't choose the large").
+- Shares: free-sample 5 and wrapped 5. Both used a send-to-a-friend CTA and both were about everyday shopping.
+- Watch time: breakouts held 12-19.5s. Free-sample's 19.5s is the best of any 3D reel.
 
 ## Do more / stop
-- Do more: 3D colour study stories about food, money or shopping that the viewer did ("Ever noticed..."), the 12:00 slot, 3 posts a day at most, and a send-to-a-friend CTA.
-- Stop: character-scene outages, news where the viewer is a bystander, sibling remakes of old winners, and posts between 22:00 and 02:00.
+- Do more: 3D study stories about food, shopping or money with a viewer-did-it hook, posted at 12:00 and 20:19. Keep the send-to-a-friend CTA. Mono and colour both work.
+- Stop: posting at 08:xx (only 1 of 5 broke out), character-scene outages, news where the viewer only watches, and posts between 22:00 and 02:00.
 
 ## 5 topic ideas (real, widely recalled, not in log.md)
-1. Duolingo streaks: people keep using the app so they don't lose the streak (loss aversion; Duolingo has published streak data)
-2. Supermarket music tempo: with slow music, shoppers walked slower and bought more (Milliman, Journal of Marketing 1982)
-3. French vs German music in a wine shop changed which wine sold (North, Hargreaves & McKendrick, Nature 1997)
-4. Netflix autoplay and "Are you still watching?" (defaults keep you watching)
-5. Opt-out organ donation: the default decides (Johnson & Goldstein, Science 2003)
+1. Costco's $1.50 hot dog combo, the same price since 1985 (a loss leader that brings people in; Costco executives are on record)
+2. French vs German music in a wine shop changed which wine sold (North, Hargreaves & McKendrick, Nature 1997)
+3. Duolingo streaks: people keep coming back so they don't lose the streak (Duolingo's published streak data)
+4. Netflix autoplay and "Are you still watching?" (the default keeps you watching)
+5. Uber: people accept surge prices more often when their phone battery is low (Uber economist Keith Chen, NPR 2016; Uber says it does not use battery level to set prices)
 
 ## Best slots (Windhoek UTC+2)
-12:00 first (no-dollar-sign 12:28), then 15:37 and 20:19. 08:07 is mixed (wrapped 08:45 broke out, close-button 08:26 did not). Max 3 posts a day.
+12:00 first (2 of 2 3D study posts broke out), then 20:19 (1 of 1), then 15:37 (wine is at 413 after 8h; judge it at 24h). Skip 08:07. Max 3 posts a day.
 
 ## Experiment for tomorrow
-At 12:00, post the supermarket-music study story in 3D colour with a viewer-did-it hook ("That slow music in the supermarket? It's on purpose.") and a send-to-a-friend CTA. Compare it at 24h with no-dollar-sign (1225). The only change is the topic family (food/money stays the same). Re-read one-lamp-maze (mono) at 24h before deciding mono vs colour.
+Skip the 08:07 slot. Post at 12:00, 15:37 and 20:19 only, all 3D study stories about food or shopping with a viewer-did-it hook and a send-to-a-friend CTA. Start with the Costco hot dog at 12:00. The only change is dropping the morning post. Compare the day's median with 5 Dec (232 / 1489 / 413).

@@ -55,3 +55,6 @@ The "3d wireframe = winning format" label in log.md is not supported: 3D n=5 med
 
 ## Analysis note 2026-12-04 (data-backed, weak n)
 Caption rule "single CTA as a DM keyword" is not what earns shares: wrapped-free-ad-3d (no DM word, send-to-a-friend CTA, no selling) got 5 shares in <24h, the account record; DM-keyword reels average ~0 shares. Second 3D breakout (1358 views) confirms the lever is a hook about something the viewer personally did, not the look; news where the viewer is a bystander (couch-store 136) flopped. Morning slot 08:28-08:45 performed above median.
+
+## Analysis note 2026-12-06 (data-backed, weak n)
+The 2026-12-04 note ("morning slot 08:28-08:45 performed above median") no longer holds. Five 3D posts at 08:2x got 229/243/232/147/1399 (only wrapped broke out). 3D study posts at 12:28/12:28/20:36 got 1232/1489/1239. Do not use 08:07 as a default slot. The mono IKEA reel reached 1239, the same as colour, so colour is not a lever.
