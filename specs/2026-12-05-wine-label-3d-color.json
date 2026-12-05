@@ -1,0 +1,33 @@
+{
+ "slug": "2026-12-05-wine-label-3d-color",
+ "format": "3d colour minecraft, study story",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "gap": 0.16,
+ "voices": {
+  "customer": {"voice": "bf_emma", "speed": 1.0},
+  "owner": {"voice": "am_michael", "speed": 1.0}
+ },
+ "scenes": [
+  {"lines": [{"t": "That expensive wine tasted better? It might have been the cheap one."}]},
+  {"lines": [{"t": "Scientists at Caltech and Stanford gave volunteers wine with a price on every glass."}]},
+  {"lines": [
+    {"t": "One wine was shown at ninety dollars, and again at ten.", "show": "One wine was shown at $90, and again at $10."},
+    {"t": "At ninety dollars, they loved it. At ten, not so much.", "show": "At $90, they loved it. At $10, not so much."}
+  ]},
+  {"lines": [
+    {"t": "Brain scans agreed. The pleasure area lit up more for the pricey glass."},
+    {"t": "With no prices at all, they liked the cheapest wine best."},
+    {"t": "We taste the label before the wine."}
+  ]},
+  {"lines": [
+    {"who": "customer", "t": "Your website looks so old. Are you still open?"},
+    {"who": "owner", "t": "Of course we are. Our cakes are the best in town."},
+    {"t": "Online, your website is the label. People taste it first."}
+  ]},
+  {"lines": [
+    {"t": "Moodbod builds websites that look as good as what you make."},
+    {"t": "Send this to the friend who picks wine by the label."}
+  ]}
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "total": 42.946,
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 3.809,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "That expensive wine tasted better? It might have been the cheap one.",
+     "start": 0.0,
+     "dur": 3.499
+    }
+   ]
+  },
+  {
+   "start": 3.659,
+   "dur": 5.665,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Scientists at Caltech and Stanford gave volunteers wine with a price on every glass.",
+     "start": 3.659,
+     "dur": 5.355
+    }
+   ]
+  },
+  {
+   "start": 9.173,
+   "dur": 6.763,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "One wine was shown at $90, and again at $10.",
+     "start": 9.173,
+     "dur": 3.072
+    },
+    {
+     "who": "narrator",
+     "text": "At $90, they loved it. At $10, not so much.",
+     "start": 12.405,
+     "dur": 3.221
+    }
+   ]
+  },
+  {
+   "start": 15.787,
+   "dur": 9.91,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Brain scans agreed. The pleasure area lit up more for the pricey glass.",
+     "start": 15.787,
+     "dur": 4.203
+    },
+    {
+     "who": "narrator",
+     "text": "With no prices at all, they liked the cheapest wine best.",
+     "start": 20.149,
+     "dur": 3.221
+    },
+    {
+     "who": "narrator",
+     "text": "We taste the label before the wine.",
+     "start": 23.531,
+     "dur": 1.856
+    }
+   ]
+  },
+  {
+   "start": 25.547,
+   "dur": 10.291,
+   "lines": [
+    {
+     "who": "customer",
+     "text": "Your website looks so old. Are you still open?",
+     "start": 25.667,
+     "dur": 2.645
+    },
+    {
+     "who": "owner",
+     "text": "Of course we are. Our cakes are the best in town.",
+     "start": 28.592,
+     "dur": 3.179
+    },
+    {
+     "who": "narrator",
+     "text": "Online, your website is the label. People taste it first.",
+     "start": 32.051,
+     "dur": 3.477
+    }
+   ]
+  },
+  {
+   "start": 35.688,
+   "dur": 7.258,
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "Moodbod builds websites that look as good as what you make.",
+     "start": 35.688,
+     "dur": 3.072
+    },
+    {
+     "who": "narrator",
+     "text": "Send this to the friend who picks wine by the label.",
+     "start": 38.92,
+     "dur": 2.816
+    }
+   ]
+  }
+ ]
+}
